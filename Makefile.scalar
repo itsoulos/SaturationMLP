@@ -1,0 +1,4 @@
+CXX ?= g++
+CXXFLAGS ?= -O3 -std=gnu++17
+saturation_scalar: main_scalar.cpp MLMODELS/tolmin.cc MLMODELS/problem.cc
+	$(CXX) $(CXXFLAGS) -I. $^ -o $@
