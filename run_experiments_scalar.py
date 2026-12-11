@@ -12,14 +12,23 @@ def write(path,d,rows):atomic(path,f'{d}\n{len(rows)}\n'+'\n'.join(' '.join(r) f
 def split(path,folder,cls,seed):
  d,rows=read(path)
  if len(rows)<2:raise ValueError(f'{path}: at least two training examples required')
- rng=random.Random(seed)
- rng.shuffle(rows)
  n=min(len(rows)-1,max(1,round(len(rows)*a.fraction)))
- va=rows[:n];tr=rows[n:]
- if cls:
+ original=rows[:]
+ for attempt in range(1000):
+  rows=original[:]
+  # Keep the original seed and exact ordering on the first attempt.
+  rng=random.Random(seed if attempt==0 else seed+1000000*attempt)
+  rng.shuffle(rows)
+  va=rows[:n];tr=rows[n:]
+  if not cls:break
   missing_train={float(r[-1]) for r in va}-{float(r[-1]) for r in tr}
+  if not missing_train:break
+ else:
+  raise ValueError(f'{path}: no class-covered random split after 1000 attempts; check class counts and training size')
+ if attempt:print(f'WARNING {path}: random split repaired after {attempt} retries; seed={seed+1000000*attempt}',file=sys.stderr,flush=True)
+ if cls:
   missing_val={float(r[-1]) for r in tr}-{float(r[-1]) for r in va}
-  if missing_train or missing_val:print(f'WARNING {path}: random split missing classes in training={sorted(missing_train)}, validation={sorted(missing_val)}; split unchanged',file=sys.stderr,flush=True)
+  if missing_val:print(f'WARNING {path}: classes absent from validation={sorted(missing_val)}',file=sys.stderr,flush=True)
  folder.mkdir(parents=True,exist_ok=True);x=folder/'train.data';y=folder/'validation.data';write(x,d,tr);write(y,d,va);return x,y
 
 def configs(m):
