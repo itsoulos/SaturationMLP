@@ -779,6 +779,154 @@ Both losses are approximately quadratic near zero and approximately linear for l
 Differentiable saturation penalty
 \end_layout
 
+\begin_layout Standard
+As discussed in Section 2.1,
+ the sigmoid derivative decreases as the absolute pre-activation increases,
+ attenuating the gradient propagated to the hidden-layer parameters.
+ To discourage excessive pre-activations directly,
+ we introduce a differentiable saturation penalty (DSP).
+ For a threshold F > 0,
+ the individual penalty is defined as
+\begin_inset Formula 
+\begin{equation}
+q_{F}(z)=\max(0,|z|-F)^{2}\label{eq:qf1}
+\end{equation}
+
+\end_inset
+
+Equivalently,
+ the penalty can be expressed in piecewise form:
+\begin_inset Formula 
+\begin{equation}
+q_{F}(z)=\begin{cases}
+(z+F)^{2}, & z<-F,\\
+0, & |z|\leq F,\\
+(z-F)^{2}, & z>F.
+\end{cases}\label{eq:qf2}
+\end{equation}
+
+\end_inset
+
+The penalty is zero within the interval [−F,
+ F] and increases quadratically outside it.
+ Its first derivative is
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+q'_{F}(z)=2\operatorname{sign}(z)\max(0,|z|-F).\label{eq:qf3}
+\end{equation}
+
+\end_inset
+
+Both the penalty and its first derivative are continuous over the entire real domain,
+ including the boundary points 
+\begin_inset Formula $−F$
+\end_inset
+
+ and 
+\begin_inset Formula $F$
+\end_inset
+
+.
+ The penalty is therefore suitable for gradient-based optimization.
+ Figure 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "fig:Differentiable-saturation-penalt"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+ illustrates the penalty and its derivative for 
+\begin_inset Formula $F=5$
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float figure
+placement H
+alignment document
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\begin_inset Graphics
+	filename fscheme.png
+	scale 70
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Differentiable saturation penalty and its first derivative as functions of the hidden-neuron pre-activation for 
+\begin_inset Formula $F=5$
+\end_inset
+
+.
+\begin_inset CommandInset label
+LatexCommand label
+name "fig:Differentiable-saturation-penalt"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The average saturation penalty over all training patterns and hidden neurons is defined as
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+P_{F}(\theta)=\frac{1}{NH}\sum^{N}_{i=1}\sum^{H}_{j=1}q_{F}\left(z_{ij}\right)\label{eq:qf4}
+\end{equation}
+
+\end_inset
+
+Using the pre-activation definition in Equation (1),
+ the partial derivatives with respect to the hidden-layer weights and biases are obtained as
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\[
+\frac{\partial P_{F}}{\partial w_{jl}}=\frac{1}{NH}\sum^{N}_{i=1}q\prime_{F}\left(z_{ij}\right)x_{il}\ ,\frac{\partial P_{F}}{\partial b_{j}}=\frac{1}{NH}\sum^{N}_{i=1}q\prime_{F}\left(z_{ij}\right)
+\]
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Section
 Results
 \end_layout
@@ -6915,7 +7063,7 @@ placement H
 alignment document
 wide false
 sideways false
-status open
+status collapsed
 
 \begin_layout Plain Layout
 \align center
@@ -10991,7 +11139,7 @@ placement H
 alignment document
 wide false
 sideways false
-status open
+status collapsed
 
 \begin_layout Plain Layout
 \align center
@@ -15026,7 +15174,7 @@ placement H
 alignment document
 wide false
 sideways false
-status open
+status collapsed
 
 \begin_layout Plain Layout
 \align center
