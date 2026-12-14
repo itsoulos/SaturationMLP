@@ -314,8 +314,435 @@ Neural networks;
 Introduction
 \end_layout
 
+\begin_layout Standard
+Artificial neural networks are among the most frequently used machine learning models for the solution of classification and regression problems 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nn1,nn2"
+literal "false"
+
+\end_inset
+
+.
+ These models have been applied successfully during the past decades to a series of practical problems,
+ such as image processing 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnImage"
+literal "false"
+
+\end_inset
+
+,
+ time series forecasting 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnTime"
+literal "false"
+
+\end_inset
+
+,
+ economic problems 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnCredit"
+literal "false"
+
+\end_inset
+
+,
+ problems arising in experiments in physics 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnPhysics"
+literal "false"
+
+\end_inset
+
+,
+ drug discovery 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnDrug"
+literal "false"
+
+\end_inset
+
+,
+ computer networks 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnSec"
+literal "false"
+
+\end_inset
+
+,
+ etc.
+ The efficient application of artificial neural networks to these problems requires the appropriate adjustment of their parameters through the incorporation of optimization techniques.
+\end_layout
+
+\begin_layout Standard
+A variety of optimization methods has been proposed in the related literature for the training of artificial neural networks,
+ such as the Back Propagation algorithm 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnBP"
+literal "false"
+
+\end_inset
+
+,
+ the RPROP method 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnRPROP"
+literal "false"
+
+\end_inset
+
+,
+ the ADAM method 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnADAM"
+literal "false"
+
+\end_inset
+
+ and optimization techniques based on the BFGS procedure 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnBFGS"
+literal "false"
+
+\end_inset
+
+.
+ Additionally,
+ global optimization methods have been employed for this purpose,
+ such as Genetic Algorithms,
+ Particle Swarm Optimization,
+ Simulated Annealing and Differential Evolution 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnEV1,nnEV2"
+literal "false"
+
+\end_inset
+
+.
+ However,
+ the training of artificial neural networks remains a difficult numerical problem,
+ mainly due to the nonlinear nature of the associated error function and the potentially large number of parameters that have to be adjusted.
+\end_layout
+
+\begin_layout Standard
+An important factor that affects the training procedure is the activation function employed in the processing units of the artificial neural network.
+ A series of activation functions has been proposed in the related literature,
+ such as the sigmoid function,
+ the hyperbolic tangent function and the Rectified Linear Unit (ReLU).
+ A review of activation functions for artificial neural networks can be found in the work of Rasamoelina et al.
+ 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnActiv"
+literal "false"
+
+\end_inset
+
+.
+ The sigmoid function exhibits a particular numerical behavior for large absolute values of its argument.
+ More specifically,
+ the function rapidly approaches the value of 1 for large positive values and the value of 0 for large negative values.
+ In both cases,
+ the derivative of the activation function approaches zero,
+ reducing the contribution of the corresponding processing unit to the gradient of the training error.
+\end_layout
+
+\begin_layout Standard
+The previously mentioned situation,
+ commonly referred to as neuron saturation,
+ may considerably affect the efficiency of gradient-based optimization techniques.
+ Glorot and Bengio 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnGlorot"
+literal "false"
+
+\end_inset
+
+ investigated the difficulties associated with the training of deep feedforward neural networks and studied the effect of sigmoid saturation on the training procedure.
+ Moreover,
+ the problem of vanishing gradients has been investigated in a series of publications,
+ particularly in the training of recurrent neural networks 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnRec1,nnRec2"
+literal "false"
+
+\end_inset
+
+.
+\end_layout
+
+\begin_layout Standard
+The saturation of the processing units may occur as a result of large values of the neural network parameters or large numerical values of the input patterns of the objective problem.
+ Consequently,
+ an artificial neural network may contain a considerable number of saturated processing units,
+ even when the corresponding training error is relatively low.
+ This observation motivates the investigation of training techniques that explicitly take into consideration the saturation of the activation functions.
+\end_layout
+
+\begin_layout Standard
+Several techniques have been proposed to improve the generalization capabilities of artificial neural networks,
+ such as early stopping 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnEarly"
+literal "false"
+
+\end_inset
+
+,
+ pruning methods 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnPruning"
+literal "false"
+
+\end_inset
+
+,
+ weight decay 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnDecay"
+literal "false"
+
+\end_inset
+
+ and dropout 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnDropout"
+literal "false"
+
+\end_inset
+
+.
+ Among these techniques,
+ L2 regularization is frequently employed to restrict the magnitude of the neural network weights by incorporating an additional term into the objective function.
+ Although this technique may indirectly reduce the saturation of the processing units,
+ it does not explicitly take into consideration the arguments of the activation functions.
+ Even relatively small weights may produce large pre-activation values when the input patterns of the objective problem contain features with large numerical values.
+\end_layout
+
+\begin_layout Standard
+Another direction of research concerns the appropriate initialization of the parameters of artificial neural networks.
+ In this direction,
+ Glorot and Bengio 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnGlorot"
+literal "false"
+
+\end_inset
+
+ proposed an initialization technique that takes into consideration the number of input and output units of each layer.
+ Similarly,
+ He et al.
+ 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnHE"
+literal "false"
+
+\end_inset
+
+ proposed an initialization technique for neural networks employing rectified activation functions.
+ Although these techniques may improve the numerical behavior of the neural network during the initial stages of training,
+ they do not directly penalize the occurrence of neuron saturation during the subsequent optimization procedure.
+ Furthermore,
+ the normalization of the input patterns 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnNORM"
+literal "false"
+
+\end_inset
+
+ may facilitate the training procedure but does not impose any direct restriction on the degree of saturation of the processing units.
+\end_layout
+
+\begin_layout Standard
+The regularization of artificial neural networks remains an active research topic,
+ particularly for problems involving tabular data.
+ Kadra et al.
+ 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnReg"
+literal "false"
+
+\end_inset
+
+ investigated the simultaneous application of several regularization techniques to conventional multilayer perceptrons and demonstrated the importance of selecting appropriate combinations of these techniques.
+ Similarly,
+ recent comparative studies 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnTab1,nnTab2"
+literal "false"
+
+\end_inset
+
+ have highlighted the difficulties associated with the efficient application of neural networks to tabular classification and regression problems.
+\end_layout
+
+\begin_layout Standard
+Apart from the regularization of the parameters of artificial neural networks,
+ several studies have considered the behavior of the activation functions themselves.
+ Goroshin and LeCun 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnLecunReg"
+literal "false"
+
+\end_inset
+
+ proposed a regularization technique that encourages the saturation of processing units in autoencoders to restrict their reconstruction capabilities outside the data manifold.
+ More recently,
+ Geadah et al.
+ 
+\begin_inset CommandInset citation
+LatexCommand citep
+key "nnAdapt"
+literal "false"
+
+\end_inset
+
+ investigated the adaptation of individual activation functions in recurrent neural networks and demonstrated the potential of such mechanisms to improve robustness against changes in the input data.
+ These studies indicate that the appropriate treatment of activation states depends on the architecture and the objective problem of the neural network.
+\end_layout
+
+\begin_layout Standard
+The question addressed in the current work is whether the direct penalization of excessive pre-activation values can improve the training procedure beyond the improvements obtained through conventional weight regularization and input normalization.
+\end_layout
+
+\begin_layout Standard
+The current work introduces a Differentiable Saturation Penalty (DSP),
+ which is incorporated directly into the objective function used for the training of artificial neural networks.
+ The proposed penalty takes into consideration not only the occurrence of saturation but also the magnitude by which the argument of the activation function exceeds a predefined threshold.
+ Additionally,
+ the analytical derivatives of the proposed penalty with respect to the parameters of the hidden processing units can be calculated without the incorporation of the derivative of the sigmoid function.
+ Hence,
+ the proposed penalty can provide a corrective gradient even in regions where the derivative of the sigmoid function is close to zero.
+\end_layout
+
+\begin_layout Standard
+Apart from the direct application of the proposed penalty to all hidden processing units,
+ a selective version is investigated,
+ in which only a subset of the processing units participates in the calculation of the penalty.
+ Moreover,
+ a hybrid training technique is proposed through the combination of DSP and conventional L2 regularization.
+ The purpose of this combination is to control simultaneously the magnitude of the neural network weights and the pre-activation values of the hidden processing units.
+\end_layout
+
+\begin_layout Standard
+The main contributions of the current work can be summarized as follows:
+\end_layout
+
+\begin_layout Enumerate
+The introduction of a continuously differentiable penalty function that directly penalizes excessive pre-activation values during the training procedure.
+\end_layout
+
+\begin_layout Enumerate
+The investigation of a selective saturation penalization technique,
+ in which only a predefined proportion of the hidden processing units is subjected to the proposed penalty.
+\end_layout
+
+\begin_layout Enumerate
+The combination of the proposed penalty with conventional L2 regularization in order to control both weight magnitudes and neuron saturation.
+\end_layout
+
+\begin_layout Enumerate
+The investigation of the effectiveness of the proposed techniques with respect to predictive performance,
+ neuron saturation,
+ computational effort and the occurrence of extreme prediction errors.
+\end_layout
+
+\begin_layout Enumerate
+The extensive experimental evaluation of the proposed techniques under different preprocessing conditions,
+ output representations and training loss functions.
+\end_layout
+
+\begin_layout Standard
+The proposed techniques were evaluated on 85 benchmark datasets,
+ comprising 57 classification and 28 regression problems.
+ For the classification datasets,
+ different output representations and validation sampling procedures were investigated.
+ Additionally,
+ for the regression datasets,
+ three different loss functions were employed:
+ the Mean Squared Error,
+ the Pseudo-Huber loss and the Log-Cosh loss.
+ Comparative experiments were conducted both with and without normalization of the input patterns.
+\end_layout
+
+\begin_layout Standard
+The rest of this manuscript is organized as follows:
+ the proposed techniques and the experimental methodology are presented in Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Materials-and-Methods"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+,
+ the experimental results are outlined and discussed in Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Results"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+,
+ and finally the conclusions of the current work are provided in Section 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "sec:Conclusions"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+.
+\end_layout
+
 \begin_layout Section
 Materials and Methods
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Materials-and-Methods"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -448,11 +875,7 @@ h_{ij}=\sigma(z_{ij})\label{eq:nn2}
 
 \end_inset
 
- The 
-\begin_inset Formula $\sigma(x)$
-\end_inset
-
- function denotes the sigmoid function which is defined as
+ The sigmoid activation function is defined as
 \begin_inset Formula 
 \begin{equation}
 \sigma(x)=\frac{1}{1+\exp\left(-x\right)}\label{eq:sig}
@@ -646,6 +1069,13 @@ name "fig:Sigmoid-activation-and"
 
 \begin_layout Subsection
 Training loss functions
+\begin_inset CommandInset label
+LatexCommand label
+name "subsec:Training-loss-functions"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -666,17 +1096,6 @@ E(\theta)=\frac{1}{NK}\sum^{N}_{i=1}\sum^{K}_{k=1}\left(\hat{y}_{ik}-t_{ik}\righ
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Standard
-Unlike MSE,
- which assigns a quadratically increasing penalty to large residuals,
- the Pseudo-Huber and Log-Cosh loss functions reduce the influence of large training errors.
- Their inclusion allows us to investigate whether the benefits of saturation penalization depend on the choice of the underlying training loss.
-\end_layout
-
-\begin_layout Standard
 For regression,
  two additional smooth losses were investigated to reduce the influence of large training residuals.
  Let 
@@ -688,7 +1107,7 @@ For regression,
 \end_inset
 
 .
- The Pseudo-Huber and Log-Cosh losses are defined as follows (
+ The Pseudo-Huber and Log-Cosh losses are defined as follows 
 \begin_inset CommandInset citation
 LatexCommand citep
 key "Huber1964,Barron2019,Saleh2022"
@@ -696,7 +1115,7 @@ literal "false"
 
 \end_inset
 
-):
+:
 \end_layout
 
 \begin_layout Standard
@@ -924,11 +1343,1862 @@ Using the pre-activation definition in Equation (1),
 
 \end_inset
 
+The derivatives with respect to the output-layer parameters are zero:
+\end_layout
 
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial P_{F}}{\partial v_{kj}}=0,\qquad\frac{\partial P_{F}}{\partial c_{k}}=0\label{eq:qf6}
+\end{equation}
+
+\end_inset
+
+Unlike the predictive loss gradient,
+ the penalty gradient does not contain the sigmoid derivative.
+ It can therefore provide a corrective gradient with respect to hidden-layer parameters even when the sigmoid is strongly saturated.
+ The penalty measures the magnitude of threshold violations rather than their frequency and is not bounded above.
+\end_layout
+
+\begin_layout Standard
+The proposed penalty is incorporated into the training process by augmenting the original loss function with an additional regularization term.
+ The resulting objective function is
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+J_{\mathrm{DSP}}(\theta)=E(\theta)+\lambda P_{F}(\theta),\label{eq:qf7}
+\end{equation}
+
+\end_inset
+
+where 
+\begin_inset Formula $E$
+\end_inset
+
+ denotes the selected training loss and 
+\begin_inset Formula $\lambda\ge0$
+\end_inset
+
+ controls the strength of the penalty.
+ The gradient of the augmented objective is
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\nabla_{\theta}J_{\mathrm{DSP}}=\nabla_{\theta}E+\lambda\nabla_{\theta}P_{F}.\label{eq:qf8}
+\end{equation}
+
+\end_inset
+
+The parameter 
+\begin_inset Formula $\lambda$
+\end_inset
+
+ controls the trade-off between fitting the training data and penalizing excessive pre-activations,
+ whereas 
+\begin_inset Formula $F$
+\end_inset
+
+ determines the penalty-free interval.
+ For 
+\begin_inset Formula $\lambda=0$
+\end_inset
+
+,
+ the objective reduces to standard training.
+ The threshold used during optimization need not coincide with the fixed reference thresholds used to evaluate saturation in the experimental analysis.
+\end_layout
+
+\begin_layout Subsection
+Selective saturation penalization
+\end_layout
+
+\begin_layout Standard
+Restricting the pre-activations of all hidden neurons may limit the representational flexibility of the network.
+ To investigate this trade-off,
+ a selective saturation penalization strategy is considered,
+ in which DSP is applied only to a subset of the hidden neurons.
+\end_layout
+
+\begin_layout Standard
+Denote with 
+\begin_inset Formula $r\in[0,1]$
+\end_inset
+
+ the selection ratio.
+ At the beginning of each run,
+ 
+\begin_inset Formula $H_{s}=\mbox{round}\left(rH\right)$
+\end_inset
+
+ hidden neurons are sampled uniformly without replacement.
+ Let 
+\begin_inset Formula $m=(m_{1},\ldots,m_{H})$
+\end_inset
+
+ denote a fixed binary mask identifying the hidden neurons subjected to saturation penalization.
+ The selective saturation penalty,
+ denoted by 
+\begin_inset Formula $P_{F,m}(\theta)$
+\end_inset
+
+,
+ is defined as
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+P_{F,m}(\theta)=\frac{1}{NH}\sum^{N}_{i=1}\sum^{H}_{j=1}m_{j}q_{F}(z_{ij}),\quad m_{j}\in\{0,1\}.\label{eq:sel1}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The corresponding partial derivatives are
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial P_{F,m}}{\partial w_{jl}}=\frac{m_{j}}{NH}\sum^{N}_{i=1}q^{\prime}_{F}(z_{ij})x_{il},\label{eq:sel2}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial P_{F,m}}{\partial b_{j}}=\frac{m_{j}}{NH}\sum^{N}_{i=1}q^{\prime}_{F}(z_{ij}).\label{eq:sel3}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The derivatives with respect to the output-layer parameters are zero.
+ The denominator remains 
+\begin_inset Formula $NH$
+\end_inset
+
+ regardless of the number of selected neurons;
+ thus,
+ the selection ratio affects both the coverage and the effective strength of the penalty.
+ The training objective is
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+J_{\mathrm{Selective}}(\theta)=E(\theta)+\lambda P_{F,m}(\theta)\label{eq:sel4}
+\end{equation}
+
+\end_inset
+
+For 
+\begin_inset Formula $r=0$
+\end_inset
+
+,
+ the objective reduces to standard training,
+ whereas for 
+\begin_inset Formula $r=1$
+\end_inset
+
+,
+ full DSP is recovered.
+ Intermediate values leave a subset of hidden neurons without direct saturation penalization.
+\end_layout
+
+\begin_layout Subsection
+Weight regularization and hybrid objective
+\end_layout
+
+\begin_layout Standard
+Conventional L2 regularization penalizes large connection weights and may indirectly reduce hidden-neuron saturation.
+ Unlike DSP,
+ however,
+ it does not explicitly account for neuron pre-activations.
+ Two squared-weight penalties are considered:
+ one applied to all connection weights and another restricted to input-to-hidden weights.
+ Biases are excluded from both penalties.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+R_{H}(\theta)=\sum^{H}_{j=1}\sum^{d}_{l=1}w^{2}_{jl}\label{eq:w1}
+\end{equation}
+
+\end_inset
+
+ and
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+R(\theta)=R_{H}(\theta)+\sum^{K}_{k=1}\sum^{H}_{j=1}v^{2}_{kj}\label{eq:w2}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The corresponding objectives are
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+J_{\mathrm{L2}}(\theta)=E(\theta)+\alpha R(\theta)\label{eq:w3}
+\end{equation}
+
+\end_inset
+
+ and
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+J_{\mathrm{L2H}}(\theta)=E(\theta)+\alpha R_{H}(\theta).\label{eq:eqj}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The hidden-layer variant isolates the effect of penalizing input-to-hidden weights without directly penalizing output-layer weights.
+ For either penalty,
+ the derivative with respect to an included weight is twice that weight and is zero for excluded parameters.
+\end_layout
+
+\begin_layout Standard
+L2 and DSP address different aspects of training:
+ L2 controls connection-weight magnitudes,
+ whereas DSP directly penalizes excessive hidden-neuron pre-activations.
+ Motivated by these complementary properties,
+ the hybrid objective is defined as
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+J_{\mathrm{DSP-L2}}(\theta)=E(\theta)+\alpha R(\theta)+\lambda P_{F}(\theta),\label{eq:w4}
+\end{equation}
+
+\end_inset
+
+where 
+\begin_inset Formula $\alpha$
+\end_inset
+
+ and 
+\begin_inset Formula $\lambda$
+\end_inset
+
+ are nonnegative regularization coefficients.
+ The partial derivatives of the hybrid objective are
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial J}{\partial w_{jl}}=\frac{\partial E}{\partial w_{jl}}+2\alpha w_{jl}+\lambda\frac{\partial P_{F}}{\partial w_{jl}},\label{eq:w5}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial J}{\partial b_{j}}=\frac{\partial E}{\partial b_{j}}+\lambda\frac{\partial P_{F}}{\partial b_{j}},\label{eq:w6}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial J}{\partial v_{kj}}=\frac{\partial E}{\partial v_{kj}}+2\alpha v_{kj},\label{eq:w7}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial J}{\partial c_{k}}=\frac{\partial E}{\partial c_{k}}.\label{eq:w8}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+For 
+\begin_inset Formula $\lambda=0$
+\end_inset
+
+,
+ conventional L2 regularization is recovered,
+ whereas for 
+\begin_inset Formula $\alpha=0$
+\end_inset
+
+,
+ the objective reduces to full DSP.
+ The hybrid formulation allows the two regularization strengths to be controlled independently.
+\end_layout
+
+\begin_layout Subsection
+Investigated training strategies
+\end_layout
+
+\begin_layout Standard
+Table 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:Summary-of-the"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+ summarizes the six investigated training strategies,
+ where E denotes the selected predictive loss.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="7" columns="3">
+<features borderColor="default" oddRowsColor="default" evenRowsColor="default" tabularvalignment="middle">
+<column alignment="center" valignment="top" color="default">
+<column alignment="center" valignment="top" color="default">
+<column alignment="center" valignment="top" color="default">
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Strategy
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Objective function
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Regularization mechanism
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Standard
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+\begin_inset Formula $J=E$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+None
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+L2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+\begin_inset Formula $J=E+\alpha R$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+All connection weights
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+L2 Hidden
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+\begin_inset Formula $J=E+\alpha R_{H}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Input-to-hidden weights
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+DSP
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+\begin_inset Formula $J=E+\lambda P_{F}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+All hidden pre-activations
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Selective
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+\begin_inset Formula $J=E+\lambda P_{F,m}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Selected hidden pre-activations
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+DSP–L2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+\begin_inset Formula $J=E+\alpha R+\lambda P_{F}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Combined regularization
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Summary of the investigated training strategies and their regularization mechanisms.
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:Summary-of-the"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+All objectives are optimized using analytical gradients.
+ For a generic residual loss,
+ let
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+r_{ik}=\hat{y}_{ik}-t_{ik},\qquad g_{ik}=\frac{\rho^{\prime}(r_{ik})}{NK},\label{eq:t1}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+where 
+\begin_inset Formula $\rho(r)=r^{2}$
+\end_inset
+
+ for MSE.
+ For the robust regression losses,
+ 
+\begin_inset Formula $K=1$
+\end_inset
+
+ and the derivatives are given in subsection 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "subsec:Training-loss-functions"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+.
+ The predictive loss derivatives are
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial E}{\partial v_{kj}}=\sum^{N}_{i=1}g_{ik}h_{ij},\quad\frac{\partial E}{\partial c_{k}}=\sum^{N}_{i=1}g_{ik}.\label{eq:t2}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+u_{ij}=\sigma^{\prime}(z_{ij})\sum^{K}_{k=1}g_{ik}v_{kj}.\label{eq:t3}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\frac{\partial E}{\partial w_{jl}}=\sum^{N}_{i=1}u_{ij}x_{il},\quad\frac{\partial E}{\partial b_{j}}=\sum^{N}_{i=1}u_{ij}.\label{eq:t4}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+The gradients of the regularized objectives are obtained by adding the corresponding penalty derivatives to these predictive loss derivatives.
+\end_layout
+
+\begin_layout Subsection
+Optimization and preprocessing
+\end_layout
+
+\begin_layout Standard
+All six objective functions were minimized using a BFGS variant optimization method of Powell
+\begin_inset CommandInset citation
+LatexCommand citep
+key "Powell"
+literal "false"
+
+\end_inset
+
+ denoted as TOLMIN.
+ The analytical gradients described in the preceding sections were evaluated over the entire training partition.
+ A common network architecture with 
+\begin_inset Formula $H=10$
+\end_inset
+
+ hidden neurons and a budget of 3000 objective function evaluations per training run were employed.
+ Optimization could terminate earlier according to the stopping conditions of the solver.
+\end_layout
+
+\begin_layout Standard
+All trainable parameters were initialized independently from a uniform distribution on 
+\begin_inset Formula $[−0.1,0.1]$
+\end_inset
+
+.
+ The same initialization seeds were used across training strategies for each experimental configuration.
+ Parameter bounds of 
+\begin_inset Formula $\left[-10^{6},10^{6}\right]$
+\end_inset
+
+ were imposed during optimization.
+\end_layout
+
+\begin_layout Standard
+To investigate the sensitivity of the training strategies to input scaling,
+ experiments were conducted both with the original input values and with z-score normalization.
+ For the 
+\begin_inset Formula $l$
+\end_inset
+
+-th input feature,
+ the mean and population standard deviation were computed from the current training partition:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\mu_{l}=\frac{1}{N}\sum^{N}_{i=1}x_{il},\ s_{l}=\sqrt{\frac{1}{N}\sum^{N}_{i=1}(x_{il}-\mu_{l})^{2}}\label{eq:norm1}
+\end{equation}
+
+\end_inset
+
+The normalized input was then obtained as
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+x^{\prime}_{il}=\frac{x_{il}-\mu_{l}}{s_{l}}.\label{eq:norm3}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+When the standard deviation was below 
+\begin_inset Formula $10^{-12}$
+\end_inset
+
+,
+ the denominator was replaced by one.
+ The same transformation was applied to the corresponding validation or test partition using statistics estimated exclusively from the training partition.
+ Target values were not standardized.
+ Thus,
+ preprocessing did not use information from the validation or test observations.
+\end_layout
+
+\begin_layout Subsection
+Experimental protocol and parameter selection
+\end_layout
+
+\begin_layout Standard
+Ten predefined outer training–test folds were used for each dataset.
+ Within each outer training partition,
+ approximately 20% of the observations were reserved for validation and the remaining observations were used for parameter selection.
+ Three classification configurations were investigated:
+ one-hot encoding with random sampling,
+ one-hot encoding with stratified sampling,
+ and scalar encoding with random sampling.
+ For regression,
+ random sampling was employed.
+ In stratified sampling,
+ singleton classes were retained in the training subset.
+ Where the random-sampling repair was required,
+ invalid splits lacking a training class were redrawn deterministically without enforcing class proportions.
+\end_layout
+
+\begin_layout Standard
+Regularization parameters were selected separately for each outer fold,
+ training strategy,
+ input preprocessing condition and training loss.
+ The candidate values are summarized in Table 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:Candidate-values-of"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+.
+ All combinations of the applicable parameters were evaluated.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="5" columns="3">
+<features borderColor="default" oddRowsColor="default" evenRowsColor="default" tabularvalignment="middle">
+<column alignment="center" valignment="top" color="default">
+<column alignment="center" valignment="top" color="default">
+<column alignment="center" valignment="top" color="default">
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Parameter
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Candidate values
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Applicable strategies
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\alpha$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+\begin_inset Formula $10^{-6}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $10^{-5}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $10^{-4}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $10^{-3}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $10^{-2}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $10^{-1}$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+L2,
+ L2 Hidden,
+ DSP–L2
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+\begin_inset Formula $\lambda$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+0.001,
+ 0.01,
+ 0.1
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+DSP,
+ Selective,
+ DSP–L2
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+\begin_inset Formula $F$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+5,
+ 20,
+ 50
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+DSP,
+ Selective,
+ DSP–L2
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+\begin_inset Formula $r$
+\end_inset
+
+
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+0.2,
+ 0.5,
+ 0.8
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+
+\family roman
+\series medium
+\shape up
+\size normal
+\emph off
+\nospellcheck off
+\bar no
+\strikeout off
+\xout off
+\uuline off
+\uwave off
+\noun off
+\color none
+Selective
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Candidate values of the regularization parameters used in the internal validation procedure.
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:Candidate-values-of"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Each candidate configuration was evaluated using three initializations (seeds 1–3).
+ For classification,
+ the configuration with the highest mean validation macro F1-score was selected.
+ For regression,
+ the configuration with the lowest mean validation MSE was selected,
+ irrespective of the training loss.
+ The standard strategy did not require regularization parameter selection.
+\end_layout
+
+\begin_layout Standard
+After parameter selection,
+ the network was retrained on the complete outer training partition using ten initializations (seeds 1001–1010).
+ Predictive performance was evaluated on the corresponding outer test partition,
+ which was not used for parameter selection.
+ A complete experimental configuration therefore comprised 100 final training runs per dataset and strategy for each preprocessing condition and output representation or training loss.
+\end_layout
+
+\begin_layout Subsection
+Evaluation measures
+\end_layout
+
+\begin_layout Subsection*
+Predictive performance
+\end_layout
+
+\begin_layout Standard
+For classification,
+ predictive performance was assessed using the percentage of incorrectly classified test patterns.
+ Let 
+\begin_inset Formula $M$
+\end_inset
+
+ denote the number of test patterns and 
+\begin_inset Formula $C$
+\end_inset
+
+ the number of classes.
+ Let 
+\begin_inset Formula $(y_{i})$
+\end_inset
+
+ and 
+\begin_inset Formula $(\hat{y}_{i})$
+\end_inset
+
+ denote the true and predicted class labels,
+ respectively.
+ The indicator function 
+\begin_inset Formula $(\mathbf{1}(\cdot))$
+\end_inset
+
+ returns 1 when its argument is true and 0 otherwise.
+ The classification error is defined as
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\mathrm{Error}=\frac{100}{M}\sum^{M}_{i=1}\mathbf{1}(\hat{y}_{i}\ne y_{i}).\label{eq:class}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+To complement classification error,
+ macro-averaged precision,
+ recall and F1-score were computed.
+ For class 
+\begin_inset Formula $c$
+\end_inset
+
+,
+ let 
+\begin_inset Formula $TP_{c}$
+\end_inset
+
+,
+ 
+\begin_inset Formula $FP_{c}$
+\end_inset
+
+ and 
+\begin_inset Formula $FN_{c}$
+\end_inset
+
+ denote the numbers of true positives,
+ false positives and false negatives,
+ respectively.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+P_{c}=\frac{TP_{c}}{TP_{c}+FP_{c}},\quad R_{c}=\frac{TP_{c}}{TP_{c}+FN_{c}}\label{eq:pc}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+F_{1,c}=\frac{2P_{c}R_{c}}{P_{c}+R_{c}}.\label{eq:f1c}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+P_{\mathrm{macro}}=\frac{1}{C}\sum^{C}_{c=1}P_{c},\quad R_{\mathrm{macro}}=\frac{1}{C}\sum^{C}_{c=1}R_{c}\label{eq:pmacro}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+F_{1,\mathrm{macro}}=\frac{1}{C}\sum^{C}_{c=1}F_{1,c}.\label{eq:fmacro}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+For regression,
+ all models were evaluated using the test MSE,
+ irrespective of the loss employed during training:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\mathrm{MSE}_{\mathrm{test}}=\frac{1}{M}\sum^{M}_{i=1}\left(\hat{y}_{i1}-t_{i1}\right)^{2}\label{eq:mse-2}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Subsection*
+Neuron saturation and computational efficiency
+\end_layout
+
+\begin_layout Standard
+The degree of saturation was measured on the training partition after optimization,
+ using fixed reference thresholds 
+\begin_inset Formula $T=5$
+\end_inset
+
+ and 
+\begin_inset Formula $T=10$
+\end_inset
+
+,
+ independently of the threshold F selected for DSP.
+ The percentage of saturated hidden-neuron activations is defined as
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+S_{T}(\theta)=\frac{100}{NH}\sum^{N}_{i=1}\sum^{H}_{j=1}\mathbf{1}\left(\left|z_{ij}\right|>T\right)\label{eq:st}
+\end{equation}
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+Here,
+ the indicator function equals one when its condition holds and zero otherwise.
+ Unlike the DSP penalty,
+ this measure is bounded between 0 and 100.
+ Computational effort was assessed using the number of objective function evaluations in each final training run,
+ excluding hyperparameter selection.
+ This measure does not account for differences in the cost of individual evaluations.
+\end_layout
+
+\begin_layout Subsection*
+Robustness and statistical analysis
+\end_layout
+
+\begin_layout Standard
+To investigate unusually large regression errors,
+ an upper interquartile-range (IQR) fence was calculated separately for each dataset,
+ training strategy,
+ loss function and preprocessing condition.
+ Let 
+\begin_inset Formula $Q_{1}$
+\end_inset
+
+ and 
+\begin_inset Formula $Q_{3}$
+\end_inset
+
+ denote the first and third quartiles of the distribution of test MSE across runs.
+ The upper fence U is defined as
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+U=Q_{3}+3(Q_{3}-Q_{1})\label{eq:ueq}
+\end{equation}
+
+\end_inset
+
+A run was flagged when its test MSE exceeded 
+\begin_inset Formula $U$
+\end_inset
+
+.
+ The percentage of flagged runs was computed as
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+B=\frac{100}{L}\sum^{L}_{a=1}\mathbf{1}\left(e_{a}>U\right),\label{eq:beq}
+\end{equation}
+
+\end_inset
+
+where 
+\begin_inset Formula $L$
+\end_inset
+
+ is the number of available runs and 
+\begin_inset Formula $e_{a}$
+\end_inset
+
+ is the test MSE of run 
+\begin_inset Formula $a$
+\end_inset
+
+.
+ All runs were retained when estimating this percentage.
+ Since the fence is specific to each group,
+ the resulting percentages describe relative upper-tail behavior rather than exceedance of a common absolute error threshold.
+\end_layout
+
+\begin_layout Standard
+As a supplementary sensitivity analysis,
+ the filtered mean test MSE was calculated using only observations not exceeding the upper fence:
+\end_layout
+
+\begin_layout Standard
+\begin_inset Formula 
+\begin{equation}
+\bar{e}_{\mathrm{filtered}}=\frac{\sum_{a:e_{a}\le U}e_{a}}{\sum^{L}_{a=1}\mathbf{1}(e_{a}\le U)}.\label{eq:filter}
+\end{equation}
+
+\end_inset
+
+This filtering does not establish that the excluded observations are invalid.
+ The unfiltered median test MSE was used for statistical comparisons to reduce sensitivity to extreme observations without excluding runs.
+\end_layout
+
+\begin_layout Standard
+The dataset was treated as the statistical unit.
+ For each experimental configuration,
+ the six strategies were ranked according to mean classification error or median unfiltered test MSE,
+ with lower values receiving better ranks and ties receiving average ranks.
+ Only datasets with complete experiments were included in statistical comparisons.
+ The Friedman test was applied separately to each configuration,
+ followed by paired Wilcoxon signed-rank tests comparing DSP–L2 with each of the five alternatives.
+ Holm correction was applied within each family of five comparisons at a significance level of 0.05.
+\end_layout
+
+\begin_layout Standard
+For aggregate saturation and computational-effort comparisons,
+ each complete dataset contributed equally to the reported averages.
+ No outlier filtering was applied to these measures.
 \end_layout
 
 \begin_layout Section
 Results
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Results"
+
+\end_inset
+
+
 \end_layout
 
 \begin_layout Standard
@@ -27186,7 +29456,7 @@ AVERAGE
 \begin_layout Plain Layout
 
 \series bold
-21.70%
+21.95%
 \end_layout
 
 \end_inset
@@ -27197,7 +29467,7 @@ AVERAGE
 \begin_layout Plain Layout
 
 \series bold
-18.74%
+18.93%
 \end_layout
 
 \end_inset
@@ -27208,7 +29478,7 @@ AVERAGE
 \begin_layout Plain Layout
 
 \series bold
-20.80%
+21.08%
 \end_layout
 
 \end_inset
@@ -27219,7 +29489,7 @@ AVERAGE
 \begin_layout Plain Layout
 
 \series bold
-21.93%
+22.16%
 \end_layout
 
 \end_inset
@@ -27230,7 +29500,7 @@ AVERAGE
 \begin_layout Plain Layout
 
 \series bold
-21.98%
+22.26%
 \end_layout
 
 \end_inset
@@ -27241,7 +29511,7 @@ AVERAGE
 \begin_layout Plain Layout
 
 \series bold
-19.06%
+19.28%
 \end_layout
 
 \end_inset
@@ -27918,7 +30188,7 @@ placement H
 alignment document
 wide false
 sideways false
-status open
+status collapsed
 
 \begin_layout Plain Layout
 \align center
@@ -35768,7 +38038,7 @@ FRIEDMAN
 \begin_inset Text
 
 \begin_layout Plain Layout
-1.99
+1.199
 \end_layout
 
 \end_inset
@@ -36093,7 +38363,7 @@ LW
 \begin_inset Text
 
 \begin_layout Plain Layout
-0.0016
+0.0116
 \end_layout
 
 \end_inset
@@ -37889,7 +40159,7 @@ HO
 \begin_inset Text
 
 \begin_layout Plain Layout
-0.0506
+0.0075
 \end_layout
 
 \end_inset
@@ -37898,7 +40168,7 @@ HO
 \begin_inset Text
 
 \begin_layout Plain Layout
-0.235
+0.0127
 \end_layout
 
 \end_inset
@@ -37907,7 +40177,7 @@ HO
 \begin_inset Text
 
 \begin_layout Plain Layout
-0.223
+0.0110
 \end_layout
 
 \end_inset
@@ -37916,7 +40186,7 @@ HO
 \begin_inset Text
 
 \begin_layout Plain Layout
-0.0396
+0.0068
 \end_layout
 
 \end_inset
@@ -40942,7 +43212,7 @@ tuple "list"
  the hybrid DSP–L2 strategy consistently reduces the aggregate prediction error under all investigated experimental configurations.
  Moreover,
  depending on the loss function and preprocessing condition,
- the hybrid approach achieves a lower IQR-filtered mean test MSE than conventional training in 25 to 27 out of the 28 regression datasets.
+ the hybrid approach achieves a lower IQR-filtered mean test MSE than conventional training in 24 to 27 out of the 28 regression datasets.
 \end_layout
 
 \begin_layout Standard
@@ -41107,11 +43377,11 @@ Analysis of Neuron Saturation
 The six training strategies were also evaluated in terms of hidden-neuron saturation.
  The saturation percentage was measured on the training set after optimization,
  using two fixed thresholds (
-\begin_inset Formula $F=5$
+\begin_inset Formula $T=5$
 \end_inset
 
  and 
-\begin_inset Formula $F=10$
+\begin_inset Formula $T=10$
 \end_inset
 
 ),
@@ -41125,7 +43395,7 @@ The percentage of saturated hidden-neuron activations is defined as
 \begin_layout Standard
 \begin_inset Formula 
 \begin{equation}
-S_{F}(\mathbf{w})=\frac{100}{NH}\sum^{N}_{i=1}\sum^{H}_{j=1}\mathbb{I}\left(|z_{ij}|>F\right)\label{eq:sf}
+S_{F}(\mathbf{w})=\frac{100}{NH}\sum^{N}_{i=1}\sum^{H}_{j=1}\mathbb{I}\left(|z_{ij}|>T\right)\label{eq:sf}
 \end{equation}
 
 \end_inset
@@ -41150,11 +43420,11 @@ where
 
 \begin_layout Standard
 The thresholds 
-\begin_inset Formula $F=5$
+\begin_inset Formula $T=5$
 \end_inset
 
  and 
-\begin_inset Formula $F=10$
+\begin_inset Formula $T=10$
 \end_inset
 
  were selected based on the behaviour of the sigmoid activation function.
@@ -41191,7 +43461,11 @@ tuple "list"
 
  present the mean saturation percentages for the classification and regression datasets,
  respectively.
- The corresponding results for F = 5 are illustrated in Figures 
+ The corresponding results for 
+\begin_inset Formula $T=5$
+\end_inset
+
+ are illustrated in Figures 
 \begin_inset CommandInset ref
 LatexCommand ref
 reference "fig:Saturation-for-classification"
@@ -41850,10 +44124,6 @@ name "tab:Mean-saturation-percentagesClass"
 
 \end_layout
 
-\begin_layout Plain Layout
-
-\end_layout
-
 \end_inset
 
 
@@ -42500,7 +44770,7 @@ tuple "list"
  illustrate the mean saturation percentages for the classification and regression datasets,
  respectively,
  using a fixed threshold of 
-\begin_inset Formula $F=5$
+\begin_inset Formula $T=5$
 \end_inset
 
 .
@@ -42510,7 +44780,7 @@ tuple "list"
  although input normalization reduces neuron saturation,
  the hybrid approach remains effective even when non-normalized inputs are used.
  The results for 
-\begin_inset Formula $F=10$
+\begin_inset Formula $T=10$
 \end_inset
 
 ,
@@ -42565,7 +44835,7 @@ status collapsed
 
 \begin_layout Plain Layout
 Mean hidden-neuron saturation percentage on the classification datasets for 
-\begin_inset Formula $F=5$
+\begin_inset Formula $T=5$
 \end_inset
 
 .
@@ -42580,10 +44850,6 @@ name "fig:Saturation-for-classification"
 
 \end_inset
 
-
-\end_layout
-
-\begin_layout Plain Layout
 
 \end_layout
 
@@ -42611,7 +44877,11 @@ status collapsed
 \begin_inset Caption Standard
 
 \begin_layout Plain Layout
-Mean hidden-neuron saturation percentage on the regression datasets for F = 5.
+Mean hidden-neuron saturation percentage on the regression datasets for 
+\begin_inset Formula $T=5$
+\end_inset
+
+.
 \begin_inset CommandInset label
 LatexCommand label
 name "fig:Mean-hidden-neuron-saturation"
@@ -42626,10 +44896,6 @@ name "fig:Mean-hidden-neuron-saturation"
 
 \end_layout
 
-\begin_layout Plain Layout
-
-\end_layout
-
 \end_inset
 
 
@@ -42640,11 +44906,11 @@ The hybrid approach also reduces saturation compared with conventional L2 regula
  For example,
  in the classification experiments with random sampling and non-normalized inputs,
  saturation decreases from 44.51% to 22.36% for 
-\begin_inset Formula $F=5$
+\begin_inset Formula $T=5$
 \end_inset
 
  and from 28.49% to 9.28% for 
-\begin_inset Formula $F=10$
+\begin_inset Formula $T=10$
 \end_inset
 
 .
@@ -43808,6 +46074,13 @@ The L2 Hidden strategy frequently approaches the maximum evaluation budget.
  the computational cost of an individual function evaluation may differ among the investigated methods.
 \end_layout
 
+\begin_layout Standard
+The number of function evaluations provides an indication of computational effort rather than a direct measure of execution time.
+ Moreover,
+ the computational cost per evaluation may differ among the investigated strategies due to the additional regularization terms.
+ The reported values do not include the computational cost of hyperparameter selection.
+\end_layout
+
 \begin_layout Subsubsection
 Robustness against Extreme Prediction Errors
 \end_layout
@@ -44388,6 +46661,14 @@ tuple "list"
  compared with 0.79–1.96% for DSP–L2.
  Conventional L2 regularization also exhibits low percentages across all experimental configurations.
  These findings indicate that weight regularization is particularly effective in reducing the occurrence of unusually large prediction errors relative to the corresponding error distributions.
+\end_layout
+
+\begin_layout Standard
+Both conventional L2 regularization and DSP–L2 exhibit low percentages of flagged runs,
+ indicating that weight regularization plays an important role in controlling extreme prediction errors.
+ However,
+ since the IQR threshold is determined separately for each experimental group,
+ these percentages characterize relative upper-tail behavior rather than exceedance of a common absolute error threshold.
 \end_layout
 
 \begin_layout Subsubsection
@@ -45849,7 +48130,7 @@ placement H
 alignment document
 wide false
 sideways false
-status open
+status collapsed
 
 \begin_layout Plain Layout
 \align center
@@ -47827,8 +50108,765 @@ The Friedman test indicates statistically significant differences among the inve
  its advantage over L2 is statistically significant only when the MSE loss is employed without input normalization.
 \end_layout
 
+\begin_layout Standard
+As shown in Table 
+\begin_inset CommandInset ref
+LatexCommand ref
+reference "tab:Number-of-wins-"
+plural "false"
+caps "false"
+noprefix "false"
+nolink "false"
+tuple "list"
+
+\end_inset
+
+,
+ DSP–L2 achieves more wins than losses in all six configurations without input normalization.
+ In contrast,
+ conventional L2 regularization performs better in all three normalized classification configurations.
+ For regression,
+ DSP–L2 achieves more wins than losses in five of the six configurations.
+ These findings suggest that the benefits of combining saturation penalization with weight regularization are more pronounced when the original input values are retained.
+\end_layout
+
+\begin_layout Standard
+\begin_inset Float table
+placement H
+alignment document
+wide false
+sideways false
+status collapsed
+
+\begin_layout Plain Layout
+\align center
+\begin_inset Tabular
+<lyxtabular version="3" rows="13" columns="5">
+<features borderColor="default" oddRowsColor="default" evenRowsColor="default" tabularvalignment="middle">
+<column alignment="center" valignment="top" color="default">
+<column alignment="center" valignment="top" color="default">
+<column alignment="center" valignment="top" color="default">
+<column alignment="center" valignment="top" color="default">
+<column alignment="center" valignment="top" color="default">
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+CONFIGURATION
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+N
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Wins
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Ties
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Losses
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+MSE / raw
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+28
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+16
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+10
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+MSE / norm.
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+28
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+12
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+7
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+9
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Pseudo-Huber / raw
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+28
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+15
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+1
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+12
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Pseudo-Huber / norm.
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+28
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+11
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+4
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+13
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Log-Cosh / raw
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+28
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+15
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+13
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Log-Cosh / norm.
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+28
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+12
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+8
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+8
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Random / raw
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+55
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+35
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+20
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Random / norm.
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+55
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+21
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+34
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Stratified / raw
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+56
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+30
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+26
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Stratified / norm.
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+56
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+20
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+2
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+34
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Scalar / raw
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+56
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+30
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+26
+\end_layout
+
+\end_inset
+</cell>
+</row>
+<row color="default">
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+Scalar / norm.
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+56
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+20
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+0
+\end_layout
+
+\end_inset
+</cell>
+<cell alignment="center" valignment="top" topline="true" bottomline="true" leftline="true" rightline="true" color="default" usebox="none">
+\begin_inset Text
+
+\begin_layout Plain Layout
+36
+\end_layout
+
+\end_inset
+</cell>
+</row>
+</lyxtabular>
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+\begin_inset Caption Standard
+
+\begin_layout Plain Layout
+Number of wins,
+ ties and losses of DSP–L2 against conventional L2 regularization across the investigated experimental configurations.
+ Comparisons are based on mean classification error and median unfiltered test MSE for classification and regression,
+ respectively.
+\begin_inset CommandInset label
+LatexCommand label
+name "tab:Number-of-wins-"
+
+\end_inset
+
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Plain Layout
+
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
 \begin_layout Section
 Conclusions
+\begin_inset CommandInset label
+LatexCommand label
+name "sec:Conclusions"
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Standard
+In the current work,
+ a differentiable saturation penalty (DSP) was introduced to reduce the saturation of the hidden processing units of artificial neural networks during the training procedure.
+ The proposed penalty was investigated both independently and in combination with conventional L2 regularization.
+ Additionally,
+ a selective version of the proposed technique was investigated,
+ in which only a predefined proportion of the hidden processing units participates in the calculation of the penalty.
+\end_layout
+
+\begin_layout Standard
+The proposed techniques were evaluated on an extensive collection of 85 benchmark datasets,
+ comprising 57 classification and 28 regression problems.
+ From the experimental results,
+ the following conclusions can be drawn:
+\end_layout
+
+\begin_layout Enumerate
+The combination of the proposed saturation penalty with conventional L2 regularization substantially reduces the degree of saturation of the hidden processing units.
+ The hybrid DSP–L2 technique achieved the lowest average saturation percentage in all investigated experimental configurations for both reference thresholds.
+\end_layout
+
+\begin_layout Enumerate
+For classification problems,
+ the hybrid technique appears to be particularly effective when the original input patterns are used without normalization.
+ When input normalization is applied,
+ conventional L2 regularization achieves slightly better average classification performance.
+\end_layout
+
+\begin_layout Enumerate
+For regression problems,
+ the hybrid technique achieved the lowest mean rank for all three investigated loss functions,
+ both with and without input normalization.
+ However,
+ its advantage over conventional L2 regularization was statistically significant only when the MSE loss function was employed without input normalization.
+\end_layout
+
+\begin_layout Enumerate
+The incorporation of both regularization terms considerably reduces the number of objective function evaluations compared with standard training.
+ The observed reduction ranges from approximately 35% to 69% for classification problems and from 52% to 81% for regression problems.
+\end_layout
+
+\begin_layout Enumerate
+Both conventional L2 regularization and the hybrid DSP–L2 technique exhibit low percentages of unusually large regression errors according to the employed IQR criterion,
+ indicating the importance of weight regularization in the robustness of the training procedure.
+\end_layout
+
+\begin_layout Standard
+The experimental results suggest that the simultaneous consideration of weight magnitudes and hidden-neuron pre-activations constitutes an effective regularization strategy for the training of artificial neural networks.
+ Nevertheless,
+ the reduction of neuron saturation alone does not necessarily lead to improved generalization performance,
+ and the benefits of the proposed technique depend on the characteristics of the objective problem and the preprocessing of the input patterns.
+\end_layout
+
+\begin_layout Standard
+The current investigation was restricted to feedforward neural networks with a single hidden layer and sigmoid activation functions.
+ Future research could include the extension of the proposed methodology to neural networks with multiple hidden layers,
+ other activation functions and alternative optimization techniques.
+ Furthermore,
+ the development of adaptive mechanisms for the adjustment of the saturation threshold and the associated regularization coefficients during the training procedure could constitute another interesting direction for future research.
 \end_layout
 
 \begin_layout Standard
@@ -47928,6 +50966,778 @@ References
 \begin_layout Bibliography
 \begin_inset CommandInset bibitem
 LatexCommand bibitem
+key "nn1"
+literal "false"
+
+\end_inset
+
+Haykin,
+ S.
+ Neural Networks and Learning Machines,
+ 3rd ed.;
+ Pearson:
+ Upper Saddle River,
+ NJ,
+ USA,
+ 2009.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nn2"
+literal "false"
+
+\end_inset
+
+Bishop,
+ C.M.
+ Neural Networks for Pattern Recognition;
+ Oxford University Press:
+ Oxford,
+ UK,
+ 1995.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnImage"
+literal "false"
+
+\end_inset
+
+Krizhevsky,
+ A.;
+ Sutskever,
+ I.;
+ Hinton,
+ G.E.
+ ImageNet classification with deep convolutional neural networks.
+ Advances in Neural Information Processing Systems 2012,
+ 25,
+ 1097–1105.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnTime"
+literal "false"
+
+\end_inset
+
+Tealab,
+ A.
+ Time series forecasting using artificial neural networks methodologies:
+ A systematic review.
+ Future Computing and Informatics Journal 2018,
+ 3,
+ 334–340.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnCredit"
+literal "false"
+
+\end_inset
+
+Huang,
+ Z.;
+ Chen,
+ H.;
+ Hsu,
+ C.J.;
+ Chen,
+ W.H.;
+ Wu,
+ S.
+ Credit rating analysis with support vector machines and neural networks:
+ A market comparative study.
+ Decision Support Systems 2004,
+ 37,
+ 543–558.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnPhysics"
+literal "false"
+
+\end_inset
+
+Baldi,
+ P.;
+ Cranmer,
+ K.;
+ Faucett,
+ T.;
+ Sadowski,
+ P.;
+ Whiteson,
+ D.
+ Parameterized neural networks for high-energy physics.
+ European Physical Journal C 2016,
+ 76,
+ 235.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnDrug"
+literal "false"
+
+\end_inset
+
+Baskin,
+ I.I.;
+ Winkler,
+ D.;
+ Tetko,
+ I.V.
+ A renaissance of neural networks in drug discovery.
+ Expert Opinion on Drug Discovery 2016,
+ 11,
+ 785–795.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnSec"
+literal "false"
+
+\end_inset
+
+Chen,
+ M.;
+ Challita,
+ U.;
+ Saad,
+ W.;
+ Yin,
+ C.;
+ Debbah,
+ M.
+ Artificial neural networks-based machine learning for wireless networks:
+ A tutorial.
+ IEEE Communications Surveys & Tutorials 2019,
+ 21,
+ 3039–3071.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnBP"
+literal "false"
+
+\end_inset
+
+Rumelhart,
+ D.E.;
+ Hinton,
+ G.E.;
+ Williams,
+ R.J.
+ Learning representations by back-propagating errors.
+ Nature 1986,
+ 323,
+ 533–536.
+ 
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+https://doi.org/10.1038/323533a0
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnRPROP"
+literal "false"
+
+\end_inset
+
+Riedmiller,
+ M.;
+ Braun,
+ H.
+ A direct adaptive method for faster backpropagation learning:
+ The RPROP algorithm.
+ In Proceedings of the IEEE International Conference on Neural Networks,
+ 1993;
+ pp.
+ 586–591.
+ 
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+https://doi.org/10.1109/ICNN.1993.298623
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnADAM"
+literal "false"
+
+\end_inset
+
+Kingma,
+ D.P.;
+ Ba,
+ J.
+ Adam:
+ A method for stochastic optimization.
+ In Proceedings of the International Conference on Learning Representations (ICLR),
+ 2015.
+ 
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+https://arxiv.org/abs/1412.6980
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnBFGS"
+literal "false"
+
+\end_inset
+
+Nocedal,
+ J.;
+ Wright,
+ S.J.
+ Numerical Optimization,
+ 2nd ed.;
+ Springer:
+ New York,
+ NY,
+ USA,
+ 2006.
+ 
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+https://doi.org/10.1007/978-0-387-40065-5
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnEV1"
+literal "false"
+
+\end_inset
+
+Yao,
+ X.
+ Evolving artificial neural networks.
+ Proceedings of the IEEE 1999,
+ 87,
+ 1423–1447.
+ 
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+https://doi.org/10.1109/5.784219
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnEV2"
+literal "false"
+
+\end_inset
+
+Slowik,
+ A.;
+ Kwasnicka,
+ H.
+ Evolutionary algorithms and their applications to engineering problems.
+ Neural Computing and Applications 2020,
+ 32,
+ 12363–12379.
+ 
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+https://doi.org/10.1007/s00521-020-04832-8
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnActiv"
+literal "false"
+
+\end_inset
+
+Rasamoelina,
+ A.D.;
+ Adjailia,
+ F.;
+ Sinčák,
+ P.
+ A review of activation function for artificial neural network.
+ In Proceedings of the 2020 IEEE 18th World Symposium on Applied Machine Intelligence and Informatics (SAMI),
+ 2020;
+ pp.
+ 281–286.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnGlorot"
+literal "false"
+
+\end_inset
+
+Glorot,
+ X.;
+ Bengio,
+ Y.
+ Understanding the difficulty of training deep feedforward neural networks.
+ Proceedings of Machine Learning Research 2010,
+ 9,
+ 249–256.
+ 
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+https://proceedings.mlr.press/v9/glorot10a.html
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnRec1"
+literal "false"
+
+\end_inset
+
+Bengio,
+ Y.;
+ Simard,
+ P.;
+ Frasconi,
+ P.
+ Learning long-term dependencies with gradient descent is difficult.
+ IEEE Transactions on Neural Networks 1994,
+ 5,
+ 157–166.
+ 
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+https://doi.org/10.1109/72.279181
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnRec2"
+literal "false"
+
+\end_inset
+
+Pascanu,
+ R.;
+ Mikolov,
+ T.;
+ Bengio,
+ Y.
+ On the difficulty of training recurrent neural networks.
+ Proceedings of Machine Learning Research 2013,
+ 28,
+ 1310–1318.
+ 
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+https://proceedings.mlr.press/v28/pascanu13.html
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnEarly"
+literal "false"
+
+\end_inset
+
+Prechelt,
+ L.
+ Early stopping—
+but when?
+ In Neural Networks:
+ Tricks of the Trade;
+ Springer:
+ Berlin/Heidelberg,
+ Germany,
+ 1998;
+ pp.
+ 55–69.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnPruning"
+literal "false"
+
+\end_inset
+
+LeCun,
+ Y.;
+ Denker,
+ J.S.;
+ Solla,
+ S.A.
+ Optimal brain damage.
+ Advances in Neural Information Processing Systems 1990,
+ 2,
+ 598–605.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnDecay"
+literal "false"
+
+\end_inset
+
+Krogh,
+ A.;
+ Hertz,
+ J.A.
+ A simple weight decay can improve generalization.
+ Advances in Neural Information Processing Systems 1992,
+ 4,
+ 950–957.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnDropout"
+literal "false"
+
+\end_inset
+
+Srivastava,
+ N.;
+ Hinton,
+ G.;
+ Krizhevsky,
+ A.;
+ Sutskever,
+ I.;
+ Salakhutdinov,
+ R.
+ Dropout:
+ A simple way to prevent neural networks from overfitting.
+ Journal of Machine Learning Research 2014,
+ 15,
+ 1929–1958.
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+ https://jmlr.org/papers/v15/srivastava14a.html
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnHE"
+literal "false"
+
+\end_inset
+
+He,
+ K.;
+ Zhang,
+ X.;
+ Ren,
+ S.;
+ Sun,
+ J.
+ Delving deep into rectifiers:
+ Surpassing human-level performance on ImageNet classification.
+ In Proceedings of the IEEE International Conference on Computer Vision (ICCV),
+ 2015;
+ pp.
+ 1026–1034.
+ 
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+https://doi.org/10.1109/ICCV.2015.123
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnNORM"
+literal "false"
+
+\end_inset
+
+LeCun,
+ Y.;
+ Bottou,
+ L.;
+ Orr,
+ G.B.;
+ Müller,
+ K.R.
+ Efficient backprop.
+ In Neural Networks:
+ Tricks of the Trade;
+ Springer:
+ Berlin/Heidelberg,
+ Germany,
+ 1998;
+ pp.
+ 9–50.
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnReg"
+literal "false"
+
+\end_inset
+
+Kadra,
+ A.;
+ Lindauer,
+ M.;
+ Hutter,
+ F.;
+ Grabocka,
+ J.
+ Well-tuned simple nets excel on tabular datasets.
+ Advances in Neural Information Processing Systems 2021,
+ 34,
+ 23928–23941.
+ 
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+https://arxiv.org/abs/2106.11189
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnTab1"
+literal "false"
+
+\end_inset
+
+Shwartz-Ziv,
+ R.;
+ Armon,
+ A.
+ Tabular data:
+ Deep learning is not all you need.
+ Information Fusion 2022,
+ 81,
+ 84–90.
+ 
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+https://doi.org/10.1016/j.inffus.2021.11.011
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnTab2"
+literal "false"
+
+\end_inset
+
+27.
+ Grinsztajn,
+ L.;
+ Oyallon,
+ E.;
+ Varoquaux,
+ G.
+ Why do tree-based models still outperform deep learning on typical tabular data?
+ Advances in Neural Information Processing Systems 2022,
+ 35,
+ 507–520.
+ 
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+https://arxiv.org/abs/2207.08815
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnLecunReg"
+literal "false"
+
+\end_inset
+
+Goroshin,
+ R.;
+ LeCun,
+ Y.
+ Saturating auto-encoders.
+ In Proceedings of the International Conference on Learning Representations (ICLR),
+ 2013.
+ 
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+https://arxiv.org/abs/1301.3577
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "nnAdapt"
+literal "false"
+
+\end_inset
+
+Geadah,
+ V.;
+ Horoi,
+ S.;
+ Kerg,
+ G.;
+ Wolf,
+ G.;
+ Lajoie,
+ G.
+ Neural networks with optimized single-neuron adaptation uncover biologically plausible regularization.
+ PLoS Computational Biology 2024,
+ 20,
+ e1012567.
+\begin_inset Flex URL
+status collapsed
+
+\begin_layout Plain Layout
+https://doi.org/10.1371/journal.pcbi.1012567
+\end_layout
+
+\end_inset
+
+
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
 key "Huber1964"
 literal "false"
 
@@ -48005,6 +51815,27 @@ status collapsed
 \end_inset
 
 
+\end_layout
+
+\begin_layout Bibliography
+\begin_inset CommandInset bibitem
+LatexCommand bibitem
+key "Powell"
+literal "true"
+
+\end_inset
+
+M.J.D Powell,
+ A Tolerant Algorithm for Linearly Constrained Optimization Calculations,
+ Mathematical Programming 
+\series bold
+45
+\series default
+,
+ pp.
+ 547-566,
+ 1989.
+ 
 \end_layout
 
 \begin_layout Bibliography
