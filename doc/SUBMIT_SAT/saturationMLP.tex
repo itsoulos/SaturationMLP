@@ -1,0 +1,3782 @@
+%% LyX 2.5.3 created this file.  For more info, see https://www.lyx.org/.
+%% Do not edit unless you really know what you are doing.
+\documentclass[journal,article,submit,pdftex,moreauthors]{Definitions/mdpi}
+\usepackage{textcomp}
+\usepackage[utf8]{inputenc}
+\synctex=-1
+\usepackage{float}
+\usepackage{url}
+\usepackage{varwidth}
+\usepackage{amsmath}
+\usepackage{graphicx}
+
+\makeatletter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
+
+\Title{Mitigating Neuron Saturation in Neural Networks: A Unified Regularization
+Framework for Improved Generalization and Robustness}
+
+\Author{Ioannis G. Tsoulos$^{1,*}$ and Vasileios Charilogis$^{2}$}
+
+
+\address{$^{1}\quad$Department of Informatics and Telecommunications. University
+of Ioannina, Greece; itsoulos@uoi.gr\\
+$^{2}\quad$Department of Informatics and Telecommunications. University
+of Ioannina, Greece; charilog@uoi.gr}
+
+
+\corres{Correspondence: itsoulos@uoi.gr}
+
+
+\abstract{The saturation of activation functions during neural network training
+may adversely affect optimization efficiency, numerical stability,
+and generalization performance. This work investigates a unified regularization
+framework for mitigating neuron saturation in feedforward neural networks
+through the combined consideration of weight magnitudes and neuron
+activation states. A Differentiable Saturation Penalty (DSP) is introduced
+to directly penalize excessive pre-activation values during the training
+process. Several regularization strategies are investigated, including
+conventional L2 regularization, hidden-layer weight regularization,
+selective saturation penalization, and a hybrid approach combining
+DSP with L2 regularization. An extensive experimental evaluation is
+conducted on 85 benchmark datasets, comprising 57 classification and
+28 regression problems. The proposed framework is evaluated under
+different preprocessing conditions, including training with and without
+input normalization. Particular attention is given to predictive performance,
+the degree of neuron saturation, computational efficiency, and the
+robustness of the training process. Preliminary experimental results
+indicate that the hybrid DSP-L2 approach can substantially reduce
+neuron saturation while maintaining or improving generalization performance.
+Furthermore, the combined regularization strategy appears particularly
+effective in regression problems, where it considerably reduces the
+occurrence of extreme prediction errors and, in many cases, the computational
+effort required for training. The overall findings suggest that the
+simultaneous control of weight magnitudes and neuron saturation constitutes
+a promising direction for developing more robust and computationally
+efficient neural network training methodologies.}
+
+
+\keyword{Neural networks; neuron saturation; regularization; differentiable
+saturation penalty; L2 regularization; numerical optimization; classification;
+regression; generalization; computational efficiency.}
+
+\DeclareTextSymbolDefault{\textquotedbl}{T1}
+%% Because html converters don't know tabularnewline
+\providecommand{\tabularnewline}{\\}
+%% Variable width box for table cells
+\newenvironment{cellvarwidth}[1][t]
+    {\begin{varwidth}[#1]{\linewidth}}
+    {\@finalstrut\@arstrutbox\end{varwidth}}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+%  LaTeX support: latex@mdpi.com
+%  For support, please attach all files needed for compiling as well as the log file, and specify your operating system, LaTeX version, and LaTeX editor.
+%=================================================================
+%\documentclass[preprints,article,submit,pdftex,moreauthors]{Definitions/mdpi}
+% For posting an early version of this manuscript as a preprint, you may use "preprints" as the journal. Changing "submit" to "accept" before posting will remove line numbers.
+% Below journals will use APA reference format:
+% admsci, aieduc, behavsci, businesses, econometrics, economies, education, ejihpe, famsci, games, humans, ijcs, ijfs, jintelligence, journalmedia, jrfm, jsam, languages, peacestud, psycholint, publications, tourismhosp, youth
+% Below journals will use Chicago reference format:
+% arts, genealogy, histories, humanities, laws, literature, religions, risks, socsci
+%--------------------
+% Class Options:
+%--------------------
+%----------
+% journal
+%----------
+% Choose between the following MDPI journals:
+% accountaudit, acoustics, actuators, addictions, adhesives, admsci, adolescents, aerobiology, aerospace, agriculture, agriengineering, agrochemicals, agronomy, ai, aichem, aieduc, aieng, aimater, aimed, aipa, air, aisens, algorithms, allergies, alloys, amh, analog, analytica, analytics, anatomia, anesthres, animals, antibiotics, antibodies, antioxidants, applbiosci, appliedchem, appliedmath, appliedphys, applmech, applmicrobiol, applnano, applsci, aquacj, architecture, arm, arthropoda, arts, asc, asi, astronautics, astronomy, atmosphere, atoms, audiolres, automation, axioms, bacteria, batteries, bdcc, behavsci, beverages, biochem, bioengineering, biologics, biology, biomass, biomechanics, biomed, biomedicines, biomedinformatics, biomimetics, biomolecules, biophysica, bioresourbioprod, biosensors, biosphere, biotech, birds, blockchains, bloods, blsf, brainsci, breath, buildings, businesses, cancers, carbon, cardio, cardiogenetics, cardiovascmed, catalysts, cells, ceramics, challenges, chemengineering, chemistry, chemosensors, chemproc, children, chips, cimb, civileng, cleantechnol, climate, clinbioenerg, clinpract, clockssleep, cmd, cmtr, coasts, coatings, colloids, colorants, commodities, complexities, complications, compounds, computation, computers, condensedmatter, conservation, constrmater, cosmetics, covid, crops, cryo, cryptography, crystals, csmf, ctn, culture, curroncol, cyber, dairy, data, ddc, dentistry, dermato, dermatopathology, designs, devices, dhi, diabetology, diagnostics, dietetics, digital, disabilities, diseases, diversity, dna, drones, dynamics, earth, ebj, ecm, ecologies, econometrics, economies, edm, education, eesp, ejihpe, electricity, electrochem, electronicmat, electronics, encyclopedia, endocrines, energies, eng, engproc, entomology, entropy, environments, environremediat, epidemiologia, epigenomes, esa, est, famsci, fermentation, fibers, fintech, fire, fishes, fluids, foods, forecasting, forensicsci, forests, fossstud, foundations, fractalfract, fuels, future, futureinternet, futurepharmacol, futurephys, futuretransp, galaxies, games, gases, gastroent, gastrointestdisord, gastronomy, gels, genealogy, genes, geographies, geohazards, geomatics, geometry, geosciences, geotechnics, geriatrics, germs, glacies, grasses, green, greenhealth, gucdd, hardware, hazardousmatters, healthcare, hearts, hemato, hematolrep, hep, heritage, higheredu, highthroughput, histories, horticulturae, hospitals, humanities, humans, hydrobiology, hydrogen, hydrology, hydropower, hygiene, idr, iic, ijcs, ijem, ijerph, ijfs, ijgi, ijmd, ijms, ijns, ijom, ijpb, ijt, ijtm, ijtpp, ime, immuno, informatics, information, infrastructures, inorganics, insects, instruments, inventions, iot, j, jaestheticmed, jal, jcdd, jcm, jcp, jcrm, jcs, jcto, jdad, jdb, jdream, jemr, jeta, jfb, jfmk, jgbg, jgg, jimaging, jintelligence, jlpea, jmahp, jmmp, jmms, jmp, jmse, jne, jnt, jof, joi, joitmc, joma, jop, joptm, jor, journalmedia, jox, jpbi, jphytomed, jpm, jrfm, jsam, jsan, jtaer, jvd, jzbg, kidneydial, kinasesphosphatases, knowledge, labmed, laboratories, lae, land, languages, laws, life, lights, limnolrev, lipidology, liquids, literature, livers, logics, logistics, lubricants, lymphatics, machines, macromol, magnetism, magnetochemistry, make, marinedrugs, materials, materproc, mathematics, mca, measurements, medicina, medicines, medsci, membranes, merits, metabolites, metals, meteorology, methane, metrics, metrology, micro, microarrays, microbiolres, microelectronics, micromachines, microorganisms, microplastics, microwave, minerals, mining, mmphys, modelling, molbank, molecules, mps, msf, mti, multimedia, muscles, nanoenergyadv, nanomanufacturing, nanomaterials, ncrna, ndt, network, neuroglia, neuroimaging, neurolint, neurosci, nitrogen, notspecified, nursrep, nutraceuticals, nutrients, obesities, occuphealth, oceans, ohbm, onco, optics, oral, organics, organoids, osteology, oxygen, pandemics, parasites, parasitologia, particles, pathogens, pathophysiology, peacestud, pediatrrep, pets, pharmaceuticals, pharmaceutics, pharmacoepidemiology, pharmacy, philosophies, photochem, photonics, phycology, physchem, physics, physiologia, plants, plasma, platforms, pollutants, polymers, polysaccharides, populations, poultry, powders, precipitation, precisoncol, preprints, proceedings, processes, prosthesis, proteomes, psf, psychiatryint, psychoactives, psycholint, publications, purification, quantumrep, quaternary, qubs, radiation, rdt, reactions, realestate, receptors, recycling, regeneration, religions, remotesensing, reports, reprodmed, resources, rheumato, risks, rjpm, robotics, rsee, ruminants, safety, sci, scipharm, sclerosis, seeds, sensors, separations, sexes, shi, signals, sinusitis, siuj, skins, smartcities, sna, societies, socsci, software, soilsystems, solar, solids, spectroscj, sports, standards, stats, std, stratsediment, stresses, surfaces, surgeries, suschem, sustainability, symmetry, synbio, systems, tae, targets, taxonomy, technologies, telecom, test, textiles, thalassrep, therapeutics, thermo, timespace, tomography, tourismhosp, toxics, toxins, tph, transplantology, transportation, traumacare, traumas, tri, tropicalmed, universe, urbansci, uro, vaccines, vehicles, venereology, vetsci, vibration, virtualworlds, viruses, vision, waste, water, welding, wem, wevj, wild, wind, women, world, youth, zoonoticdis
+%---------
+% article
+%---------
+% The default type of manuscript is "article", but can be replaced by:
+% abstract, addendum, article, book, bookreview, briefreport, casereport, comment, commentary, communication, conferenceproceedings, correction, conferencereport, entry, expressionofconcern, extendedabstract, datadescriptor, editorial, essay, erratum, hypothesis, interestingimage, obituary, opinion, projectreport, reply, retraction, review, perspective, protocol, shortnote, studyprotocol, systematicreview, supfile, technicalnote, viewpoint, guidelines, registeredreport, tutorial
+% supfile = supplementary materials
+%----------
+% submit
+%----------
+% The class option "submit" will be changed to "accept" by the Editorial Office when the paper is accepted. This will only make changes to the frontpage (e.g., the logo of the journal will get visible), the headings, and the copyright information. Also, line numbering will be removed. Journal info and pagination for accepted papers will also be assigned by the Editorial Office.
+%------------------
+% moreauthors
+%------------------
+% If there is only one author the class option oneauthor should be used. Otherwise use the class option moreauthors.
+%---------
+% pdftex
+%---------
+% The option pdftex is for use with pdfLaTeX. If eps figures are used, remove the option pdftex and use LaTeX and dvi2pdf.
+%=================================================================
+% MDPI internal commands - do not modify
+\firstpage{1}
+\setcounter{page}{\@firstpage}
+\pubvolume{1}
+\issuenum{1}
+\articlenumber{0}
+\pubyear{2026}
+\copyrightyear{2026}
+%\externaleditor{Firstname Lastname} % More than 1 editor, please add `` and '' before the last editor name
+\datereceived{}
+\daterevised{ } % Comment out if no revised date
+\dateaccepted{}
+\datepublished{}
+%\datecorrected{} % For corrected papers include a "Corrected: XXX" date in the original paper.
+%\dateretracted{} % For retracted papers include a "RETRACTED: XXX" date in the original paper.
+%\doinum{} % Used for some special journals, like molbank
+%\pdfoutput=1 % Uncommented for upload to arXiv.org
+%\CorrStatement{yes}  % For updates
+%\longauthorlist{yes} % For many authors that exceed the left citation part
+%\IsAssociation{yes} % For association journals
+%=================================================================
+% Add packages and commands here. The following packages are loaded in our class file: fontenc, inputenc, calc, indentfirst, fancyhdr, graphicx, epstopdf, lastpage, ifthen, lineno, float, amsmath, setspace, enumitem, mathpazo, booktabs, titlesec, etoolbox, tabto, xcolor, soul, multirow, microtype, tikz, totcount, changepage, attrib, upgreek, cleveref, amsthm, hyphenat, natbib, hyperref, footmisc, url, geometry, newfloat, caption
+%=================================================================
+%% Please use the following mathematics environments: Theorem, Lemma, Corollary, Proposition, Characterization, Property, Problem, Example, ExamplesandDefinitions, Hypothesis, Remark, Definition, Notation, Assumption
+%% For proofs, please use the proof environment (the amsthm package is loaded by the MDPI class).
+%=================================================================
+% The fields PACS, MSC, and JEL may be left empty or commented out if not applicable
+%\PACS{J0101}
+%\MSC{}
+%\JEL{}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Diversity
+%\LSID{\url{http://}}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Applied Sciences:
+%\featuredapplication{Authors are encouraged to provide a concise description of the specific application or a potential application of the work. This section is not mandatory.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Data:
+%\dataset{DOI number or link to the deposited data set in cases where the data set is published or set to be published separately. If the data set is submitted and will be published as a supplement to this paper in the journal Data, this field will be filled by the editors of the journal. In this case, please make sure to submit the data set as a supplement when entering your manuscript into our manuscript editorial system.}
+%\datasetlicense{license under which the data set is made available (CC0, CC-BY, CC-BY-SA, CC-BY-NC, etc.)}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal BioTech, Fishes, Neuroimaging and Toxins
+%\keycontribution{The breakthroughs or highlights of the manuscript. Authors can write one or two sentences to describe the most important part of the paper.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Only for the journal Encyclopedia
+%\encyclopediadef{Instead of the abstract}
+%\entrylink{The Link to this entry published on the encyclopedia platform.}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Different journals have different requirements. Please check the specific journal guidelines in the "Instructions for Authors" on the journal's official website.
+%\addhighlights{yes}
+%\renewcommand{\addhighlights}{%
+%
+%\noindent The goal is to increase the discoverability and readability of the article via search engines and other scholars. Highlights should not be a copy of the abstract, but a simple text allowing the reader to quickly and simplified find out what the article is about and what can be cited from it. Each of these parts should be devoted up to 2 bullet points.\vspace{3pt}\\
+%\textbf{What are the main findings?}
+% \begin{itemize}[labelsep=2.5mm,topsep=-3pt]
+% \item First bullet.
+% \item Second bullet.
+% \end{itemize}\vspace{3pt}
+%\textbf{What are the implications of the main findings?}
+% \begin{itemize}[labelsep=2.5mm,topsep=-3pt]
+% \item First bullet.
+% \item Second bullet.
+% \end{itemize}
+%}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{booktabs}
+
+\makeatother
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+Artificial neural networks are among the most frequently used machine
+learning models for the solution of classification and regression
+problems \citep{nn1,nn2}. These models have been applied successfully
+during the past decades to a series of practical problems, such as
+image processing \citep{nnImage}, time series forecasting \citep{nnTime},
+economic problems \citep{nnCredit}, problems arising in experiments
+in physics \citep{nnPhysics}, drug discovery \citep{nnDrug}, computer
+networks \citep{nnSec}, etc. The efficient application of artificial
+neural networks to these problems requires the appropriate adjustment
+of their parameters through the incorporation of optimization techniques.
+
+A variety of optimization methods has been proposed in the related
+literature for the training of artificial neural networks, such as
+the Back Propagation algorithm \citep{nnBP}, the RPROP method \citep{nnRPROP},
+the ADAM method \citep{nnADAM} and optimization techniques based
+on the BFGS procedure \citep{nnBFGS}. Additionally, global optimization
+methods have been employed for this purpose, such as Genetic Algorithms,
+Particle Swarm Optimization, Simulated Annealing and Differential
+Evolution \citep{nnEV1,nnEV2}. However, the training of artificial
+neural networks remains a difficult numerical problem, mainly due
+to the nonlinear nature of the associated error function and the potentially
+large number of parameters that have to be adjusted.
+
+An important factor that affects the training procedure is the activation
+function employed in the processing units of the artificial neural
+network. A series of activation functions has been proposed in the
+related literature, such as the sigmoid function, the hyperbolic tangent
+function and the Rectified Linear Unit (ReLU). A review of activation
+functions for artificial neural networks can be found in the work
+of Rasamoelina et al. \citep{nnActiv}. The sigmoid function exhibits
+a particular numerical behavior for large absolute values of its argument.
+More specifically, the function rapidly approaches the value of 1
+for large positive values and the value of 0 for large negative values.
+In both cases, the derivative of the activation function approaches
+zero, reducing the contribution of the corresponding processing unit
+to the gradient of the training error.
+
+The previously mentioned situation, commonly referred to as neuron
+saturation, may considerably affect the efficiency of gradient-based
+optimization techniques. Glorot and Bengio \citep{nnGlorot} investigated
+the difficulties associated with the training of deep feedforward
+neural networks and studied the effect of sigmoid saturation on the
+training procedure. Moreover, the problem of vanishing gradients has
+been investigated in a series of publications, particularly in the
+training of recurrent neural networks \citep{nnRec1,nnRec2}.
+
+The saturation of the processing units may occur as a result of large
+values of the neural network parameters or large numerical values
+of the input patterns of the objective problem. Consequently, an artificial
+neural network may contain a considerable number of saturated processing
+units, even when the corresponding training error is relatively low.
+This observation motivates the investigation of training techniques
+that explicitly take into consideration the saturation of the activation
+functions.
+
+Several techniques have been proposed to improve the generalization
+capabilities of artificial neural networks, such as early stopping
+\citep{nnEarly}, pruning methods \citep{nnPruning}, weight decay
+\citep{nnDecay} and dropout \citep{nnDropout}. Among these techniques,
+L2 regularization is frequently employed to restrict the magnitude
+of the neural network weights by incorporating an additional term
+into the objective function. Although this technique may indirectly
+reduce the saturation of the processing units, it does not explicitly
+take into consideration the arguments of the activation functions.
+Even relatively small weights may produce large pre-activation values
+when the input patterns of the objective problem contain features
+with large numerical values.
+
+Another direction of research concerns the appropriate initialization
+of the parameters of artificial neural networks. In this direction,
+Glorot and Bengio \citep{nnGlorot} proposed an initialization technique
+that takes into consideration the number of input and output units
+of each layer. Similarly, He et al. \citep{nnHE} proposed an initialization
+technique for neural networks employing rectified activation functions.
+Although these techniques may improve the numerical behavior of the
+neural network during the initial stages of training, they do not
+directly penalize the occurrence of neuron saturation during the subsequent
+optimization procedure. Furthermore, the normalization of the input
+patterns \citep{nnNORM} may facilitate the training procedure but
+does not impose any direct restriction on the degree of saturation
+of the processing units.
+
+The regularization of artificial neural networks remains an active
+research topic, particularly for problems involving tabular data.
+Kadra et al. \citep{nnReg} investigated the simultaneous application
+of several regularization techniques to conventional multilayer perceptrons
+and demonstrated the importance of selecting appropriate combinations
+of these techniques. Similarly, recent comparative studies \citep{nnTab1,nnTab2}
+have highlighted the difficulties associated with the efficient application
+of neural networks to tabular classification and regression problems.
+
+Apart from the regularization of the parameters of artificial neural
+networks, several studies have considered the behavior of the activation
+functions themselves. Goroshin and LeCun \citep{nnLecunReg} proposed
+a regularization technique that encourages the saturation of processing
+units in autoencoders to restrict their reconstruction capabilities
+outside the data manifold. More recently, Geadah et al. \citep{nnAdapt}
+investigated the adaptation of individual activation functions in
+recurrent neural networks and demonstrated the potential of such mechanisms
+to improve robustness against changes in the input data. These studies
+indicate that the appropriate treatment of activation states depends
+on the architecture and the objective problem of the neural network.
+
+The question addressed in the current work is whether the direct penalization
+of excessive pre-activation values can improve the training procedure
+beyond the improvements obtained through conventional weight regularization
+and input normalization.
+
+The current work introduces a Differentiable Saturation Penalty (DSP),
+which is incorporated directly into the objective function used for
+the training of artificial neural networks. The proposed penalty takes
+into consideration not only the occurrence of saturation but also
+the magnitude by which the argument of the activation function exceeds
+a predefined threshold. Additionally, the analytical derivatives of
+the proposed penalty with respect to the parameters of the hidden
+processing units can be calculated without the incorporation of the
+derivative of the sigmoid function. Hence, the proposed penalty can
+provide a corrective gradient even in regions where the derivative
+of the sigmoid function is close to zero.
+
+Apart from the direct application of the proposed penalty to all hidden
+processing units, a selective version is investigated, in which only
+a subset of the processing units participates in the calculation of
+the penalty. Moreover, a hybrid training technique is proposed through
+the combination of DSP and conventional L2 regularization. The purpose
+of this combination is to control simultaneously the magnitude of
+the neural network weights and the pre-activation values of the hidden
+processing units.
+
+The main contributions of the current work can be summarized as follows:
+\begin{enumerate}
+\item The introduction of a continuously differentiable penalty function
+that directly penalizes excessive pre-activation values during the
+training procedure.
+\item The investigation of a selective saturation penalization technique,
+in which only a predefined proportion of the hidden processing units
+is subjected to the proposed penalty.
+\item The combination of the proposed penalty with conventional L2 regularization
+in order to control both weight magnitudes and neuron saturation.
+\item The investigation of the effectiveness of the proposed techniques
+with respect to predictive performance, neuron saturation, computational
+effort and the occurrence of extreme prediction errors.
+\item The extensive experimental evaluation of the proposed techniques under
+different preprocessing conditions, output representations and training
+loss functions.
+\end{enumerate}
+The proposed techniques were evaluated on 85 benchmark datasets, comprising
+57 classification and 28 regression problems. For the classification
+datasets, different output representations and validation sampling
+procedures were investigated. Additionally, for the regression datasets,
+three different loss functions were employed: the Mean Squared Error,
+the Pseudo-Huber loss and the Log-Cosh loss. Comparative experiments
+were conducted both with and without normalization of the input patterns.
+
+The rest of this manuscript is organized as follows: the proposed
+techniques and the experimental methodology are presented in Section
+\ref{sec:Materials-and-Methods}, the experimental results are outlined
+and discussed in Section \ref{sec:Results}, and finally the conclusions
+of the current work are provided in Section \ref{sec:Conclusions}.
+
+\section{Materials and Methods\label{sec:Materials-and-Methods}}
+
+In this work, a differentiable saturation penalty (DSP) is introduced
+to mitigate hidden-neuron saturation during neural network training.
+The proposed penalty is investigated both independently and in combination
+with conventional L2 regularization. Six training strategies are evaluated
+in terms of predictive performance, neuron saturation, computational
+efficiency, and robustness.
+
+\subsection{Neural network architecture}
+
+A fully connected feedforward neural network (multilayer perceptron,
+MLP) with a single hidden layer is employed. As illustrated in Figure
+\ref{fig:Architecture-of-the}, the input layer contains $d$ nodes,
+corresponding to the dimensionality of the input patterns, while the
+hidden and output layers contain $H$ and $K$ neurons, respectively.
+
+\begin{figure}[H]
+\includegraphics[scale=0.75]{nnarch}
+
+\caption{Architecture of the investigated feedforward neural network (schematic).\label{fig:Architecture-of-the}}
+
+\end{figure}
+Let the training dataset consist of $N$ patterns, with the $i$-th
+input represented by the vector $x_{i}\in\mathbb{R}^{d}$ . The pre-activation
+of the $j$-th hidden neuron is defined as
+\begin{equation}
+z_{ij}=b_{j}+\sum^{d}_{l=1}w_{jl}x_{il}\label{eq:nn1}
+\end{equation}
+where $w$ denotes the input-to-hidden connection weights and b denotes
+the hidden-layer biases. The hidden activation is obtained using the
+following equation:
+\begin{equation}
+h_{ij}=\sigma(z_{ij})\label{eq:nn2}
+\end{equation}
+ The sigmoid activation function is defined as
+\begin{equation}
+\sigma(x)=\frac{1}{1+\exp\left(-x\right)}\label{eq:sig}
+\end{equation}
+The output layer uses linear activation functions. The $k$-th output
+for the $i$-th pattern is therefore given by
+\begin{equation}
+\hat{y}_{ik}=c_{k}+\sum^{H}_{j=1}v_{kj}h_{ij}\label{eq:nn3}
+\end{equation}
+where $v$ denotes the hidden-to-output connection weights and $c$
+denotes the output biases. Combining these expressions yields the
+complete network model:
+\begin{equation}
+\hat{y}_{ik}=c_{k}+\sum^{H}_{j=1}\frac{v_{kj}}{1+\exp\left(-b_{j}-\sum^{d}_{l=1}w_{jl}x_{il}\right)}\label{eq:nn4}
+\end{equation}
+The total number of trainable parameters is
+
+\begin{equation}
+D=H(d+1)+K(H+1)\label{eq:NN}
+\end{equation}
+All weights and biases are collected in the parameter vector $\theta\in\mathbb{R}^{D}$,
+which is determined during training.
+
+For regression, a single output neuron is employed ($K=1$). For classification
+with $C$ classes, two output representations are investigated. With
+one-hot encoding, $K=C$, the target vector contains one unit entry
+and zeros elsewhere, and the predicted class corresponds to the largest
+output. With scalar encoding, $K=1$, and the sorted class labels
+are mapped to equally spaced targets:
+
+\begin{equation}
+t_{k}=\frac{k}{C-1},\qquad k=0,\ldots,C-1\label{eq:nn6}
+\end{equation}
+The predicted class is assigned to the nearest target after clipping
+the output to $[0,1]$. This representation introduces an artificial
+ordering among nominal classes and is investigated as an alternative
+experimental configuration.
+
+The derivative of the sigmoid activation function is
+\begin{equation}
+\sigma'(z)=\sigma(z)(1-\sigma(z))\label{eq:nn7}
+\end{equation}
+As shown in Figure \ref{fig:Sigmoid-activation-and}, the derivative
+approaches zero as the absolute pre-activation increases. At absolute
+pre-activation values of 5 and 10, the derivative is approximately
+0.00665 and 0.000045, respectively. Saturation thus attenuates the
+gradient propagated through the hidden activation.
+
+This observation constitutes the starting point of the present study.
+The main research objective is to investigate whether the direct penalization
+of excessive hidden-neuron pre-activations, either independently or
+in combination with weight regularization, can reduce neuron saturation
+while improving the generalization performance, computational efficiency,
+and numerical robustness of neural network training.
+
+\begin{figure}[H]
+\includegraphics[scale=0.7]{deriv}
+
+\caption{Sigmoid activation and its derivative, with reference thresholds at
+\textpm 5 and \textpm 10.\label{fig:Sigmoid-activation-and}}
+
+\end{figure}
+
+
+\subsection{Training loss functions\label{subsec:Training-loss-functions}}
+
+The mean squared error (MSE) is employed for classification and as
+the reference regression loss. With $t_{ik}$ denoting the target
+output, the loss is
+
+\begin{equation}
+E(\theta)=\frac{1}{NK}\sum^{N}_{i=1}\sum^{K}_{k=1}\left(\hat{y}_{ik}-t_{ik}\right)^{2}\label{eq:mse-1}
+\end{equation}
+For regression, two additional smooth losses were investigated to
+reduce the influence of large training residuals. Let $r_{i}=\hat{y_{i1}}-t_{i1}$
+and $\delta>0$. The Pseudo-Huber and Log-Cosh losses are defined
+as follows \citep{Huber1964,Barron2019,Saleh2022}:
+
+\begin{equation}
+E_{PH}(\boldsymbol{\theta})=\frac{1}{N}\sum^{N}_{i=1}2\delta^{2}\left(\sqrt{1+\left(\frac{r_{i}}{\delta}\right)^{2}}-1\right)\label{eq:nn10}
+\end{equation}
+
+and
+
+\begin{equation}
+E_{LC}=\frac{1}{N}\sum^{N}_{i}2\delta^{2}\log\cosh\left(\frac{r_{i}}{\delta}\right)\label{eq:nn11}
+\end{equation}
+
+The derivatives of the individual loss terms with respect to the residual
+are
+
+\begin{equation}
+\rho^{\prime}_{PH}(r)=\frac{2r}{\sqrt{1+(r/\delta)^{2}}}\label{eq:nn15}
+\end{equation}
+
+and 
+
+\begin{equation}
+\rho'_{LC}(r)=2\delta\tanh\left(\frac{r}{\delta}\right)\label{eq:nn16}
+\end{equation}
+Both losses are approximately quadratic near zero and approximately
+linear for large absolute residuals. Their derivatives are bounded
+by $2\delta$ in magnitude. The factor $2\delta^{2}$ gives the same
+local quadratic scaling as MSE. The scale $\delta$ was set to the
+population standard deviation of the targets in the current training
+partition (or 1 when that deviation was at most $10^{-12}$). All
+regression models were evaluated using test MSE regardless of the
+training loss.
+
+\subsection{Differentiable saturation penalty}
+
+As discussed in Section 2.1, the sigmoid derivative decreases as the
+absolute pre-activation increases, attenuating the gradient propagated
+to the hidden-layer parameters. To discourage excessive pre-activations
+directly, we introduce a differentiable saturation penalty (DSP).
+For a threshold F \textgreater{} 0, the individual penalty is defined
+as
+\begin{equation}
+q_{F}(z)=\max(0,|z|-F)^{2}\label{eq:qf1}
+\end{equation}
+Equivalently, the penalty can be expressed in piecewise form:
+\begin{equation}
+q_{F}(z)=\begin{cases}
+(z+F)^{2}, & z<-F,\\
+0, & |z|\leq F,\\
+(z-F)^{2}, & z>F.
+\end{cases}\label{eq:qf2}
+\end{equation}
+The penalty is zero within the interval {[}\textminus F, F{]} and
+increases quadratically outside it. Its first derivative is
+
+\begin{equation}
+q'_{F}(z)=2\operatorname{sign}(z)\max(0,|z|-F).\label{eq:qf3}
+\end{equation}
+Both the penalty and its first derivative are continuous over the
+entire real domain, including the boundary points $-F$ and $F$.
+The penalty is therefore suitable for gradient-based optimization.
+Figure \ref{fig:Differentiable-saturation-penalt} illustrates the
+penalty and its derivative for $F=5$.
+
+\begin{figure}[H]
+\includegraphics[scale=0.7]{fscheme}
+
+\caption{Differentiable saturation penalty and its first derivative as functions
+of the hidden-neuron pre-activation for $F=5$.\label{fig:Differentiable-saturation-penalt}}
+
+\end{figure}
+
+The average saturation penalty over all training patterns and hidden
+neurons is defined as
+
+\begin{equation}
+P_{F}(\theta)=\frac{1}{NH}\sum^{N}_{i=1}\sum^{H}_{j=1}q_{F}\left(z_{ij}\right)\label{eq:qf4}
+\end{equation}
+Using the pre-activation definition in Equation (1), the partial derivatives
+with respect to the hidden-layer weights and biases are obtained as
+
+\begin{equation}
+\frac{\partial P_{F}}{\partial w_{jl}}=\frac{1}{NH}\sum^{N}_{i=1}q\prime_{F}\left(z_{ij}\right)x_{il}\ ,\frac{\partial P_{F}}{\partial b_{j}}=\frac{1}{NH}\sum^{N}_{i=1}q\prime_{F}\left(z_{ij}\right)\label{eq:qf5}
+\end{equation}
+The derivatives with respect to the output-layer parameters are zero:
+
+\begin{equation}
+\frac{\partial P_{F}}{\partial v_{kj}}=0,\qquad\frac{\partial P_{F}}{\partial c_{k}}=0\label{eq:qf6}
+\end{equation}
+Unlike the predictive loss gradient, the penalty gradient does not
+contain the sigmoid derivative. It can therefore provide a corrective
+gradient with respect to hidden-layer parameters even when the sigmoid
+is strongly saturated. The penalty measures the magnitude of threshold
+violations rather than their frequency and is not bounded above.
+
+The proposed penalty is incorporated into the training process by
+augmenting the original loss function with an additional regularization
+term. The resulting objective function is
+
+\begin{equation}
+J_{\mathrm{DSP}}(\theta)=E(\theta)+\lambda P_{F}(\theta),\label{eq:qf7}
+\end{equation}
+where $E$ denotes the selected training loss and $\lambda\ge0$ controls
+the strength of the penalty. The gradient of the augmented objective
+is
+
+\begin{equation}
+\nabla_{\theta}J_{\mathrm{DSP}}=\nabla_{\theta}E+\lambda\nabla_{\theta}P_{F}.\label{eq:qf8}
+\end{equation}
+The parameter $\lambda$ controls the trade-off between fitting the
+training data and penalizing excessive pre-activations, whereas $F$
+determines the penalty-free interval. For $\lambda=0$, the objective
+reduces to standard training. The threshold used during optimization
+need not coincide with the fixed reference thresholds used to evaluate
+saturation in the experimental analysis.
+
+\subsection{Selective saturation penalization}
+
+Restricting the pre-activations of all hidden neurons may limit the
+representational flexibility of the network. To investigate this trade-off,
+a selective saturation penalization strategy is considered, in which
+DSP is applied only to a subset of the hidden neurons.
+
+Denote with $r\in[0,1]$ the selection ratio. At the beginning of
+each run, $H_{s}=\mbox{round}\left(rH\right)$ hidden neurons are
+sampled uniformly without replacement. Let $m=(m_{1},\ldots,m_{H})$
+denote a fixed binary mask identifying the hidden neurons subjected
+to saturation penalization. The selective saturation penalty, denoted
+by $P_{F,m}(\theta)$, is defined as
+
+\begin{equation}
+P_{F,m}(\theta)=\frac{1}{NH}\sum^{N}_{i=1}\sum^{H}_{j=1}m_{j}q_{F}(z_{ij}),\quad m_{j}\in\{0,1\}.\label{eq:sel1}
+\end{equation}
+
+The corresponding partial derivatives are
+
+\begin{equation}
+\frac{\partial P_{F,m}}{\partial w_{jl}}=\frac{m_{j}}{NH}\sum^{N}_{i=1}q^{\prime}_{F}(z_{ij})x_{il},\label{eq:sel2}
+\end{equation}
+
+\begin{equation}
+\frac{\partial P_{F,m}}{\partial b_{j}}=\frac{m_{j}}{NH}\sum^{N}_{i=1}q^{\prime}_{F}(z_{ij}).\label{eq:sel3}
+\end{equation}
+
+The derivatives with respect to the output-layer parameters are zero.
+The denominator remains $NH$ regardless of the number of selected
+neurons; thus, the selection ratio affects both the coverage and the
+effective strength of the penalty. The training objective is
+
+\begin{equation}
+J_{\mathrm{Selective}}(\theta)=E(\theta)+\lambda P_{F,m}(\theta)\label{eq:sel4}
+\end{equation}
+For $r=0$, the objective reduces to standard training, whereas for
+$r=1$, full DSP is recovered. Intermediate values leave a subset
+of hidden neurons without direct saturation penalization.
+
+\subsection{Weight regularization and hybrid objective}
+
+Conventional L2 regularization penalizes large connection weights
+and may indirectly reduce hidden-neuron saturation. Unlike DSP, however,
+it does not explicitly account for neuron pre-activations. Two squared-weight
+penalties are considered: one applied to all connection weights and
+another restricted to input-to-hidden weights. Biases are excluded
+from both penalties.
+
+\begin{equation}
+R_{H}(\theta)=\sum^{H}_{j=1}\sum^{d}_{l=1}w^{2}_{jl}\label{eq:w1}
+\end{equation}
+ and
+
+\begin{equation}
+R(\theta)=R_{H}(\theta)+\sum^{K}_{k=1}\sum^{H}_{j=1}v^{2}_{kj}\label{eq:w2}
+\end{equation}
+
+The corresponding objectives are
+
+\begin{equation}
+J_{\mathrm{L2}}(\theta)=E(\theta)+\alpha R(\theta)\label{eq:w3}
+\end{equation}
+ and
+
+\begin{equation}
+J_{\mathrm{L2H}}(\theta)=E(\theta)+\alpha R_{H}(\theta).\label{eq:eqj}
+\end{equation}
+
+The hidden-layer variant isolates the effect of penalizing input-to-hidden
+weights without directly penalizing output-layer weights. For either
+penalty, the derivative with respect to an included weight is twice
+that weight and is zero for excluded parameters.
+
+L2 and DSP address different aspects of training: L2 controls connection-weight
+magnitudes, whereas DSP directly penalizes excessive hidden-neuron
+pre-activations. Motivated by these complementary properties, the
+hybrid objective is defined as
+
+\begin{equation}
+J_{\mathrm{DSP-L2}}(\theta)=E(\theta)+\alpha R(\theta)+\lambda P_{F}(\theta),\label{eq:w4}
+\end{equation}
+where $\alpha$ and $\lambda$ are nonnegative regularization coefficients.
+The partial derivatives of the hybrid objective are
+
+\begin{equation}
+\frac{\partial J}{\partial w_{jl}}=\frac{\partial E}{\partial w_{jl}}+2\alpha w_{jl}+\lambda\frac{\partial P_{F}}{\partial w_{jl}},\label{eq:w5}
+\end{equation}
+
+\begin{equation}
+\frac{\partial J}{\partial b_{j}}=\frac{\partial E}{\partial b_{j}}+\lambda\frac{\partial P_{F}}{\partial b_{j}},\label{eq:w6}
+\end{equation}
+
+\begin{equation}
+\frac{\partial J}{\partial v_{kj}}=\frac{\partial E}{\partial v_{kj}}+2\alpha v_{kj},\label{eq:w7}
+\end{equation}
+
+\begin{equation}
+\frac{\partial J}{\partial c_{k}}=\frac{\partial E}{\partial c_{k}}.\label{eq:w8}
+\end{equation}
+
+For $\lambda=0$, conventional L2 regularization is recovered, whereas
+for $\alpha=0$, the objective reduces to full DSP. The hybrid formulation
+allows the two regularization strengths to be controlled independently.
+
+\subsection{Investigated training strategies}
+
+Table \ref{tab:Summary-of-the} summarizes the six investigated training
+strategies, where E denotes the selected predictive loss.
+
+\begin{table}[H]
+\begin{centering}
+\begin{tabular}{|c|c|c|}
+\hline 
+Strategy & Objective function & Regularization mechanism\tabularnewline
+\hline 
+\hline 
+Standard & $J=E$ & None\tabularnewline
+\hline 
+L2 & $J=E+\alpha R$ & All connection weights\tabularnewline
+\hline 
+L2 Hidden & $J=E+\alpha R_{H}$ & Input-to-hidden weights\tabularnewline
+\hline 
+DSP & $J=E+\lambda P_{F}$ & All hidden pre-activations\tabularnewline
+\hline 
+Selective & $J=E+\lambda P_{F,m}$ & Selected hidden pre-activations\tabularnewline
+\hline 
+DSP--L2 & $J=E+\alpha R+\lambda P_{F}$ & Combined regularization\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\caption{Summary of the investigated training strategies and their regularization
+mechanisms.\label{tab:Summary-of-the}}
+
+\end{table}
+
+All objectives are optimized using analytical gradients. For a generic
+residual loss, let
+
+\begin{equation}
+r_{ik}=\hat{y}_{ik}-t_{ik},\qquad g_{ik}=\frac{\rho^{\prime}(r_{ik})}{NK},\label{eq:t1}
+\end{equation}
+
+where $\rho(r)=r^{2}$ for MSE. For the robust regression losses,
+$K=1$ and the derivatives are given in subsection \ref{subsec:Training-loss-functions}.
+The predictive loss derivatives are
+
+\begin{equation}
+\frac{\partial E}{\partial v_{kj}}=\sum^{N}_{i=1}g_{ik}h_{ij},\quad\frac{\partial E}{\partial c_{k}}=\sum^{N}_{i=1}g_{ik}.\label{eq:t2}
+\end{equation}
+
+\begin{equation}
+u_{ij}=\sigma^{\prime}(z_{ij})\sum^{K}_{k=1}g_{ik}v_{kj}.\label{eq:t3}
+\end{equation}
+
+\begin{equation}
+\frac{\partial E}{\partial w_{jl}}=\sum^{N}_{i=1}u_{ij}x_{il},\quad\frac{\partial E}{\partial b_{j}}=\sum^{N}_{i=1}u_{ij}.\label{eq:t4}
+\end{equation}
+
+The gradients of the regularized objectives are obtained by adding
+the corresponding penalty derivatives to these predictive loss derivatives.
+
+\subsection{Optimization and preprocessing}
+
+All six objective functions were minimized using a BFGS variant optimization
+method of Powell\citep{Powell} denoted as TOLMIN. The analytical
+gradients described in the preceding sections were evaluated over
+the entire training partition. A common network architecture with
+$H=10$ hidden neurons and a budget of 3000 objective function evaluations
+per training run were employed. Optimization could terminate earlier
+according to the stopping conditions of the solver.
+
+All trainable parameters were initialized independently from a uniform
+distribution on $[-0.1,0.1]$. The same initialization seeds were
+used across training strategies for each experimental configuration.
+Parameter bounds of $\left[-10^{6},10^{6}\right]$ were imposed during
+optimization.
+
+To investigate the sensitivity of the training strategies to input
+scaling, experiments were conducted both with the original input values
+and with z-score normalization. For the $l$-th input feature, the
+mean and population standard deviation were computed from the current
+training partition:
+
+\begin{equation}
+\mu_{l}=\frac{1}{N}\sum^{N}_{i=1}x_{il},\ s_{l}=\sqrt{\frac{1}{N}\sum^{N}_{i=1}(x_{il}-\mu_{l})^{2}}\label{eq:norm1}
+\end{equation}
+The normalized input was then obtained as
+
+\begin{equation}
+x^{\prime}_{il}=\frac{x_{il}-\mu_{l}}{s_{l}}.\label{eq:norm3}
+\end{equation}
+
+When the standard deviation was below $10^{-12}$, the denominator
+was replaced by one. The same transformation was applied to the corresponding
+validation or test partition using statistics estimated exclusively
+from the training partition. Target values were not standardized.
+Thus, preprocessing did not use information from the validation or
+test observations.
+
+\subsection{Experimental protocol and parameter selection}
+
+Ten predefined outer training--test folds were used for each dataset.
+Within each outer training partition, approximately 20\% of the observations
+were reserved for validation and the remaining observations were used
+for parameter selection. Three classification configurations were
+investigated: one-hot encoding with random sampling, one-hot encoding
+with stratified sampling, and scalar encoding with random sampling.
+For regression, random sampling was employed. In stratified sampling,
+singleton classes were retained in the training subset. Where the
+random-sampling repair was required, invalid splits lacking a training
+class were redrawn deterministically without enforcing class proportions.
+
+Regularization parameters were selected separately for each outer
+fold, training strategy, input preprocessing condition and training
+loss. The candidate values are summarized in Table \ref{tab:Candidate-values-of}.
+All combinations of the applicable parameters were evaluated.
+
+\begin{table}[H]
+\begin{centering}
+\begin{tabular}{|c|c|c|}
+\hline 
+Parameter & Candidate values & Applicable strategies\tabularnewline
+\hline 
+\hline 
+$\alpha$ & $10^{-6}$, $10^{-5}$, $10^{-4}$, $10^{-3}$, $10^{-2}$, $10^{-1}$ & L2, L2 Hidden, DSP--L2\tabularnewline
+\hline 
+$\lambda$ & 0.001, 0.01, 0.1 & DSP, Selective, DSP--L2\tabularnewline
+\hline 
+$F$ & 5, 20, 50 & DSP, Selective, DSP--L2\tabularnewline
+\hline 
+$r$ & 0.2, 0.5, 0.8 & Selective\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\caption{Candidate values of the regularization parameters used in the internal
+validation procedure.\label{tab:Candidate-values-of}}
+
+\end{table}
+
+Each candidate configuration was evaluated using three initializations
+(seeds 1--3). For classification, the configuration with the highest
+mean validation macro F1-score was selected. For regression, the configuration
+with the lowest mean validation MSE was selected, irrespective of
+the training loss. The standard strategy did not require regularization
+parameter selection.
+
+After parameter selection, the network was retrained on the complete
+outer training partition using ten initializations (seeds 1001--1010).
+Predictive performance was evaluated on the corresponding outer test
+partition, which was not used for parameter selection. A complete
+experimental configuration therefore comprised 100 final training
+runs per dataset and strategy for each preprocessing condition and
+output representation or training loss.
+
+\subsection{Evaluation measures}
+
+\subsection*{Predictive performance}
+
+For classification, predictive performance was assessed using the
+percentage of incorrectly classified test patterns. Let $M$ denote
+the number of test patterns and $C$ the number of classes. Let $(y_{i})$
+and $(\hat{y}_{i})$ denote the true and predicted class labels, respectively.
+The indicator function $(\mathbf{1}(\cdot))$ returns 1 when its argument
+is true and 0 otherwise. The classification error is defined as
+
+\begin{equation}
+\mathrm{Error}=\frac{100}{M}\sum^{M}_{i=1}\mathbf{1}(\hat{y}_{i}\ne y_{i}).\label{eq:class}
+\end{equation}
+
+To complement classification error, macro-averaged precision, recall
+and F1-score were computed. For class $c$, let $TP_{c}$, $FP_{c}$
+and $FN_{c}$ denote the numbers of true positives, false positives
+and false negatives, respectively.
+
+\begin{equation}
+P_{c}=\frac{TP_{c}}{TP_{c}+FP_{c}},\quad R_{c}=\frac{TP_{c}}{TP_{c}+FN_{c}}\label{eq:pc}
+\end{equation}
+
+\begin{equation}
+F_{1,c}=\frac{2P_{c}R_{c}}{P_{c}+R_{c}}.\label{eq:f1c}
+\end{equation}
+
+\begin{equation}
+P_{\mathrm{macro}}=\frac{1}{C}\sum^{C}_{c=1}P_{c},\quad R_{\mathrm{macro}}=\frac{1}{C}\sum^{C}_{c=1}R_{c}\label{eq:pmacro}
+\end{equation}
+
+\begin{equation}
+F_{1,\mathrm{macro}}=\frac{1}{C}\sum^{C}_{c=1}F_{1,c}.\label{eq:fmacro}
+\end{equation}
+
+For regression, all models were evaluated using the test MSE, irrespective
+of the loss employed during training:
+
+\begin{equation}
+\mathrm{MSE}_{\mathrm{test}}=\frac{1}{M}\sum^{M}_{i=1}\left(\hat{y}_{i1}-t_{i1}\right)^{2}\label{eq:mse-2}
+\end{equation}
+
+
+\subsection*{Neuron saturation and computational efficiency}
+
+The degree of saturation was measured on the training partition after
+optimization, using fixed reference thresholds $T=5$ and $T=10$,
+independently of the threshold F selected for DSP. The percentage
+of saturated hidden-neuron activations is defined as
+
+\begin{equation}
+S_{T}(\theta)=\frac{100}{NH}\sum^{N}_{i=1}\sum^{H}_{j=1}\mathbf{1}\left(\left|z_{ij}\right|>T\right)\label{eq:st}
+\end{equation}
+
+Here, the indicator function equals one when its condition holds and
+zero otherwise. Unlike the DSP penalty, this measure is bounded between
+0 and 100. Computational effort was assessed using the number of objective
+function evaluations in each final training run, excluding hyperparameter
+selection. This measure does not account for differences in the cost
+of individual evaluations.
+
+\subsection*{Robustness and statistical analysis}
+
+To investigate unusually large regression errors, an upper interquartile-range
+(IQR) fence was calculated separately for each dataset, training strategy,
+loss function and preprocessing condition. Let $Q_{1}$ and $Q_{3}$
+denote the first and third quartiles of the distribution of test MSE
+across runs. The upper fence U is defined as
+
+\begin{equation}
+U=Q_{3}+3(Q_{3}-Q_{1})\label{eq:ueq}
+\end{equation}
+A run was flagged when its test MSE exceeded $U$. The percentage
+of flagged runs was computed as
+
+\begin{equation}
+B=\frac{100}{L}\sum^{L}_{a=1}\mathbf{1}\left(e_{a}>U\right),\label{eq:beq}
+\end{equation}
+where $L$ is the number of available runs and $e_{a}$ is the test
+MSE of run $a$. All runs were retained when estimating this percentage.
+Since the fence is specific to each group, the resulting percentages
+describe relative upper-tail behavior rather than exceedance of a
+common absolute error threshold.
+
+As a supplementary sensitivity analysis, the filtered mean test MSE
+was calculated using only observations not exceeding the upper fence:
+
+\begin{equation}
+\bar{e}_{\mathrm{filtered}}=\frac{\sum_{a:e_{a}\le U}e_{a}}{\sum^{L}_{a=1}\mathbf{1}(e_{a}\le U)}.\label{eq:filter}
+\end{equation}
+This filtering does not establish that the excluded observations are
+invalid. The unfiltered median test MSE was used for statistical comparisons
+to reduce sensitivity to extreme observations without excluding runs.
+
+The dataset was treated as the statistical unit. For each experimental
+configuration, the six strategies were ranked according to mean classification
+error or median unfiltered test MSE, with lower values receiving better
+ranks and ties receiving average ranks. Only datasets with complete
+experiments were included in statistical comparisons. The Friedman
+test was applied separately to each configuration, followed by paired
+Wilcoxon signed-rank tests comparing DSP--L2 with each of the five
+alternatives. Holm correction was applied within each family of five
+comparisons at a significance level of 0.05.
+
+For aggregate saturation and computational-effort comparisons, each
+complete dataset contributed equally to the reported averages. No
+outlier filtering was applied to these measures.
+
+\section{Results\label{sec:Results}}
+
+The effectiveness of the proposed methodology was assessed through
+an extensive experimental evaluation involving publicly available
+benchmark datasets for both classification and regression problems.
+The datasets were obtained from the following widely used repositories:
+\begin{enumerate}
+\item The UCI Machine Learning Repository, \url{https://archive.ics.uci.edu/ }(accessed
+on 8 December 2026) \citep{uci}.
+\item The KEEL Dataset Repository, \url{https://sci2s.ugr.es/keel/datasets.php}
+(accessed on 8 December 2026) \citep{Keel}.
+\item The StatLib Data Archive, \url{https://lib.stat.cmu.edu/datasets/index }(accessed
+on 8 December 2026).
+\end{enumerate}
+The selected datasets encompass a diverse range of problem characteristics,
+including varying numbers of samples, input features, and target classes,
+thereby facilitating a comprehensive assessment of the predictive
+performance, robustness, and computational efficiency of the investigated
+methods.
+
+\subsection{Experimental datasets }
+
+The experimental evaluation of the investigated methods was performed
+using a diverse collection of classification benchmark datasets. These
+datasets originate from various application domains, including medicine,
+biology, finance, signal processing, image recognition, and synthetic
+classification problems. A brief description of each dataset is provided
+below.
+\begin{enumerate}
+\item \textbf{Appendicitis}. A medical classification dataset associated
+with the diagnosis of acute appendicitis, as described in \citep{appendicitis}.
+\item \textbf{Alcohol}. A dataset containing observations collected during
+experimental studies concerning alcohol consumption \citep{alcohol}.
+\item \textbf{Australian}. A financial classification dataset containing
+information associated with credit approval decisions \citep{australian}.
+\item \textbf{Banana}. A synthetic classification dataset in which the distribution
+of the patterns forms banana-shaped clusters, providing a benchmark
+for evaluating nonlinear classification methods.
+\item \textbf{Bands}. The Cylinder Bands dataset contains industrial process
+measurements collected during rotogravure printing. The corresponding
+classification task aims to predict the occurrence of cylinder banding,
+a printing defect that adversely affects production quality.
+\item \textbf{Balance}. A classification dataset originating from psychological
+experiments concerning the balance of a scale under different weight
+and distance configurations \citep{balance}.
+\item \textbf{BEED}. The Bangalore EEG Epilepsy Dataset, introduced by Banu
+et al. \citep{beed}, was developed for epileptic seizure detection
+and classification. It comprises 8,000 patterns, each characterized
+by 16 numerical attributes extracted from electroencephalographic
+measurements.
+\item \textbf{Cleveland}. A medical benchmark dataset containing clinical
+measurements associated with heart disease diagnosis. The dataset
+has been extensively investigated in previous studies \citep{cleveland1,cleveland2}.
+\item \textbf{Circular}. An artificially generated binary classification
+dataset characterized by circular decision boundaries.
+\item \textbf{Dermatology}. A medical dataset containing clinical and histopathological
+measurements used for the differential diagnosis of dermatological
+diseases \citep{dermatology}.
+\item \textbf{Ecoli}. A biological classification dataset designed to identify
+protein localization sites in Escherichia coli based on numerical
+attributes describing protein characteristics \citep{ecoli}.
+\item \textbf{Fert}. A medical dataset intended to investigate potential
+relationships between fertility, sperm concentration, and various
+demographic, environmental, and lifestyle factors.
+\item \textbf{Glass}. A classification dataset in which the objective is
+to distinguish different types of glass based on their chemical composition
+and physical properties.
+\item \textbf{Gene}. Also referred to as the Splice-junction Gene Sequences
+dataset, this benchmark comprises 3,175 DNA sequences encoded using
+120 binary attributes. The classification objective is to distinguish
+exon--intron boundaries, intron--exon boundaries, and sequences
+that do not correspond to either type of splice junction \citep{gene}.
+\item \textbf{Haberman}. A medical dataset containing information from a
+clinical study concerning the survival of patients who underwent surgery
+for breast cancer.
+\item \textbf{Hayes-roth}. A classification benchmark containing categorical
+attributes associated with human learning and concept classification
+\citep{hayes-roth}.
+\item \textbf{Heart}. A medical classification dataset used to determine
+the presence or absence of heart disease based on a collection of
+clinical measurements \citep{heart}.
+\item \textbf{HeartAttack}. A medical dataset containing patient-related
+information used to assess the likelihood of heart attacks.
+\item \textbf{Hepatitis}. A clinical dataset comprising integer- and real-valued
+attributes that describe patient characteristics, symptoms, and medical
+measurements associated with hepatitis \citep{hepatitis}.
+\item \textbf{Housevotes}. A political classification dataset containing
+voting records of members of the United States Congress on various
+legislative issues \citep{housevotes}.
+\item \textbf{Ionosphere}. A radar signal classification dataset containing
+measurements associated with the ionosphere. Its classification properties
+have been investigated in several previous studies \citep{ion1,ion2}.
+\item \textbf{Liverdisorder}. A medical classification dataset containing
+measurements associated with liver function and related disorders
+\citep{liver,liver1}.
+\item \textbf{Lymography}. A medical benchmark containing diagnostic information
+obtained from lymphographic examinations \citep{lymography}.
+\item \textbf{Mammographic}. A medical classification dataset intended to
+distinguish benign from malignant mammographic abnormalities based
+on diagnostic measurements \citep{mammographic}.
+\item \textbf{Nursery}. This dataset originates from a hierarchical decision-making
+model developed to prioritize applications for admission to nursery
+schools in Ljubljana, Slovenia, during the 1980s. The classification
+task involves assigning applications to different priority categories
+according to socioeconomic and family-related characteristics \citep{nursery}.
+\item \textbf{Optdigits}. The Optical Recognition of Handwritten Digits
+dataset contains numerical representations of handwritten digits obtained
+through optical scanning. The objective is to classify each pattern
+into one of ten categories corresponding to the digits from 0 to 9
+\citep{optdigits}.
+\item \textbf{Parkinsons}. A medical classification dataset containing biomedical
+measurements used to distinguish individuals affected by Parkinson’s
+disease from healthy individuals \citep{parkinsons1,parkinsons2}.
+\item \textbf{Page Blocks}. A document analysis dataset containing numerical
+attributes extracted from page regions identified through a segmentation
+procedure. The objective is to distinguish different types of document
+layout components
+\item \textbf{Penbased}. The Pen-Based Recognition of Handwritten Digits
+dataset comprises handwritten digit samples collected from 44 individuals.
+Each sample is represented by eight resampled coordinate pairs $(x,y)$,
+resulting in a fixed-length vector of 16 numerical attributes. The
+classification objective is to recognize the ten digits from 0 to
+9 \citep{penbased}.
+\item \textbf{Pima}. A medical classification dataset containing clinical
+and physiological measurements used to predict the presence of diabetes
+\citep{pima}.
+\item PirVision. A sensor-based classification dataset developed for occupancy
+detection. The input attributes are derived from measurements collected
+using passive infrared (PIR) sensing devices \citep{pirvision}.
+\item \textbf{Phoneme}. A speech recognition benchmark containing numerical
+attributes extracted from acoustic signals and used to distinguish
+different phonetic categories.
+\item \textbf{Popfailures}. A classification dataset associated with climate
+modelling and the identification of failures in climate simulation
+experiments \citep{popfailures}.
+\item \textbf{Regions2}. A medical classification benchmark containing measurements
+associated with the identification of liver-related disorders \citep{regions2}.
+\item \textbf{Saheart}. The South African Heart Disease dataset contains
+medical and demographic attributes used to investigate the occurrence
+of coronary heart disease \citep{saheart}.
+\item \textbf{Satimage}. A remote sensing classification dataset comprising
+multispectral satellite image measurements. The objective is to identify
+different land-cover categories according to their spectral characteristics
+\citep{satimage}.
+\item \textbf{Segment}. An image classification dataset containing numerical
+attributes extracted from regions of outdoor images. The classification
+task involves identifying different image categories based on their
+visual and structural characteristics \citep{segment}.
+\item \textbf{Sonar}. A signal classification dataset designed to distinguish
+sonar returns originating from metallic mines and rocks. Each pattern
+consists of 60 numerical attributes within the interval \textbackslash ({[}0,1{]}\textbackslash ),
+representing signal energy measurements obtained from different frequency
+bands.
+\item \textbf{Splice}. A biological classification benchmark comprising
+3,190 DNA sequences, each described by 60 categorical attributes.
+The classification objective is to distinguish exon--intron boundaries
+(EI), intron--exon boundaries (IE), and sequences that do not correspond
+to splice junctions (N) \citep{splice}
+\item \textbf{Spambase}. An email classification dataset containing numerical
+attributes describing word frequencies, character frequencies, and
+sequences of capital letters. The objective is to discriminate between
+legitimate and unsolicited email messages \citep{spambase}.
+\item \textbf{Statheart}. A medical benchmark dataset containing clinical
+measurements associated with the diagnosis of heart disease.
+\item \textbf{Spiral}. A synthetic binary classification dataset consisting
+of intertwined spiral-shaped patterns, providing a challenging benchmark
+for nonlinear classification algorithms.
+\item \textbf{Student}. An educational dataset containing information associated
+with student characteristics and academic performance \citep{student}.
+\item \textbf{TAE}. The Teaching Assistant Evaluation dataset contains 151
+observations collected from teaching assistant assignments at the
+Department of Statistics of the University of Wisconsin--Madison
+over three regular semesters and two summer semesters. The classification
+task concerns the evaluation of teaching performance.
+\item \textbf{Texture}. An image recognition benchmark comprising 11 visual
+texture categories, including grass lawn, pressed calf leather, handmade
+paper, raffia, and cotton canvas. Each pattern is characterized by
+40 numerical attributes derived from fourth-order modified moments
+calculated at four orientations: $\ensuremath{0^{\circ}},\ensuremath{45^{\circ}},\ensuremath{90^{\circ}},$
+and $135^{\circ}$. The objective is to assign each pattern to its
+corresponding texture category \citep{texture}.
+\item \textbf{Thyroid}. A medical classification dataset containing clinical
+measurements associated with thyroid gland functionality. The classification
+problem consists of distinguishing normal thyroid function, hyperthyroidism,
+and hypothyroidism \citep{thyroid}.
+\item \textbf{Transfusion}. A classification dataset containing information
+associated with blood donation history and donor behaviour \citep{transfusion}.
+\item \textbf{TwoNorm}. A synthetic binary classification benchmark originally
+introduced by Breiman. The dataset consists of 20-dimensional patterns
+generated from two multivariate normal distributions with identity
+covariance matrices and symmetric mean vectors, defined as $\boldsymbol{\mu}_{1}=(a,a,\ldots,a),\ \boldsymbol{\mu}_{2}=(-a,-a,\ldots,-a),\ a=\frac{2}{\sqrt{20}}$
+The objective is to discriminate between patterns originating from
+the two probability distributions \citep{twonorm} 
+\item \textbf{Vehicle}. A classification dataset containing numerical attributes
+extracted from vehicle silhouettes observed from different viewing
+angles. The objective is to discriminate among four vehicle categories
+based on their geometric and structural characteristics \citep{vehicle}.
+\item \textbf{Wdbc}. The Wisconsin Diagnostic Breast Cancer dataset contains
+numerical attributes extracted from digitized images of breast cell
+nuclei. The classification objective is to distinguish benign from
+malignant cases \citep{wdbc1,wdbc2}.
+\item \textbf{Wine}. A classification benchmark containing chemical measurements
+obtained from wine samples. The objective is to distinguish wines
+according to their respective cultivars \citep{wine1,wine2}.
+\item \textbf{Yeast}. A biological classification dataset containing information
+about proteins originating from Saccharomyces cerevisiae. Each protein
+is represented by eight numerical attributes derived from sequence-based
+measurements. The classification task involves identifying the cellular
+localization site of each protein among ten possible categories \citep{yeast}.
+\item \textbf{EEG}. A biomedical dataset containing electroencephalographic
+recordings used for the classification of different neurological conditions
+\citep{eeg1,eeg2}. Four distinct classification configurations were
+considered in the experimental evaluation: Z\_F\_S, Z\_O\_N\_F\_S,
+ZO\_NF\_S, and ZONF\_S.
+\item \textbf{Zoo}. A classification dataset containing descriptive attributes
+associated with different animal species. The objective is to assign
+each animal to its corresponding zoological category \citep{zoo}.
+\end{enumerate}
+The diversity of the selected benchmarks, in terms of dimensionality,
+sample size, number of classes, application domain, and decision boundary
+complexity, enables a comprehensive investigation of the effectiveness
+and robustness of the proposed regularization strategies under substantially
+different classification conditions.
+
+In addition to the classification benchmarks, the experimental evaluation
+involved a collection of regression datasets originating from various
+scientific and engineering disciplines, including medicine, biology,
+economics, finance, physics, and civil engineering. These datasets
+exhibit considerable diversity in terms of dimensionality, sample
+size, input feature distributions, and the numerical range of the
+target variables, allowing the investigated methods to be evaluated
+under substantially different regression conditions.
+\begin{enumerate}
+\item \textbf{Abalone}. A biological regression dataset designed to estimate
+the age of abalones based on physical characteristics, including their
+dimensions and weight \citep{abalone}.
+\item \textbf{Auto}. An automotive regression dataset used to estimate vehicle
+fuel consumption based on mechanical and physical characteristics.
+\item \textbf{BK}. A sports-related regression dataset concerning the prediction
+of points scored in basketball games.
+\item \textbf{BL}. A regression benchmark containing measurements collected
+during experiments involving electrical systems.
+\item \textbf{Baseball}. A sports analytics dataset used to estimate the
+salaries of professional baseball players based on their performance
+statistics.
+\item \textbf{Concrete}. A civil engineering regression dataset designed
+to predict the compressive strength of concrete based on its composition,
+constituent materials, and curing age \citep{concrete}.
+\item \textbf{DEE}. An energy-related regression dataset used to estimate
+electricity prices.
+\item \textbf{Friedman}. A synthetic regression benchmark introduced by
+Friedman to evaluate the ability of predictive models to approximate
+nonlinear relationships between input variables and continuous target
+values \citep{friedman}.
+\item \textbf{FA}. A biomedical regression dataset used to estimate body
+fat based on anthropometric measurements and other physical characteristics.
+\item \textbf{FY}. A biological regression dataset containing experimental
+observations concerning the longevity of fruit flies under different
+experimental conditions.
+\item \textbf{HO}. A regression benchmark obtained from the StatLib repository,
+comprising 13 input attributes and a continuous response variable.
+\item \textbf{Housing}. The Boston Housing dataset contains socioeconomic,
+demographic, and environmental measurements associated with residential
+areas. The regression objective is to estimate median residential
+property values \citep{housing}
+\item \textbf{Laser.} A regression dataset containing physical measurements
+collected during laser experiments.
+\item \textbf{LW.} A medical regression dataset containing observations
+associated with infant birth weight and related maternal characteristics.
+\item \textbf{MB}. A regression benchmark presented in Smoothing Methods
+in Statistics, used to evaluate statistical smoothing and function
+approximation techniques \citep{MB}.
+\item \textbf{Mortgage}. An economic regression dataset containing financial
+indicators from the United States. The prediction task concerns the
+estimation of conventional 30-year mortgage interest rates.
+\item \textbf{Mundial}. A regression benchmark obtained from the StatLib
+repository and previously employed in experimental evaluations of
+computational intelligence methods.
+\item \textbf{NT.} A biomedical regression dataset containing observations
+associated with human body temperature and related physiological measurements
+\citep{ntdataset}.
+\item \textbf{PL}. A regression benchmark obtained from the StatLib repository,
+consisting of two input attributes and a continuous target variable.
+\item \textbf{Plastic}. An engineering regression dataset containing experimental
+measurements associated with the response of plastic materials to
+applied pressure.
+\item \textbf{PY}. The Pyrimidines dataset is a chemical regression benchmark
+used to investigate quantitative relationships between molecular characteristics
+and biological activity \citep{pydataset}.
+\item \textbf{PW}. A numerical regression benchmark employed to evaluate
+the predictive performance of the investigated methods.
+\item \textbf{Realestate}. A regression dataset associated with the real
+estate market and the estimation of residential property values based
+on property-related characteristics.
+\item \textbf{SN}. An agricultural regression dataset containing experimental
+observations associated with trellising and pruning practices.
+\item \textbf{Stock}. A financial regression dataset used to approximate
+stock prices based on historical market observations.
+\item \textbf{Treasury}. An economic regression dataset containing financial
+and macroeconomic indicators from the United States. The prediction
+task concerns the estimation of the one-month certificate of deposit
+(CD) interest rate.
+\item \textbf{VE.} A regression benchmark obtained from the StatLib repository
+and previously employed in comparative evaluations of numerical optimization
+and machine learning methods.
+\item \textbf{Quake.} A geophysical regression dataset containing observations
+of seismic events. The prediction objective is to estimate earthquake
+magnitude based on geographical coordinates and focal depth.
+\end{enumerate}
+The selected regression benchmarks provide a heterogeneous experimental
+environment encompassing both real-world and artificially generated
+problems. This diversity facilitates the assessment of the proposed
+regularization strategies in terms of approximation accuracy, generalization
+performance, numerical robustness, neuron saturation, and computational
+efficiency.
+
+\subsection{Experiments}
+
+\subsubsection{Experiments on classification datasets }
+
+Tables \ref{tab:oneHotRandom} and \ref{tab:oneHotRandomNorm} present
+the classification error obtained by the six investigated training
+strategies without and with input normalization, respectively. In
+the absence of normalization, the proposed hybrid DSP--L2 approach
+achieves the lowest average classification error (14.65\%), followed
+by conventional L2 regularization (15.10\%). Moreover, DSP--L2 outperforms
+the standard training approach in 47 out of the 57 classification
+problems, achieving a relative reduction of approximately 20.85\%
+in the average classification error.
+
+When input normalization is applied, conventional L2 regularization
+achieves the lowest average classification error (13.85\%), closely
+followed by the hybrid DSP--L2 approach (14.09\%). Nevertheless,
+the latter outperforms the standard training approach in 49 classification
+problems.
+
+These preliminary findings suggest that the combination of weight
+regularization and direct saturation penalization is particularly
+beneficial when neural networks are trained using non-normalized input
+data. Furthermore, the relatively small difference between the performance
+of DSP--L2 under the two preprocessing conditions suggests that the
+hybrid strategy may reduce the sensitivity of neural network training
+to input normalization.
+
+\begin{table}[H]
+\begin{centering}
+{\footnotesize{}%
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+{\footnotesize DATASET} & {\footnotesize STANDARD} & {\footnotesize L2} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize L2}{\footnotesize\par}
+
+{\footnotesize HIDDEN}
+\end{cellvarwidth} & {\footnotesize DSP} & {\footnotesize SELECTIVE} & {\footnotesize DSP+L2}\tabularnewline
+\hline 
+\hline 
+{\footnotesize ALCOHOL} & {\footnotesize 11.19\%} & {\footnotesize 4.49\%} & {\footnotesize 8.36\%} & {\footnotesize 14.64\%} & {\footnotesize 13.85\%} & {\footnotesize 5.06\%}\tabularnewline
+\hline 
+{\footnotesize APPENDICITIS} & {\footnotesize 19.50\%} & {\footnotesize 15.00\%} & {\footnotesize 17.60\%} & {\footnotesize 30.10\%} & {\footnotesize 26.30\%} & {\footnotesize 17.10\%}\tabularnewline
+\hline 
+{\footnotesize AUSTRALIAN} & {\footnotesize 29.68\%} & {\footnotesize 14.96\%} & {\footnotesize 15.36\%} & {\footnotesize 18.12\%} & {\footnotesize 15.10\%} & {\footnotesize 17.10\%}\tabularnewline
+\hline 
+{\footnotesize BALANCE} & {\footnotesize 5.32\%} & {\footnotesize 4.29\%} & {\footnotesize 4.98\%} & {\footnotesize 5.65\%} & {\footnotesize 5.15\%} & {\footnotesize 5.19\%}\tabularnewline
+\hline 
+{\footnotesize BANANA} & {\footnotesize 9.39\%} & {\footnotesize 9.53\%} & {\footnotesize 9.58\%} & {\footnotesize 9.50\%} & {\footnotesize 9.38\%} & {\footnotesize 9.56\%}\tabularnewline
+\hline 
+{\footnotesize BANDS} & {\footnotesize 35.31\%} & {\footnotesize 33.84\%} & {\footnotesize 34.13\%} & {\footnotesize 38.57\%} & {\footnotesize 36.36\%} & {\footnotesize 33.03\%}\tabularnewline
+\hline 
+{\footnotesize BEED} & {\footnotesize 19.89\%} & {\footnotesize 17.83\%} & {\footnotesize 18.11\%} & {\footnotesize 19.32\%} & {\footnotesize 19.60\%} & {\footnotesize 19.23\%}\tabularnewline
+\hline 
+{\footnotesize CIRCULAR} & {\footnotesize 5.96\%} & {\footnotesize 3.98\%} & {\footnotesize 3.35\%} & {\footnotesize 3.70\%} & {\footnotesize 4.35\%} & {\footnotesize 3.54\%}\tabularnewline
+\hline 
+{\footnotesize CLEVELAND} & {\footnotesize 44.92\%} & {\footnotesize 44.81\%} & {\footnotesize 43.40\%} & {\footnotesize 46.53\%} & {\footnotesize 45.86\%} & {\footnotesize 46.49\%}\tabularnewline
+\hline 
+{\footnotesize DERMATOLOGY} & {\footnotesize 3.11\%} & {\footnotesize 1.51\%} & {\footnotesize 1.31\%} & {\footnotesize 5.14\%} & {\footnotesize 4.26\%} & {\footnotesize 1.40\%}\tabularnewline
+\hline 
+{\footnotesize ECOLI} & {\footnotesize 26.19\%} & {\footnotesize 18.04\%} & {\footnotesize 17.24\%} & {\footnotesize 16.96\%} & {\footnotesize 19.63\%} & {\footnotesize 17.14\%}\tabularnewline
+\hline 
+{\footnotesize FERT} & {\footnotesize 26.10\%} & {\footnotesize 21.80\%} & {\footnotesize 25.70\%} & {\footnotesize 27.50\%} & {\footnotesize 27.80\%} & {\footnotesize 23.10\%}\tabularnewline
+\hline 
+{\footnotesize GENE} & {\footnotesize 13.45\%} & {\footnotesize 7.82\%} & {\footnotesize 8.53\%} & {\footnotesize 9.71\%} & {\footnotesize 10.58\%} & {\footnotesize 7.81\%}\tabularnewline
+\hline 
+{\footnotesize GLASS} & {\footnotesize 39.48\%} & {\footnotesize 33.00\%} & {\footnotesize 33.57\%} & {\footnotesize 33.24\%} & {\footnotesize 34.81\%} & {\footnotesize 31.67\%}\tabularnewline
+\hline 
+{\footnotesize HABERMAN} & {\footnotesize 29.85\%} & {\footnotesize 29.80\%} & {\footnotesize 29.64\%} & {\footnotesize 28.10\%} & {\footnotesize 29.79\%} & {\footnotesize 28.64\%}\tabularnewline
+\hline 
+{\footnotesize HAYES ROTH} & {\footnotesize 27.23\%} & {\footnotesize 24.62\%} & {\footnotesize 27.23\%} & {\footnotesize 26.54\%} & {\footnotesize 27.00\%} & {\footnotesize 21.85\%}\tabularnewline
+\hline 
+{\footnotesize HEART} & {\footnotesize 18.00\%} & {\footnotesize 20.96\%} & {\footnotesize 27.33\%} & {\footnotesize 29.59\%} & {\footnotesize 21.59\%} & {\footnotesize 18.52\%}\tabularnewline
+\hline 
+{\footnotesize HEARTATTACK} & {\footnotesize 20.35\%} & {\footnotesize 21.25\%} & {\footnotesize 27.85\%} & {\footnotesize 26.27\%} & {\footnotesize 21.64\%} & {\footnotesize 20.07\%}\tabularnewline
+\hline 
+{\footnotesize HEPATITIS} & {\footnotesize 19.50\%} & {\footnotesize 15.50\%} & {\footnotesize 14.75\%} & {\footnotesize 18.25\%} & {\footnotesize 16.25\%} & {\footnotesize 15.75\%}\tabularnewline
+\hline 
+{\footnotesize HOUSEVOTES} & {\footnotesize 6.90\%} & {\footnotesize 5.00\%} & {\footnotesize 5.82\%} & {\footnotesize 7.86\%} & {\footnotesize 7.17\%} & {\footnotesize 4.83\%}\tabularnewline
+\hline 
+{\footnotesize IONOSPHERE} & {\footnotesize 13.09\%} & {\footnotesize 9.77\%} & {\footnotesize 11.34\%} & {\footnotesize 17.91\%} & {\footnotesize 16.20\%} & {\footnotesize 11.00\%}\tabularnewline
+\hline 
+{\footnotesize LIVERDISORDER} & {\footnotesize 32.47\%} & {\footnotesize 28.56\%} & {\footnotesize 33.88\%} & {\footnotesize 34.41\%} & {\footnotesize 32.91\%} & {\footnotesize 29.18\%}\tabularnewline
+\hline 
+{\footnotesize LYMOGRAPHY} & {\footnotesize 18.86\%} & {\footnotesize 24.29\%} & {\footnotesize 15.71\%} & {\footnotesize 24.64\%} & {\footnotesize 23.75\%} & {\footnotesize 23.57\%}\tabularnewline
+\hline 
+{\footnotesize MAMMOGRAPHIC} & {\footnotesize 16.71\%} & {\footnotesize 18.12\%} & {\footnotesize 17.98\%} & {\footnotesize 18.25\%} & {\footnotesize 17.42\%} & {\footnotesize 17.84\%}\tabularnewline
+\hline 
+{\footnotesize NURSERY} & {\footnotesize 8.96\%} & {\footnotesize 8.54\%} & {\footnotesize 8.79\%} & {\footnotesize 8.58\%} & {\footnotesize 8.67\%} & {\footnotesize 8.58\%}\tabularnewline
+\hline 
+{\footnotesize OPTDIGITS} & {\footnotesize 8.40\%} & {\footnotesize 4.16\%} & {\footnotesize 3.79\%} & {\footnotesize 4.11\%} & {\footnotesize 4.75\%} & {\footnotesize 4.19\%}\tabularnewline
+\hline 
+{\footnotesize PAGE-BLOCKS} & {\footnotesize 3.43\%} & {\footnotesize 3.26\%} & {\footnotesize 3.35\%} & {\footnotesize 3.40\%} & {\footnotesize 3.29\%} & {\footnotesize 3.54\%}\tabularnewline
+\hline 
+{\footnotesize PARKINSONS} & {\footnotesize 17.16\%} & {\footnotesize 16.89\%} & {\footnotesize 16.89\%} & {\footnotesize 17.89\%} & {\footnotesize 18.21\%} & {\footnotesize 13.89\%}\tabularnewline
+\hline 
+{\footnotesize PENBASED} & {\footnotesize 13.07\%} & {\footnotesize 7.06\%} & {\footnotesize 5.13\%} & {\footnotesize 5.91\%} & {\footnotesize 6.61\%} & {\footnotesize 6.11\%}\tabularnewline
+\hline 
+{\footnotesize PHONEME} & {\footnotesize 15.10\%} & {\footnotesize 15.14\%} & {\footnotesize 15.22\%} & {\footnotesize 15.02\%} & {\footnotesize 15.05\%} & {\footnotesize 15.17\%}\tabularnewline
+\hline 
+{\footnotesize PIMA} & {\footnotesize 26.01\%} & {\footnotesize 24.28\%} & {\footnotesize 26.05\%} & {\footnotesize 26.07\%} & {\footnotesize 25.89\%} & {\footnotesize 25.49\%}\tabularnewline
+\hline 
+{\footnotesize PIR} & {\footnotesize 5.76\%} & {\footnotesize 0.66\%} & {\footnotesize 8.06\%} & {\footnotesize 0.68\%} & {\footnotesize 2.57\%} & {\footnotesize 0.48\%}\tabularnewline
+\hline 
+{\footnotesize POPFAILURES} & {\footnotesize 5.91\%} & {\footnotesize 5.54\%} & {\footnotesize 4.37\%} & {\footnotesize 6.63\%} & {\footnotesize 7.06\%} & {\footnotesize 5.11\%}\tabularnewline
+\hline 
+{\footnotesize REGIONS2} & {\footnotesize 23.98\%} & {\footnotesize 19.73\%} & {\footnotesize 21.71\%} & {\footnotesize 21.74\%} & {\footnotesize 20.62\%} & {\footnotesize 19.64\%}\tabularnewline
+\hline 
+{\footnotesize SAHEART} & {\footnotesize 30.85\%} & {\footnotesize 34.06\%} & {\footnotesize 31.82\%} & {\footnotesize 33.79\%} & {\footnotesize 32.15\%} & {\footnotesize 32.75\%}\tabularnewline
+\hline 
+{\footnotesize SATIMAGE} & {\footnotesize 22.63\%} & {\footnotesize 12.12\%} & {\footnotesize 12.04\%} & {\footnotesize 12.28\%} & {\footnotesize 13.07\%} & {\footnotesize 12.20\%}\tabularnewline
+\hline 
+{\footnotesize SEGMENT} & {\footnotesize 9.51\%} & {\footnotesize 4.86\%} & {\footnotesize 5.06\%} & {\footnotesize 4.27\%} & {\footnotesize 4.27\%} & {\footnotesize 4.07\%}\tabularnewline
+\hline 
+{\footnotesize SONAR} & {\footnotesize 21.65\%} & {\footnotesize 18.05\%} & {\footnotesize 23.40\%} & {\footnotesize 18.05\%} & {\footnotesize 18.65\%} & {\footnotesize 15.80\%}\tabularnewline
+\hline 
+{\footnotesize SPAMBASE} & {\footnotesize 6.75\%} & {\footnotesize 5.64\%} & {\footnotesize 5.98\%} & {\footnotesize 6.77\%} & {\footnotesize 6.41\%} & {\footnotesize 5.83\%}\tabularnewline
+\hline 
+{\footnotesize SPIRAL} & {\footnotesize 39.47\%} & {\footnotesize 39.87\%} & {\footnotesize 38.09\%} & {\footnotesize 38.93\%} & {\footnotesize 38.77\%} & {\footnotesize 39.62\%}\tabularnewline
+\hline 
+{\footnotesize SPLICE} & {\footnotesize 13.36\%} & {\footnotesize 9.24\%} & {\footnotesize 9.35\%} & {\footnotesize 8.77\%} & {\footnotesize 10.27\%} & {\footnotesize 8.65\%}\tabularnewline
+\hline 
+{\footnotesize STATHEART} & {\footnotesize 21.89\%} & {\footnotesize 21.26\%} & {\footnotesize 28.59\%} & {\footnotesize 29.11\%} & {\footnotesize 23.48\%} & {\footnotesize 20.67\%}\tabularnewline
+\hline 
+{\footnotesize STUDENT} & {\footnotesize 5.96\%} & {\footnotesize 3.55\%} & {\footnotesize 4.57\%} & {\footnotesize 3.85\%} & {\footnotesize 4.12\%} & {\footnotesize 3.13\%}\tabularnewline
+\hline 
+{\footnotesize TAE} & {\footnotesize 43.80\%} & {\footnotesize 41.53\%} & {\footnotesize 41.67\%} & {\footnotesize 41.00\%} & {\footnotesize 42.80\%} & {\footnotesize 41.60\%}\tabularnewline
+\hline 
+{\footnotesize TEXTURE} & {\footnotesize 1.33\%} & {\footnotesize 0.65\%} & {\footnotesize 0.37\%} & {\footnotesize 0.45\%} & {\footnotesize 0.65\%} & {\footnotesize 0.51\%}\tabularnewline
+\hline 
+{\footnotesize THYROID} & {\footnotesize 2.02\%} & {\footnotesize 3.86\%} & {\footnotesize 3.71\%} & {\footnotesize 2.28\%} & {\footnotesize 1.97\%} & {\footnotesize 3.85\%}\tabularnewline
+\hline 
+{\footnotesize TRANSFUSION} & {\footnotesize 23.04\%} & {\footnotesize 22.24\%} & {\footnotesize 22.99\%} & {\footnotesize 22.04\%} & {\footnotesize 22.32\%} & {\footnotesize 21.66\%}\tabularnewline
+\hline 
+{\footnotesize TWONORM} & {\footnotesize 3.05\%} & {\footnotesize 2.14\%} & {\footnotesize 2.24\%} & {\footnotesize 2.39\%} & {\footnotesize 2.49\%} & {\footnotesize 2.18\%}\tabularnewline
+\hline 
+{\footnotesize VEHICLE} & {\footnotesize 28.69\%} & {\footnotesize 15.24\%} & {\footnotesize 14.17\%} & {\footnotesize 14.29\%} & {\footnotesize 14.88\%} & {\footnotesize 13.81\%}\tabularnewline
+\hline 
+{\footnotesize WDBC} & {\footnotesize 6.25\%} & {\footnotesize 5.27\%} & {\footnotesize 4.80\%} & {\footnotesize 6.84\%} & {\footnotesize 6.18\%} & {\footnotesize 4.70\%}\tabularnewline
+\hline 
+{\footnotesize WINE} & {\footnotesize 17.47\%} & {\footnotesize 6.06\%} & {\footnotesize 6.24\%} & {\footnotesize 4.12\%} & {\footnotesize 6.47\%} & {\footnotesize 5.06\%}\tabularnewline
+\hline 
+{\footnotesize YEAST} & {\footnotesize 41.90\%} & {\footnotesize 40.75\%} & {\footnotesize 41.88\%} & {\footnotesize 40.65\%} & {\footnotesize 41.14\%} & {\footnotesize 40.55\%}\tabularnewline
+\hline 
+{\footnotesize Z\_F\_S} & {\footnotesize 7.77\%} & {\footnotesize 4.83\%} & {\footnotesize 4.83\%} & {\footnotesize 6.87\%} & {\footnotesize 6.33\%} & {\footnotesize 3.37\%}\tabularnewline
+\hline 
+{\footnotesize Z\_O\_N\_F\_S} & {\footnotesize 72.46\%} & {\footnotesize 26.70\%} & {\footnotesize 48.16\%} & {\footnotesize 18.42\%} & {\footnotesize 21.32\%} & {\footnotesize 17.28\%}\tabularnewline
+\hline 
+{\footnotesize ZO\_NF\_S} & {\footnotesize 5.40\%} & {\footnotesize 2.96\%} & {\footnotesize 3.12\%} & {\footnotesize 3.84\%} & {\footnotesize 4.58\%} & {\footnotesize 2.26\%}\tabularnewline
+\hline 
+{\footnotesize ZONF\_S} & {\footnotesize 3.68\%} & {\footnotesize 2.60\%} & {\footnotesize 2.50\%} & {\footnotesize 2.64\%} & {\footnotesize 2.98\%} & {\footnotesize 1.38\%}\tabularnewline
+\hline 
+{\footnotesize ZOO} & {\footnotesize 5.80\%} & {\footnotesize 3.40\%} & {\footnotesize 5.37\%} & {\footnotesize 4.30\%} & {\footnotesize 4.80\%} & {\footnotesize 3.20\%}\tabularnewline
+\hline 
+{\footnotesize\textbf{AVERAGE}} & {\footnotesize\textbf{18.51\%}} & {\footnotesize\textbf{15.10\%}} & {\footnotesize\textbf{16.26\%}} & {\footnotesize\textbf{16.60\%}} & {\footnotesize\textbf{16.31\%}} & {\footnotesize\textbf{14.65\%}}\tabularnewline
+\hline 
+\end{tabular}}{\footnotesize\par}
+\par\end{centering}
+\caption{Experiments with one-hot encoding and random sampling on classification
+datasets, without normalization.\label{tab:oneHotRandom}}
+\end{table}
+\begin{table}[H]
+\begin{centering}
+{\footnotesize{}%
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+{\footnotesize DATASET} & {\footnotesize STANDARD} & {\footnotesize L2} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize L2}{\footnotesize\par}
+
+{\footnotesize HIDDEN}
+\end{cellvarwidth} & {\footnotesize DSP} & {\footnotesize SELECTIVE} & {\footnotesize DSP+L2}\tabularnewline
+\hline 
+\hline 
+{\footnotesize ALCOHOL} & 10.32\% & 4.96\% & 9.77\% & 11.39\% & 11.11\% & 5.57\%\tabularnewline
+\hline 
+{\footnotesize APPENDICITIS} & 24.50\% & 16.70\% & 19.10\% & 28.60\% & 27.90\% & 18.80\%\tabularnewline
+\hline 
+{\footnotesize AUSTRALIAN} & 19.58\% & 14.12\% & 15.62\% & 18.61\% & 19.07\% & 15.03\%\tabularnewline
+\hline 
+{\footnotesize BALANCE} & 4.97\% & 4.48\% & 4.69\% & 4.40\% & 4.47\% & 4.87\%\tabularnewline
+\hline 
+{\footnotesize BANANA} & 9.41\% & 9.58\% & 9.40\% & 9.45\% & 9.47\% & 9.55\%\tabularnewline
+\hline 
+{\footnotesize BANDS} & 40.95\% & 33.00\% & 37.15\% & 39.76\% & 40.17\% & 34.11\%\tabularnewline
+\hline 
+{\footnotesize BEED} & 19.75\% & 18.98\% & 18.95\% & 19.72\% & 19.79\% & 20.08\%\tabularnewline
+\hline 
+{\footnotesize CIRCULAR} & 6.92\% & 3.86\% & 3.37\% & 4.20\% & 4.76\% & 3.94\%\tabularnewline
+\hline 
+{\footnotesize CLEVELAND} & 47.30\% & 44.55\% & 47.56\% & 48.06\% & 48.78\% & 46.67\%\tabularnewline
+\hline 
+{\footnotesize DERMATOLOGY} & 2.40\% & 1.43\% & 1.17\% & 2.29\% & 2.86\% & 1.71\%\tabularnewline
+\hline 
+{\footnotesize ECOLI} & 22.13\% & 17.40\% & 17.32\% & 17.80\% & 18.71\% & 17.00\%\tabularnewline
+\hline 
+{\footnotesize FERT} & 28.20\% & 20.80\% & 30.60\% & 28.30\% & 31.20\% & 20.90\%\tabularnewline
+\hline 
+{\footnotesize GENE} & 12.62\% & 7.92\% & 8.26\% & 9.41\% & 10.86\% & 7.91\%\tabularnewline
+\hline 
+{\footnotesize GLASS} & 36.52\% & 34.52\% & 35.19\% & 36.05\% & 37.10\% & 34.52\%\tabularnewline
+\hline 
+{\footnotesize HABERMAN} & 31.82\% & 28.59\% & 27.14\% & 29.78\% & 31.39\% & 28.58\%\tabularnewline
+\hline 
+{\footnotesize HAYES ROTH} & 23.46\% & 20.38\% & 24.31\% & 24.23\% & 25.15\% & 19.85\%\tabularnewline
+\hline 
+{\footnotesize HEART} & 25.30\% & 16.93\% & 24.41\% & 27.26\% & 25.63\% & 17.26\%\tabularnewline
+\hline 
+{\footnotesize HEARTATTACK} & 25.66\% & 17.20\% & 26.03\% & 26.97\% & 27.13\% & 17.87\%\tabularnewline
+\hline 
+{\footnotesize HEPATITIS} & 19.62\% & 14.38\% & 15.88\% & 19.00\% & 18.25\% & 14.88\%\tabularnewline
+\hline 
+{\footnotesize HOUSEVOTES} & 5.05\% & 5.16\% & 8.32\% & 6.00\% & 5.44\% & 5.72\%\tabularnewline
+\hline 
+{\footnotesize IONOSPHERE} & 16.77\% & 9.06\% & 10.31\% & 17.31\% & 17.49\% & 9.29\%\tabularnewline
+\hline 
+{\footnotesize LIVERDISORDER} & 34.76\% & 29.91\% & 29.74\% & 34.97\% & 35.32\% & 29.82\%\tabularnewline
+\hline 
+{\footnotesize LYMOGRAPHY} & 24.64\% & 16.07\% & 21.07\% & 28.75\% & 24.82\% & 17.14\%\tabularnewline
+\hline 
+{\footnotesize MAMMOGRAPHIC} & 19.12\% & 18.07\% & 18.07\% & 18.51\% & 18.86\% & 18.19\%\tabularnewline
+\hline 
+{\footnotesize NURSERY} & 8.38\% & 8.89\% & 8.69\% & 8.41\% & 8.45\% & 8.82\%\tabularnewline
+\hline 
+{\footnotesize OPTDIGITS} & 7.19\% & 4.02\% & 3.99\% & 4.04\% & 4.77\% & 3.98\%\tabularnewline
+\hline 
+{\footnotesize PAGE-BLOCKS} & 3.43\% & 3.28\% & 3.42\% & 3.47\% & 3.25\% & 3.46\%\tabularnewline
+\hline 
+{\footnotesize PARKINSONS} & 15.53\% & 6.74\% & 14.89\% & 14.68\% & 15.63\% & 7.11\%\tabularnewline
+\hline 
+{\footnotesize PENBASED} & 6.60\% & 6.24\% & 5.67\% & 6.06\% & 6.09\% & 5.99\%\tabularnewline
+\hline 
+{\footnotesize PHONEME} & 15.08\% & 14.83\% & 14.80\% & 15.07\% & 15.20\% & 15.05\%\tabularnewline
+\hline 
+{\footnotesize PIMA} & 28.87\% & 22.64\% & 24.32\% & 27.41\% & 28.01\% & 23.13\%\tabularnewline
+\hline 
+{\footnotesize PIR} & 0.32\% & 0.54\% & 0.34\% & 0.47\% & 0.29\% & 0.56\%\tabularnewline
+\hline 
+{\footnotesize POPFAILURES} & 6.80\% & 4.02\% & 5.15\% & 7.17\% & 7.02\% & 3.70\%\tabularnewline
+\hline 
+{\footnotesize REGIONS2} & 24.51\% & 20.12\% & 20.28\% & 23.01\% & 22.50\% & 20.22\%\tabularnewline
+\hline 
+{\footnotesize SAHEART} & 36.11\% & 25.99\% & 29.36\% & 35.24\% & 35.09\% & 27.09\%\tabularnewline
+\hline 
+{\footnotesize SATIMAGE} & 14.14\% & 12.55\% & 12.41\% & 12.38\% & 13.00\% & 12.23\%\tabularnewline
+\hline 
+{\footnotesize SEGMENT} & 5.63\% & 4.28\% & 4.31\% & 4.12\% & 4.43\% & 4.40\%\tabularnewline
+\hline 
+{\footnotesize SONAR} & 22.70\% & 14.65\% & 22.30\% & 23.90\% & 23.60\% & 16.30\%\tabularnewline
+\hline 
+{\footnotesize SPAMBASE} & 8.92\% & 6.28\% & 6.75\% & 7.49\% & 7.33\% & 6.44\%\tabularnewline
+\hline 
+{\footnotesize SPIRAL} & 39.42\% & 37.69\% & 38.49\% & 38.82\% & 39.08\% & 39.49\%\tabularnewline
+\hline 
+{\footnotesize SPLICE} & 13.71\% & 9.00\% & 9.46\% & 8.97\% & 9.85\% & 8.92\%\tabularnewline
+\hline 
+{\footnotesize STATHEART} & 25.59\% & 15.93\% & 25.11\% & 25.70\% & 26.52\% & 18.59\%\tabularnewline
+\hline 
+{\footnotesize STUDENT} & 6.63\% & 3.61\% & 4.20\% & 3.50\% & 4.87\% & 4.46\%\tabularnewline
+\hline 
+{\footnotesize TAE} & 40.27\% & 42.53\% & 45.47\% & 42.00\% & 40.87\% & 40.13\%\tabularnewline
+\hline 
+{\footnotesize TEXTURE} & 1.45\% & 0.61\% & 0.41\% & 0.50\% & 0.72\% & 0.47\%\tabularnewline
+\hline 
+{\footnotesize THYROID} & 1.78\% & 1.55\% & 1.46\% & 2.06\% & 1.65\% & 2.18\%\tabularnewline
+\hline 
+{\footnotesize TRANSFUSION} & 23.57\% & 22.27\% & 22.51\% & 22.76\% & 22.91\% & 21.91\%\tabularnewline
+\hline 
+{\footnotesize TWONORM} & 3.00\% & 2.29\% & 2.21\% & 2.33\% & 2.53\% & 2.20\%\tabularnewline
+\hline 
+{\footnotesize VEHICLE} & 17.86\% & 14.52\% & 14.05\% & 13.69\% & 15.24\% & 12.62\%\tabularnewline
+\hline 
+{\footnotesize WDBC} & 4.82\% & 2.57\% & 5.30\% & 4.91\% & 5.00\% & 2.75\%\tabularnewline
+\hline 
+{\footnotesize WINE} & 3.24\% & 3.41\% & 4.06\% & 3.12\% & 3.12\% & 2.76\%\tabularnewline
+\hline 
+{\footnotesize YEAST} & 42.23\% & 41.00\% & 41.21\% & 40.48\% & 41.32\% & 41.06\%\tabularnewline
+\hline 
+{\footnotesize Z\_F\_S} & 6.13\% & 3.40\% & 2.93\% & 5.40\% & 6.07\% & 2.57\%\tabularnewline
+\hline 
+{\footnotesize Z\_O\_N\_F\_S} & 21.58\% & 18.06\% & 17.64\% & 19.28\% & 20.86\% & 18.02\%\tabularnewline
+\hline 
+{\footnotesize ZO\_NF\_S} & 3.92\% & 2.84\% & 2.16\% & 3.72\% & 4.82\% & 2.76\%\tabularnewline
+\hline 
+{\footnotesize ZONF\_S} & 3.52\% & 1.90\% & 1.28\% & 2.58\% & 3.14\% & 1.42\%\tabularnewline
+\hline 
+{\footnotesize ZOO} & 5.10\% & 3.40\% & 4.30\% & 3.40\% & 4.20\% & 2.90\%\tabularnewline
+\hline 
+{\footnotesize\textbf{AVERAGE}} & \textbf{17.19\%} & \textbf{13.85\%} & \textbf{15.48\%} & \textbf{16.61\%} & \textbf{16.90\%} & \textbf{14.09\%}\tabularnewline
+\hline 
+\end{tabular}}{\footnotesize\par}
+\par\end{centering}
+\caption{Experiments with one-hot encoding and random sampling on classification
+datasets, using normalization.\label{tab:oneHotRandomNorm}}
+\end{table}
+
+Tables \ref{tab:oneHotStratified} and \ref{tab:oneHotStratifiedNorm}
+present the corresponding classification results obtained using stratified
+sampling for the internal training and validation partition. The experimental
+findings exhibit a pattern consistent with that observed under random
+sampling. In particular, the hybrid DSP--L2 approach achieves the
+lowest average classification error when input normalization is not
+applied, whereas conventional L2 regularization provides the best
+average predictive performance when normalized input data are employed.
+
+The consistency of these findings across the two sampling strategies
+suggests that the observed benefits of the hybrid regularization approach
+are not restricted to a particular training--validation partitioning
+strategy. Furthermore, the results indicate that the simultaneous
+regularization of weight magnitudes and neuron pre-activation values
+may be particularly beneficial when neural networks are trained using
+non-normalized input data.
+
+\begin{table}[H]
+\begin{centering}
+{\footnotesize{}%
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+{\footnotesize DATASET} & {\footnotesize STANDARD} & {\footnotesize L2} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize L2}{\footnotesize\par}
+
+{\footnotesize HIDDEN}
+\end{cellvarwidth} & {\footnotesize DSP} & {\footnotesize SELECTIVE} & {\footnotesize DSP+L2}\tabularnewline
+\hline 
+\hline 
+{\footnotesize ALCOHOL} & 11.19\% & 4.34\% & 8.94\% & 15.60\% & 13.43\% & 3.72\%\tabularnewline
+\hline 
+{\footnotesize APPENDICITIS} & 19.50\% & 18.90\% & 17.10\% & 30.90\% & 24.50\% & 18.70\%\tabularnewline
+\hline 
+{\footnotesize AUSTRALIAN} & 29.68\% & 15.86\% & 15.20\% & 18.33\% & 14.74\% & 15.99\%\tabularnewline
+\hline 
+{\footnotesize BALANCE} & 5.32\% & 4.53\% & 4.87\% & 5.60\% & 4.85\% & 5.08\%\tabularnewline
+\hline 
+{\footnotesize BANANA} & 9.39\% & 9.31\% & 9.17\% & 9.30\% & 9.40\% & 9.34\%\tabularnewline
+\hline 
+{\footnotesize BANDS} & 35.31\% & 33.84\% & 37.13\% & 38.83\% & 38.33\% & 30.53\%\tabularnewline
+\hline 
+{\footnotesize BEED} & 19.89\% & 18.28\% & 18.14\% & 19.44\% & 19.80\% & 19.27\%\tabularnewline
+\hline 
+{\footnotesize CIRCULAR} & 5.96\% & 4.33\% & 3.58\% & 3.95\% & 4.66\% & 3.75\%\tabularnewline
+\hline 
+{\footnotesize CLEVELAND} & 44.92\% & 47.17\% & 44.81\% & 46.60\% & 46.33\% & 46.49\%\tabularnewline
+\hline 
+{\footnotesize DERMATOLOGY} & 3.11\% & 1.23\% & 1.34\% & 5.11\% & 4.40\% & 1.26\%\tabularnewline
+\hline 
+{\footnotesize ECOLI} & 22.15\% & 12.40\% & 13.36\% & 13.72\% & 15.16\% & 12.84\%\tabularnewline
+\hline 
+{\footnotesize FERT} & 26.10\% & 21.70\% & 25.10\% & 26.20\% & 24.80\% & 24.70\%\tabularnewline
+\hline 
+{\footnotesize GENE} & 13.79\% & 8.28\% & 8.94\% & 9.92\% & 10.84\% & 8.49\%\tabularnewline
+\hline 
+{\footnotesize GLASS} & 39.48\% & 34.81\% & 33.71\% & 33.14\% & 36.10\% & 32.67\%\tabularnewline
+\hline 
+{\footnotesize HABERMAN} & 29.85\% & 28.45\% & 29.27\% & 29.27\% & 30.54\% & 28.29\%\tabularnewline
+\hline 
+{\footnotesize HAYES ROTH} & 27.23\% & 22.31\% & 25.54\% & 28.54\% & 27.46\% & 23.23\%\tabularnewline
+\hline 
+{\footnotesize HEART} & 18.00\% & 20.44\% & 28.07\% & 29.22\% & 21.48\% & 20.52\%\tabularnewline
+\hline 
+{\footnotesize HEARTATTACK} & 20.35\% & 21.57\% & 25.68\% & 27.42\% & 20.88\% & 20.01\%\tabularnewline
+\hline 
+{\footnotesize HEPATITIS} & 19.50\% & 16.50\% & 14.88\% & 15.25\% & 18.75\% & 14.00\%\tabularnewline
+\hline 
+{\footnotesize HOUSEVOTES} & 6.90\% & 4.58\% & 6.54\% & 7.84\% & 6.34\% & 5.06\%\tabularnewline
+\hline 
+{\footnotesize IONOSPHERE} & 13.09\% & 10.09\% & 10.60\% & 16.97\% & 15.77\% & 10.31\%\tabularnewline
+\hline 
+{\footnotesize LIVERDISORDER} & 32.47\% & 28.65\% & 33.85\% & 33.62\% & 32.56\% & 28.71\%\tabularnewline
+\hline 
+{\footnotesize LYMOGRAPHY} & 14.82\% & 22.32\% & 21.79\% & 25.71\% & 23.39\% & 22.32\%\tabularnewline
+\hline 
+{\footnotesize MAMMOGRAPHIC} & 16.71\% & 16.65\% & 17.70\% & 18.25\% & 17.25\% & 16.63\%\tabularnewline
+\hline 
+{\footnotesize NURSERY} & 8.71\% & 8.41\% & 8.38\% & 8.41\% & 8.45\% & 8.48\%\tabularnewline
+\hline 
+{\footnotesize OPTDIGITS} & 8.40\% & 4.27\% & 3.71\% & 4.02\% & 4.73\% & 4.16\%\tabularnewline
+\hline 
+{\footnotesize PAGE-BLOCKS} & 3.43\% & 3.29\% & 3.44\% & 3.36\% & 3.31\% & 3.58\%\tabularnewline
+\hline 
+{\footnotesize PARKINSONS} & 17.16\% & 15.16\% & 16.74\% & 16.16\% & 18.11\% & 16.53\%\tabularnewline
+\hline 
+{\footnotesize PENBASED} & 13.07\% & 6.61\% & 5.13\% & 6.14\% & 6.92\% & 6.25\%\tabularnewline
+\hline 
+{\footnotesize PHONEME} & 15.10\% & 14.94\% & 15.24\% & 14.88\% & 15.11\% & 15.23\%\tabularnewline
+\hline 
+{\footnotesize PIMA} & 26.01\% & 25.59\% & 25.89\% & 26.26\% & 25.25\% & 25.66\%\tabularnewline
+\hline 
+{\footnotesize PIR} & 5.82\% & 0.67\% & 8.90\% & 0.66\% & 1.75\% & 0.56\%\tabularnewline
+\hline 
+{\footnotesize POPFAILURES} & 5.91\% & 4.52\% & 5.37\% & 6.65\% & 7.17\% & 4.67\%\tabularnewline
+\hline 
+{\footnotesize REGIONS2} & 23.98\% & 20.43\% & 21.73\% & 22.55\% & 21.20\% & 19.33\%\tabularnewline
+\hline 
+{\footnotesize SAHEART} & 30.85\% & 34.32\% & 31.85\% & 33.12\% & 32.09\% & 32.91\%\tabularnewline
+\hline 
+{\footnotesize SATIMAGE} & 22.83\% & 12.73\% & 12.56\% & 12.59\% & 13.37\% & 12.92\%\tabularnewline
+\hline 
+{\footnotesize SEGMENT} & 9.51\% & 4.98\% & 4.63\% & 3.98\% & 4.32\% & 3.89\%\tabularnewline
+\hline 
+{\footnotesize SONAR} & 21.65\% & 19.10\% & 21.50\% & 20.55\% & 18.50\% & 15.60\%\tabularnewline
+\hline 
+{\footnotesize SPAMBASE} & 6.81\% & 5.35\% & 5.98\% & 6.76\% & 6.64\% & 5.83\%\tabularnewline
+\hline 
+{\footnotesize SPIRAL} & 39.47\% & 39.59\% & 38.16\% & 38.52\% & 40.04\% & 40.08\%\tabularnewline
+\hline 
+{\footnotesize SPLICE} & 13.10\% & 8.14\% & 8.71\% & 8.17\% & 9.09\% & 8.34\%\tabularnewline
+\hline 
+{\footnotesize STATHEART} & 21.89\% & 19.67\% & 29.07\% & 29.15\% & 23.59\% & 18.30\%\tabularnewline
+\hline 
+{\footnotesize STUDENT} & 5.96\% & 3.68\% & 3.60\% & 3.72\% & 4.59\% & 3.68\%\tabularnewline
+\hline 
+{\footnotesize TAE} & 43.80\% & 40.67\% & 42.67\% & 44.20\% & 43.73\% & 42.73\%\tabularnewline
+\hline 
+{\footnotesize TEXTURE} & 1.33\% & 0.61\% & 0.37\% & 0.46\% & 0.67\% & 0.38\%\tabularnewline
+\hline 
+{\footnotesize THYROID} & 1.98\% & 4.17\% & 4.00\% & 2.65\% & 2.09\% & 4.26\%\tabularnewline
+\hline 
+{\footnotesize TRANSFUSION} & 23.04\% & 22.64\% & 22.81\% & 22.24\% & 21.84\% & 21.85\%\tabularnewline
+\hline 
+{\footnotesize TWONORM} & 3.05\% & 2.18\% & 2.25\% & 2.37\% & 2.50\% & 2.18\%\tabularnewline
+\hline 
+{\footnotesize VEHICLE} & 28.69\% & 14.64\% & 14.17\% & 13.57\% & 14.29\% & 14.17\%\tabularnewline
+\hline 
+{\footnotesize WDBC} & 6.25\% & 4.93\% & 4.50\% & 6.34\% & 6.54\% & 4.45\%\tabularnewline
+\hline 
+{\footnotesize WINE} & 17.47\% & 5.88\% & 6.59\% & 5.35\% & 5.76\% & 5.53\%\tabularnewline
+\hline 
+{\footnotesize YEAST} & 41.90\% & 40.89\% & 42.15\% & 40.58\% & 41.09\% & 40.82\%\tabularnewline
+\hline 
+{\footnotesize Z\_F\_S} & 7.77\% & 5.07\% & 5.47\% & 5.27\% & 6.40\% & 4.23\%\tabularnewline
+\hline 
+{\footnotesize Z\_O\_N\_F\_S} & 72.46\% & 27.18\% & 48.54\% & 19.66\% & 22.26\% & 17.78\%\tabularnewline
+\hline 
+{\footnotesize ZO\_NF\_S} & 5.40\% & 2.94\% & 3.66\% & 4.80\% & 4.14\% & 2.88\%\tabularnewline
+\hline 
+{\footnotesize ZONF\_S} & 3.68\% & 2.26\% & 2.34\% & 2.24\% & 3.58\% & 1.86\%\tabularnewline
+\hline 
+{\footnotesize ZOO} & 7.80\% & 8.40\% & 5.40\% & 6.20\% & 6.20\% & 5.00\%\tabularnewline
+\hline 
+{\footnotesize\textbf{AVERAGE}} & \textbf{18.40\%} & \textbf{15.10\%} & \textbf{16.33\%} & \textbf{16.67\%} & \textbf{16.26\%} & \textbf{14.67\%}\tabularnewline
+\hline 
+\end{tabular}}{\footnotesize\par}
+\par\end{centering}
+\caption{Experiments with one-hot encoding and stratified sampling on classification
+datasets, without normalization.\label{tab:oneHotStratified}}
+\end{table}
+\begin{table}[H]
+\begin{centering}
+{\footnotesize{}%
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+{\footnotesize DATASET} & {\footnotesize STANDARD} & {\footnotesize L2} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize L2}{\footnotesize\par}
+
+{\footnotesize HIDDEN}
+\end{cellvarwidth} & {\footnotesize DSP} & {\footnotesize SELECTIVE} & {\footnotesize DSP+L2}\tabularnewline
+\hline 
+\hline 
+{\footnotesize ALCOHOL} & 10.32\% & 5.11\% & 9.74\% & 10.47\% & 11.68\% & 5.72\%\tabularnewline
+\hline 
+{\footnotesize APPENDICITIS} & 24.50\% & 18.30\% & 18.80\% & 29.00\% & 28.10\% & 18.80\%\tabularnewline
+\hline 
+{\footnotesize AUSTRALIAN} & 19.58\% & 13.71\% & 15.29\% & 18.68\% & 19.17\% & 14.28\%\tabularnewline
+\hline 
+{\footnotesize BALANCE} & 4.97\% & 4.39\% & 4.79\% & 4.90\% & 5.10\% & 4.53\%\tabularnewline
+\hline 
+{\footnotesize BANANA} & 9.41\% & 9.45\% & 9.18\% & 9.29\% & 9.46\% & 9.49\%\tabularnewline
+\hline 
+{\footnotesize BANDS} & 40.95\% & 31.94\% & 39.65\% & 39.70\% & 40.74\% & 34.42\%\tabularnewline
+\hline 
+{\footnotesize BEED} & 19.75\% & 19.08\% & 18.86\% & 19.60\% & 19.60\% & 19.94\%\tabularnewline
+\hline 
+{\footnotesize CIRCULAR} & 6.92\% & 4.15\% & 3.31\% & 4.19\% & 4.84\% & 4.27\%\tabularnewline
+\hline 
+{\footnotesize CLEVELAND} & 47.30\% & 45.59\% & 47.67\% & 48.58\% & 47.04\% & 49.04\%\tabularnewline
+\hline 
+{\footnotesize DERMATOLOGY} & 2.40\% & 1.23\% & 1.09\% & 2.66\% & 2.40\% & 1.74\%\tabularnewline
+\hline 
+{\footnotesize ECOLI} & 19.60\% & 12.91\% & 14.12\% & 14.70\% & 16.19\% & 13.44\%\tabularnewline
+\hline 
+{\footnotesize FERT} & 28.20\% & 22.00\% & 27.90\% & 29.10\% & 30.30\% & 23.00\%\tabularnewline
+\hline 
+{\footnotesize GENE} & 13.21\% & 8.51\% & 8.68\% & 9.91\% & 10.78\% & 8.29\%\tabularnewline
+\hline 
+{\footnotesize GLASS} & 36.52\% & 34.90\% & 34.76\% & 34.29\% & 36.19\% & 35.24\%\tabularnewline
+\hline 
+{\footnotesize HABERMAN} & 31.82\% & 29.45\% & 28.81\% & 29.81\% & 31.19\% & 29.26\%\tabularnewline
+\hline 
+{\footnotesize HAYES ROTH} & 23.46\% & 18.92\% & 23.54\% & 24.54\% & 25.00\% & 18.23\%\tabularnewline
+\hline 
+{\footnotesize HEART} & 25.30\% & 13.93\% & 24.11\% & 27.74\% & 27.89\% & 13.93\%\tabularnewline
+\hline 
+{\footnotesize HEARTATTACK} & 25.66\% & 18.18\% & 22.75\% & 26.42\% & 28.08\% & 17.95\%\tabularnewline
+\hline 
+{\footnotesize HEPATITIS} & 19.62\% & 16.75\% & 15.25\% & 19.12\% & 19.75\% & 18.00\%\tabularnewline
+\hline 
+{\footnotesize HOUSEVOTES} & 5.05\% & 5.15\% & 7.41\% & 5.96\% & 5.43\% & 5.06\%\tabularnewline
+\hline 
+{\footnotesize IONOSPHERE} & 16.77\% & 9.34\% & 10.60\% & 18.26\% & 17.80\% & 9.63\%\tabularnewline
+\hline 
+{\footnotesize LIVERDISORDER} & 34.76\% & 28.26\% & 28.44\% & 34.76\% & 34.53\% & 27.76\%\tabularnewline
+\hline 
+{\footnotesize LYMOGRAPHY} & 24.64\% & 15.89\% & 20.36\% & 22.86\% & 23.21\% & 20.54\%\tabularnewline
+\hline 
+{\footnotesize MAMMOGRAPHIC} & 19.12\% & 17.18\% & 17.60\% & 18.43\% & 18.61\% & 16.64\%\tabularnewline
+\hline 
+{\footnotesize NURSERY} & 8.23\% & 8.38\% & 8.21\% & 8.24\% & 8.28\% & 8.32\%\tabularnewline
+\hline 
+{\footnotesize OPTDIGITS} & 7.19\% & 4.02\% & 3.96\% & 4.07\% & 4.64\% & 3.93\%\tabularnewline
+\hline 
+{\footnotesize PAGE-BLOCKS} & 3.43\% & 3.32\% & 3.30\% & 3.40\% & 3.35\% & 3.43\%\tabularnewline
+\hline 
+{\footnotesize PARKINSONS} & 15.53\% & 7.63\% & 13.89\% & 17.05\% & 19.63\% & 9.42\%\tabularnewline
+\hline 
+{\footnotesize PENBASED} & 6.60\% & 6.26\% & 5.53\% & 5.93\% & 6.33\% & 6.16\%\tabularnewline
+\hline 
+{\footnotesize PHONEME} & 15.08\% & 14.98\% & 14.97\% & 14.96\% & 15.05\% & 14.99\%\tabularnewline
+\hline 
+{\footnotesize PIMA} & 28.87\% & 23.45\% & 24.42\% & 27.25\% & 27.36\% & 24.43\%\tabularnewline
+\hline 
+{\footnotesize PIR} & 0.32\% & 0.44\% & 0.46\% & 0.46\% & 0.32\% & 0.55\%\tabularnewline
+\hline 
+{\footnotesize POPFAILURES} & 6.80\% & 3.87\% & 5.56\% & 6.80\% & 7.67\% & 4.52\%\tabularnewline
+\hline 
+{\footnotesize REGIONS2} & 24.51\% & 18.99\% & 19.58\% & 22.92\% & 23.71\% & 19.22\%\tabularnewline
+\hline 
+{\footnotesize SAHEART} & 36.11\% & 27.01\% & 30.32\% & 36.22\% & 35.68\% & 29.22\%\tabularnewline
+\hline 
+{\footnotesize SATIMAGE} & 14.98\% & 13.30\% & 13.24\% & 13.12\% & 13.50\% & 13.06\%\tabularnewline
+\hline 
+{\footnotesize SEGMENT} & 5.63\% & 4.33\% & 4.39\% & 4.03\% & 4.59\% & 4.53\%\tabularnewline
+\hline 
+{\footnotesize SONAR} & 22.70\% & 15.10\% & 22.70\% & 23.45\% & 24.40\% & 16.15\%\tabularnewline
+\hline 
+{\footnotesize SPAMBASE} & 8.95\% & 6.67\% & 6.56\% & 7.06\% & 7.37\% & 6.46\%\tabularnewline
+\hline 
+{\footnotesize SPIRAL} & 39.42\% & 39.28\% & 39.06\% & 38.76\% & 39.15\% & 39.34\%\tabularnewline
+\hline 
+{\footnotesize SPLICE} & 12.77\% & 7.95\% & 9.19\% & 8.86\% & 9.37\% & 8.21\%\tabularnewline
+\hline 
+{\footnotesize STATHEART} & 25.59\% & 15.78\% & 26.89\% & 27.96\% & 26.26\% & 17.30\%\tabularnewline
+\hline 
+{\footnotesize STUDENT} & 6.63\% & 2.98\% & 3.03\% & 3.21\% & 4.62\% & 3.30\%\tabularnewline
+\hline 
+{\footnotesize TAE} & 40.27\% & 41.73\% & 45.53\% & 41.27\% & 42.33\% & 44.13\%\tabularnewline
+\hline 
+{\footnotesize TEXTURE} & 1.45\% & 0.61\% & 0.38\% & 0.42\% & 0.69\% & 0.47\%\tabularnewline
+\hline 
+{\footnotesize THYROID} & 1.79\% & 1.31\% & 1.37\% & 2.12\% & 1.63\% & 2.48\%\tabularnewline
+\hline 
+{\footnotesize TRANSFUSION} & 23.57\% & 21.72\% & 22.64\% & 22.08\% & 22.15\% & 21.53\%\tabularnewline
+\hline 
+{\footnotesize TWONORM} & 3.00\% & 2.16\% & 2.28\% & 2.33\% & 2.46\% & 2.17\%\tabularnewline
+\hline 
+{\footnotesize VEHICLE} & 17.86\% & 13.57\% & 15.00\% & 14.29\% & 15.24\% & 12.33\%\tabularnewline
+\hline 
+{\footnotesize WDBC} & 4.82\% & 2.39\% & 6.16\% & 4.55\% & 4.89\% & 2.70\%\tabularnewline
+\hline 
+{\footnotesize WINE} & 3.24\% & 3.29\% & 3.76\% & 3.65\% & 3.71\% & 2.88\%\tabularnewline
+\hline 
+{\footnotesize YEAST} & 42.23\% & 41.08\% & 41.41\% & 41.12\% & 41.30\% & 41.02\%\tabularnewline
+\hline 
+{\footnotesize Z\_F\_S} & 6.13\% & 3.93\% & 2.53\% & 5.20\% & 6.03\% & 4.33\%\tabularnewline
+\hline 
+{\footnotesize Z\_O\_N\_F\_S} & 21.58\% & 19.32\% & 19.12\% & 18.52\% & 20.94\% & 18.52\%\tabularnewline
+\hline 
+{\footnotesize ZO\_NF\_S} & 3.92\% & 2.32\% & 2.20\% & 3.64\% & 4.26\% & 2.72\%\tabularnewline
+\hline 
+{\footnotesize ZONF\_S} & 3.52\% & 1.42\% & 1.62\% & 2.32\% & 2.60\% & 1.12\%\tabularnewline
+\hline 
+{\footnotesize ZOO} & 5.60\% & 4.00\% & 4.20\% & 4.60\% & 5.20\% & 4.40\%\tabularnewline
+\hline 
+{\footnotesize\textbf{AVERAGE}} & \textbf{17.16\%} & \textbf{13.81\%} & \textbf{15.37\%} & \textbf{16.54\%} & \textbf{16.98\%} & \textbf{14.26\%}\tabularnewline
+\hline 
+\end{tabular}}{\footnotesize\par}
+\par\end{centering}
+\caption{Experiments one-hot encoding and stratified sampling on classification
+datasets, using normalization.\label{tab:oneHotStratifiedNorm}}
+\end{table}
+
+\begin{table}[H]
+\begin{centering}
+{\footnotesize{}%
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+{\footnotesize DATASET} & {\footnotesize STANDARD} & {\footnotesize L2} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize L2}{\footnotesize\par}
+
+{\footnotesize HIDDEN}
+\end{cellvarwidth} & {\footnotesize DSP} & {\footnotesize SELECTIVE} & {\footnotesize DSP+L2}\tabularnewline
+\hline 
+\hline 
+{\footnotesize ALCOHOL} & 14.72\% & 18.09\% & 25.81\% & 13.91\% & 13.60\% & 16.38\%\tabularnewline
+\hline 
+{\footnotesize APPENDICITIS} & 23.70\% & 16.30\% & 17.30\% & 27.00\% & 26.40\% & 16.90\%\tabularnewline
+\hline 
+{\footnotesize AUSTRALIAN} & 28.36\% & 16.20\% & 15.29\% & 18.65\% & 15.20\% & 15.77\%\tabularnewline
+\hline 
+{\footnotesize BALANCE} & 5.81\% & 5.61\% & 6.29\% & 5.66\% & 6.24\% & 5.84\%\tabularnewline
+\hline 
+{\footnotesize BANANA} & 9.38\% & 9.58\% & 9.49\% & 9.15\% & 9.29\% & 9.54\%\tabularnewline
+\hline 
+{\footnotesize BANDS} & 35.36\% & 34.10\% & 38.39\% & 39.19\% & 37.07\% & 34.20\%\tabularnewline
+\hline 
+{\footnotesize BEED} & 32.23\% & 28.73\% & 28.42\% & 31.27\% & 31.53\% & 31.46\%\tabularnewline
+\hline 
+{\footnotesize CIRCULAR} & 6.06\% & 3.50\% & 3.07\% & 3.65\% & 4.71\% & 3.25\%\tabularnewline
+\hline 
+{\footnotesize CLEVELAND} & 45.71\% & 49.82\% & 53.10\% & 52.87\% & 51.26\% & 50.00\%\tabularnewline
+\hline 
+{\footnotesize DERMATOLOGY} & 6.66\% & 14.77\% & 25.89\% & 7.49\% & 8.63\% & 14.40\%\tabularnewline
+\hline 
+{\footnotesize ECOLI} & 51.09\% & 49.25\% & 49.54\% & 50.31\% & 50.16\% & 51.41\%\tabularnewline
+\hline 
+{\footnotesize FERT} & 24.80\% & 23.00\% & 23.80\% & 27.30\% & 27.80\% & 23.40\%\tabularnewline
+\hline 
+{\footnotesize GENE} & 28.23\% & 12.97\% & 17.80\% & 26.20\% & 25.78\% & 13.10\%\tabularnewline
+\hline 
+{\footnotesize GLASS} & 52.24\% & 49.24\% & 52.52\% & 47.86\% & 46.67\% & 46.95\%\tabularnewline
+\hline 
+{\footnotesize HABERMAN} & 29.29\% & 28.27\% & 30.12\% & 29.26\% & 29.22\% & 29.04\%\tabularnewline
+\hline 
+{\footnotesize HAYES ROTH} & 36.31\% & 32.69\% & 39.15\% & 30.31\% & 40.23\% & 30.00\%\tabularnewline
+\hline 
+{\footnotesize HEART} & 17.96\% & 22.41\% & 29.00\% & 28.00\% & 21.26\% & 18.74\%\tabularnewline
+\hline 
+{\footnotesize HEARTATTACK} & 19.03\% & 21.55\% & 28.15\% & 29.15\% & 21.88\% & 18.16\%\tabularnewline
+\hline 
+{\footnotesize HEPATITIS} & 20.62\% & 15.12\% & 18.50\% & 17.00\% & 17.00\% & 10.38\%\tabularnewline
+\hline 
+{\footnotesize HOUSEVOTES} & 5.57\% & 4.30\% & 6.19\% & 7.53\% & 6.70\% & 4.35\%\tabularnewline
+\hline 
+{\footnotesize IONOSPHERE} & 12.74\% & 10.31\% & 11.34\% & 17.17\% & 16.00\% & 10.51\%\tabularnewline
+\hline 
+{\footnotesize LIVERDISORDER} & 31.59\% & 30.71\% & 35.18\% & 33.88\% & 32.88\% & 29.71\%\tabularnewline
+\hline 
+{\footnotesize LYMOGRAPHY} & 28.57\% & 16.61\% & 26.79\% & 26.96\% & 31.96\% & 15.00\%\tabularnewline
+\hline 
+{\footnotesize MAMMOGRAPHIC} & 17.39\% & 17.42\% & 18.40\% & 18.46\% & 17.70\% & 18.13\%\tabularnewline
+\hline 
+{\footnotesize NURSERY} & 38.23\% & 36.47\% & 36.26\% & 36.41\% & 35.35\% & 36.64\%\tabularnewline
+\hline 
+{\footnotesize OPTDIGITS} & 33.69\% & 30.71\% & 30.00\% & 31.23\% & 32.59\% & 30.58\%\tabularnewline
+\hline 
+{\footnotesize PAGE-BLOCKS} & 6.01\% & 6.09\% & 6.22\% & 7.23\% & 6.14\% & 7.81\%\tabularnewline
+\hline 
+{\footnotesize PARKINSONS} & 17.11\% & 15.79\% & 18.68\% & 18.05\% & 19.26\% & 13.21\%\tabularnewline
+\hline 
+{\footnotesize PENBASED} & 31.13\% & 26.33\% & 26.74\% & 26.98\% & 28.38\% & 26.10\%\tabularnewline
+\hline 
+{\footnotesize PHONEME} & 15.09\% & 14.90\% & 14.93\% & 15.16\% & 15.11\% & 15.11\%\tabularnewline
+\hline 
+{\footnotesize PIMA} & 26.17\% & 24.33\% & 26.72\% & 26.29\% & 26.26\% & 24.21\%\tabularnewline
+\hline 
+{\footnotesize PIR} & 6.19\% & 1.87\% & 5.35\% & 0.68\% & 2.40\% & 0.71\%\tabularnewline
+\hline 
+{\footnotesize POPFAILURES} & 6.15\% & 5.52\% & 4.37\% & 6.30\% & 6.48\% & 5.41\%\tabularnewline
+\hline 
+{\footnotesize REGIONS2} & 25.92\% & 29.73\% & 32.51\% & 36.38\% & 28.81\% & 31.23\%\tabularnewline
+\hline 
+{\footnotesize SAHEART} & 31.96\% & 34.80\% & 29.47\% & 34.65\% & 32.49\% & 33.80\%\tabularnewline
+\hline 
+{\footnotesize SATIMAGE} & 32.69\% & 23.77\% & 24.87\% & 25.63\% & 26.10\% & 23.99\%\tabularnewline
+\hline 
+{\footnotesize SEGMENT} & 11.87\% & 10.32\% & 10.32\% & 9.16\% & 10.62\% & 10.15\%\tabularnewline
+\hline 
+{\footnotesize SONAR} & 19.25\% & 18.15\% & 19.70\% & 18.35\% & 17.25\% & 18.50\%\tabularnewline
+\hline 
+{\footnotesize SPAMBASE} & 6.73\% & 5.63\% & 6.28\% & 6.92\% & 6.43\% & 5.87\%\tabularnewline
+\hline 
+{\footnotesize SPIRAL} & 39.77\% & 39.05\% & 37.76\% & 38.09\% & 38.51\% & 39.56\%\tabularnewline
+\hline 
+{\footnotesize SPLICE} & 17.89\% & 16.39\% & 16.84\% & 14.62\% & 15.34\% & 15.55\%\tabularnewline
+\hline 
+{\footnotesize STATHEART} & 19.78\% & 21.30\% & 29.00\% & 28.59\% & 22.41\% & 20.07\%\tabularnewline
+\hline 
+{\footnotesize STUDENT} & 7.58\% & 5.18\% & 4.33\% & 5.56\% & 6.16\% & 5.21\%\tabularnewline
+\hline 
+{\footnotesize TAE} & 48.87\% & 44.67\% & 44.33\% & 42.07\% & 44.20\% & 43.93\%\tabularnewline
+\hline 
+{\footnotesize TEXTURE} & 4.68\% & 18.81\% & 19.82\% & 4.99\% & 4.63\% & 18.99\%\tabularnewline
+\hline 
+{\footnotesize THYROID} & 2.41\% & 3.90\% & 3.60\% & 3.14\% & 2.38\% & 3.91\%\tabularnewline
+\hline 
+{\footnotesize TRANSFUSION} & 22.66\% & 22.53\% & 23.53\% & 21.88\% & 22.12\% & 21.81\%\tabularnewline
+\hline 
+{\footnotesize TWONORM} & 3.04\% & 2.11\% & 2.24\% & 2.41\% & 2.59\% & 2.16\%\tabularnewline
+\hline 
+{\footnotesize VEHICLE} & 43.81\% & 35.71\% & 31.55\% & 32.50\% & 33.45\% & 29.05\%\tabularnewline
+\hline 
+{\footnotesize WDBC} & 8.18\% & 5.36\% & 4.93\% & 7.18\% & 6.82\% & 5.07\%\tabularnewline
+\hline 
+{\footnotesize WINE} & 20.71\% & 7.65\% & 11.24\% & 8.18\% & 8.65\% & 6.71\%\tabularnewline
+\hline 
+{\footnotesize YEAST} & 58.95\% & 59.40\% & 59.81\% & 57.70\% & 57.86\% & 59.20\%\tabularnewline
+\hline 
+{\footnotesize Z\_F\_S} & 9.67\% & 4.73\% & 6.90\% & 8.67\% & 9.60\% & 5.17\%\tabularnewline
+\hline 
+{\footnotesize Z\_O\_N\_F\_S} & 78.84\% & 52.38\% & 57.74\% & 29.42\% & 29.72\% & 27.90\%\tabularnewline
+\hline 
+{\footnotesize ZO\_NF\_S} & 5.42\% & 3.80\% & 3.82\% & 7.12\% & 5.78\% & 3.88\%\tabularnewline
+\hline 
+{\footnotesize ZONF\_S} & 2.86\% & 2.04\% & 2.84\% & 2.88\% & 3.24\% & 1.34\%\tabularnewline
+\hline 
+{\footnotesize ZOO} & 5.40\% & 5.41\% & 5.32\% & 5.70\% & 5.70\% & 5.31\%\tabularnewline
+\hline 
+{\footnotesize\textbf{AVERAGE}} & \textbf{22.67\%} & \textbf{20.45\%} & \textbf{22.24\%} & \textbf{21.37\%} & \textbf{21.09\%} & \textbf{19.56\%}\tabularnewline
+\hline 
+\end{tabular}}{\footnotesize\par}
+\par\end{centering}
+\caption{Experiments with scalar output on classification datasets, without
+normalization.\label{tab:scalarClassResults}}
+\end{table}
+\begin{table}[H]
+\begin{centering}
+{\footnotesize{}%
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+{\footnotesize DATASET} & {\footnotesize STANDARD} & {\footnotesize L2} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize L2}{\footnotesize\par}
+
+{\footnotesize HIDDEN}
+\end{cellvarwidth} & {\footnotesize DSP} & {\footnotesize SELECTIVE} & {\footnotesize DSP+L2}\tabularnewline
+\hline 
+\hline 
+{\footnotesize ALCOHOL} & 18.87\% & 17.04\% & 25.36\% & 18.57\% & 17.91\% & 18.43\%\tabularnewline
+\hline 
+{\footnotesize APPENDICITIS} & 24.80\% & 14.10\% & 22.40\% & 32.40\% & 30.90\% & 15.70\%\tabularnewline
+\hline 
+{\footnotesize AUSTRALIAN} & 19.75\% & 16.06\% & 15.19\% & 18.01\% & 18.75\% & 16.54\%\tabularnewline
+\hline 
+{\footnotesize BALANCE} & 5.90\% & 6.19\% & 5.66\% & 6.18\% & 6.29\% & 6.11\%\tabularnewline
+\hline 
+{\footnotesize BANANA} & 9.49\% & 9.51\% & 9.47\% & 9.32\% & 9.28\% & 9.66\%\tabularnewline
+\hline 
+{\footnotesize BANDS} & 39.24\% & 34.49\% & 36.79\% & 39.44\% & 38.85\% & 34.40\%\tabularnewline
+\hline 
+{\footnotesize BEED} & 29.51\% & 28.65\% & 28.79\% & 30.61\% & 29.56\% & 31.04\%\tabularnewline
+\hline 
+{\footnotesize CIRCULAR} & 6.66\% & 3.65\% & 3.48\% & 3.79\% & 4.52\% & 3.46\%\tabularnewline
+\hline 
+{\footnotesize CLEVELAND} & 54.71\% & 49.65\% & 54.44\% & 54.74\% & 55.80\% & 51.59\%\tabularnewline
+\hline 
+{\footnotesize DERMATOLOGY} & 4.37\% & 11.00\% & 14.26\% & 5.14\% & 5.63\% & 10.77\%\tabularnewline
+\hline 
+{\footnotesize ECOLI} & 52.74\% & 57.60\% & 59.63\% & 54.00\% & 54.55\% & 53.57\%\tabularnewline
+\hline 
+{\footnotesize FERT} & 28.60\% & 21.30\% & 29.20\% & 31.00\% & 28.70\% & 25.50\%\tabularnewline
+\hline 
+{\footnotesize GENE} & 18.72\% & 12.83\% & 17.74\% & 21.53\% & 21.71\% & 13.34\%\tabularnewline
+\hline 
+{\footnotesize GLASS} & 46.90\% & 42.33\% & 47.14\% & 48.57\% & 46.52\% & 42.48\%\tabularnewline
+\hline 
+{\footnotesize HABERMAN} & 31.28\% & 27.92\% & 26.32\% & 30.57\% & 29.37\% & 27.61\%\tabularnewline
+\hline 
+{\footnotesize HAYES ROTH} & 33.31\% & 29.85\% & 26.15\% & 28.62\% & 30.77\% & 31.92\%\tabularnewline
+\hline 
+{\footnotesize HEART} & 24.52\% & 14.74\% & 24.30\% & 25.81\% & 26.19\% & 15.74\%\tabularnewline
+\hline 
+{\footnotesize HEARTATTACK} & 25.96\% & 20.17\% & 25.39\% & 25.32\% & 27.43\% & 21.01\%\tabularnewline
+\hline 
+{\footnotesize HEPATITIS} & 20.00\% & 15.25\% & 15.12\% & 21.38\% & 19.00\% & 14.62\%\tabularnewline
+\hline 
+{\footnotesize HOUSEVOTES} & 5.05\% & 4.81\% & 7.86\% & 6.28\% & 5.30\% & 4.63\%\tabularnewline
+\hline 
+{\footnotesize IONOSPHERE} & 15.49\% & 10.80\% & 11.49\% & 17.94\% & 16.77\% & 9.06\%\tabularnewline
+\hline 
+{\footnotesize LIVERDISORDER} & 36.62\% & 30.62\% & 29.85\% & 32.85\% & 34.71\% & 28.85\%\tabularnewline
+\hline 
+{\footnotesize LYMOGRAPHY} & 38.39\% & 16.96\% & 30.89\% & 42.14\% & 42.68\% & 16.96\%\tabularnewline
+\hline 
+{\footnotesize MAMMOGRAPHIC} & 19.30\% & 17.43\% & 18.12\% & 18.52\% & 18.53\% & 17.99\%\tabularnewline
+\hline 
+{\footnotesize NURSERY} & 33.94\% & 33.92\% & 33.39\% & 34.06\% & 33.20\% & 35.29\%\tabularnewline
+\hline 
+{\footnotesize OPTDIGITS} & 42.73\% & 40.74\% & 40.23\% & 41.22\% & 41.48\% & 41.01\%\tabularnewline
+\hline 
+{\footnotesize PAGE-BLOCKS} & 7.03\% & 7.01\% & 6.82\% & 7.21\% & 6.85\% & 7.43\%\tabularnewline
+\hline 
+{\footnotesize PARKINSONS} & 12.42\% & 6.79\% & 16.74\% & 13.05\% & 16.16\% & 9.05\%\tabularnewline
+\hline 
+{\footnotesize PENBASED} & 30.91\% & 31.57\% & 31.18\% & 31.09\% & 31.21\% & 31.58\%\tabularnewline
+\hline 
+{\footnotesize PHONEME} & 14.89\% & 14.93\% & 15.27\% & 15.06\% & 14.96\% & 15.00\%\tabularnewline
+\hline 
+{\footnotesize PIMA} & 28.13\% & 23.26\% & 24.25\% & 26.50\% & 27.62\% & 23.30\%\tabularnewline
+\hline 
+{\footnotesize PIR} & 0.41\% & 0.48\% & 0.46\% & 0.44\% & 0.36\% & 0.61\%\tabularnewline
+\hline 
+{\footnotesize POPFAILURES} & 7.11\% & 3.52\% & 5.44\% & 7.37\% & 7.28\% & 4.04\%\tabularnewline
+\hline 
+{\footnotesize REGIONS2} & 43.49\% & 31.88\% & 33.45\% & 43.83\% & 45.59\% & 32.12\%\tabularnewline
+\hline 
+{\footnotesize SAHEART} & 35.63\% & 26.89\% & 28.99\% & 33.58\% & 34.82\% & 27.48\%\tabularnewline
+\hline 
+{\footnotesize SATIMAGE} & 25.77\% & 23.87\% & 24.28\% & 25.24\% & 25.60\% & 23.91\%\tabularnewline
+\hline 
+{\footnotesize SEGMENT} & 10.68\% & 10.25\% & 10.30\% & 9.59\% & 10.52\% & 9.96\%\tabularnewline
+\hline 
+{\footnotesize SONAR} & 21.40\% & 15.50\% & 20.80\% & 24.45\% & 23.95\% & 15.35\%\tabularnewline
+\hline 
+{\footnotesize SPAMBASE} & 8.88\% & 6.45\% & 6.79\% & 7.41\% & 7.55\% & 6.57\%\tabularnewline
+\hline 
+{\footnotesize SPIRAL} & 37.67\% & 37.81\% & 37.41\% & 38.69\% & 38.54\% & 39.51\%\tabularnewline
+\hline 
+{\footnotesize SPLICE} & 19.18\% & 17.62\% & 16.07\% & 18.94\% & 19.45\% & 17.99\%\tabularnewline
+\hline 
+{\footnotesize STATHEART} & 25.30\% & 16.19\% & 27.56\% & 25.93\% & 26.93\% & 19.96\%\tabularnewline
+\hline 
+{\footnotesize STUDENT} & 8.64\% & 4.13\% & 4.59\% & 5.04\% & 5.96\% & 3.93\%\tabularnewline
+\hline 
+{\footnotesize TAE} & 42.53\% & 43.73\% & 45.40\% & 43.80\% & 42.00\% & 43.27\%\tabularnewline
+\hline 
+{\footnotesize TEXTURE} & 5.16\% & 7.04\% & 7.24\% & 5.70\% & 5.11\% & 7.15\%\tabularnewline
+\hline 
+{\footnotesize THYROID} & 2.20\% & 2.07\% & 2.13\% & 2.68\% & 1.97\% & 2.84\%\tabularnewline
+\hline 
+{\footnotesize TRANSFUSION} & 22.92\% & 21.77\% & 22.18\% & 22.19\% & 22.43\% & 21.34\%\tabularnewline
+\hline 
+{\footnotesize TWONORM} & 3.11\% & 2.12\% & 2.26\% & 2.41\% & 2.56\% & 2.17\%\tabularnewline
+\hline 
+{\footnotesize VEHICLE} & 36.79\% & 31.07\% & 37.26\% & 35.36\% & 37.62\% & 33.57\%\tabularnewline
+\hline 
+{\footnotesize WDBC} & 4.32\% & 2.73\% & 5.89\% & 4.77\% & 4.89\% & 2.57\%\tabularnewline
+\hline 
+{\footnotesize WINE} & 3.71\% & 1.24\% & 6.12\% & 4.41\% & 5.41\% & 1.00\%\tabularnewline
+\hline 
+{\footnotesize YEAST} & 59.15\% & 57.27\% & 57.92\% & 58.05\% & 58.35\% & 57.49\%\tabularnewline
+\hline 
+{\footnotesize Z\_F\_S} & 5.77\% & 4.93\% & 4.97\% & 7.63\% & 6.67\% & 3.33\%\tabularnewline
+\hline 
+{\footnotesize Z\_O\_N\_F\_S} & 24.34\% & 22.40\% & 30.10\% & 27.52\% & 27.16\% & 23.06\%\tabularnewline
+\hline 
+{\footnotesize ZO\_NF\_S} & 5.50\% & 2.74\% & 3.24\% & 6.22\% & 6.30\% & 2.18\%\tabularnewline
+\hline 
+{\footnotesize ZONF\_S} & 2.92\% & 1.72\% & 1.52\% & 2.62\% & 2.60\% & 1.06\%\tabularnewline
+\hline 
+{\footnotesize ZOO} & 8.45\% & 12.70\% & 6.40\% & 8.25\% & 8.15\% & 12.80\%\tabularnewline
+\hline 
+{\footnotesize\textbf{AVERAGE}} & \textbf{21.95\%} & \textbf{18.93\%} & \textbf{21.08\%} & \textbf{22.16\%} & \textbf{22.26\%} & \textbf{19.28\%}\tabularnewline
+\hline 
+\end{tabular}}{\footnotesize\par}
+\par\end{centering}
+\caption{Experiments with scalar output on classification datasets, with normalization.\label{tab:scalarClassResults-1}}
+\end{table}
+
+Across all three classification configurations, DSP--L2 achieves
+the lowest average classification error when input normalization is
+not applied. With normalized inputs, conventional L2 regularization
+performs slightly better. Although scalar output generally yields
+higher classification errors than one-hot encoding, the relative performance
+of the regularization strategies follows the same pattern.
+
+Each dataset contributed equally to the reported averages. Figure
+\ref{fig:Mean-ranks-of-1} presents the mean ranks based on classification
+error, with rank 1 assigned to the lowest error and average ranks
+assigned in the case of ties.
+
+\begin{figure}[H]
+\includegraphics[scale=0.5]{mean_ranks}
+
+\caption{Mean ranks of the six training strategies based on classification
+error under different experimental configurations.\label{fig:Mean-ranks-of-1}}
+
+\end{figure}
+
+Macro-averaged precision, recall and F1-score were also examined to
+account for predictive performance across classes, particularly in
+imbalanced datasets. Tables \ref{tab:Mean-macro-F1-score.} and \ref{tab:Mean-macro-precision}
+report the corresponding averages.
+
+\begin{table}[H]
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+CONFIGURATION & STANDARD & L2 & \begin{cellvarwidth}[t]
+\centering
+L2
+
+HIDDEN
+\end{cellvarwidth} & DSP & SELECTIVE & DSP-L2\tabularnewline
+\hline 
+\hline 
+Random, raw & 0.715 & 0.761 & 0.747 & 0.749 & 0.751 & \textbf{0.768}\tabularnewline
+\hline 
+Random, norm & 0.749 & \textbf{0.777} & 0.763 & 0.752 & 0.751 & 0.776\tabularnewline
+\hline 
+Stratified, raw & 0.719 & 0.764 & 0.748 & 0.752 & 0.755 & \textbf{0.771}\tabularnewline
+\hline 
+Stratified, norm & 0.752 & \textbf{0.782} & 0.766 & 0.755 & 0.752 & 0.778\tabularnewline
+\hline 
+Scalar, raw & 0.685 & 0.713 & 0.697 & 0.708 & 0.712 & \textbf{0.723}\tabularnewline
+\hline 
+Scalar, norm & 0.711 & \textbf{0.733} & 0.716 & 0.708 & 0.709 & 0.730\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\caption{Mean macro F1-score.\label{tab:Mean-macro-F1-score.}}
+
+\end{table}
+\begin{table}[H]
+\begin{centering}
+{\footnotesize{}%
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+{\footnotesize CONFIGURATION} & {\footnotesize STANDARD} & {\footnotesize L2} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize L2}{\footnotesize\par}
+
+{\footnotesize HIDDEN}
+\end{cellvarwidth} & {\footnotesize DSP} & {\footnotesize SELECTIVE} & {\footnotesize DSP-L2}\tabularnewline
+\hline 
+\hline 
+{\footnotesize Random, raw} & {\footnotesize 0.728/0.728} & {\footnotesize 0.777/0.765} & {\footnotesize 0.763/0.752} & {\footnotesize 0.764/0.754} & {\footnotesize 0.764/0.757} & {\footnotesize 0.784/0.771}\tabularnewline
+\hline 
+{\footnotesize Random, norm} & {\footnotesize 0.759/0.758} & {\footnotesize 0.793/0.781} & {\footnotesize 0.777/0.767} & {\footnotesize 0.765/0.758} & {\footnotesize 0.762/0.758} & {\footnotesize 0.791/0.779}\tabularnewline
+\hline 
+{\footnotesize Stratified, raw} & {\footnotesize 0.732/0.732} & {\footnotesize 0.778/0.768} & {\footnotesize 0.763/0.753} & {\footnotesize 0.766/0.757} & {\footnotesize 0.767/0.761} & {\footnotesize 0.788/0.774}\tabularnewline
+\hline 
+{\footnotesize Stratified, norm} & {\footnotesize 0.761/0.761} & {\footnotesize 0.798/0.785} & {\footnotesize 0.780/0.771} & {\footnotesize 0.768/0.761} & {\footnotesize 0.762/0.760} & {\footnotesize 0.793/0.781}\tabularnewline
+\hline 
+{\footnotesize Scalar, raw} & {\footnotesize 0.703/0.698} & {\footnotesize 0.733/0.719} & {\footnotesize 0.716/0.704} & {\footnotesize 0.725/0.716} & {\footnotesize 0.728/0.720} & {\footnotesize 0.743/0.728}\tabularnewline
+\hline 
+{\footnotesize Scalar, norm} & {\footnotesize 0.724/0.721} & {\footnotesize 0.753/0.739} & {\footnotesize 0.733/0.723} & {\footnotesize 0.723/0.717} & {\footnotesize 0.724/0.718} & {\footnotesize 0.750/0.735}\tabularnewline
+\hline 
+\end{tabular}}{\footnotesize\par}
+\par\end{centering}
+\caption{Mean macro precision / recall.\label{tab:Mean-macro-precision}}
+\end{table}
+
+The macro F1-score results provide a complementary assessment of the
+classification errors. DSP--L2 achieves the highest mean macro F1-score
+in all three non-normalized configurations. With normalized inputs,
+L2 achieves the highest mean macro F1-score in all three configurations.
+
+\subsubsection{Experiments on regression datasets}
+
+\subsection*{Robust loss functions for regression}
+
+Let $\mathcal{D}\left\{ \left(\mathbf{x}_{i},y_{i}\right)\right\} ^{N}_{i=1}$
+denote a regression training dataset, where $\mathbf{x}_{i}$ is the
+input feature vector and $y_{i}$ is the corresponding target value.
+Let $f\left(\mathbf{x}_{i};\mathbf{w}\right)$ denote the output of
+the neural network parameterized by the weight vector $\mathbf{w}$.
+The prediction residual for the $i$-th training pattern is defined
+as
+
+\begin{equation}
+r_{i}=f\left(\mathbf{x}_{i};\mathbf{w}\right)-y_{i}\label{eq:ri}
+\end{equation}
+The conventional Mean Squared Error (MSE) loss function is defined
+as
+
+\begin{equation}
+E_{\mathrm{MSE}}(\mathbf{w})=\frac{1}{N}\sum^{N}_{i=1}r^{2}_{i}\label{eq:mse}
+\end{equation}
+Although MSE is widely employed in neural network training, its quadratic
+dependence on prediction residuals makes it sensitive to observations
+associated with large prediction errors. To investigate whether alternative
+loss formulations can improve the robustness of neural network training,
+two smooth robust loss functions were additionally considered: the
+Pseudo-Huber loss and the Log-Cosh loss.
+
+\subsection*{Pseudo-Huber loss function}
+
+The Pseudo-Huber loss function constitutes a smooth approximation
+of the conventional Huber loss, originally introduced in the context
+of robust statistical estimation \citep{Huber1964}. It is also closely
+related to the Charbonnier loss and provides a smooth transition between
+quadratic and linear penalization of prediction residuals \citep{Barron2019}.
+
+In the present study, a scaled formulation of the Pseudo-Huber loss
+function is considered:
+
+\begin{equation}
+\boxed{E_{\mathrm{PH}}(\mathbf{w})=\frac{2\delta^{2}}{N}\sum^{N}_{i=1}\left(\sqrt{1+\left(\frac{r_{i}}{\delta}\right)^{2}}-1\right)}\label{eq:huber}
+\end{equation}
+ where $\delta>0$ is a scale parameter controlling the transition
+between quadratic and approximately linear behaviour. For small residuals$(\ensuremath{|r_{i}|\ll\delta})$,
+the Pseudo-Huber loss approximates the conventional squared-error
+loss, whereas for large residuals $(\ensuremath{|r_{i}|\gg\delta})$,
+it exhibits approximately linear growth. This property reduces the
+sensitivity of the training process to large prediction errors.
+
+The first derivative of the individual loss term with respect to the
+residual is given by
+
+\[
+\rho'_{\mathrm{PH}}(r_{i})=\frac{2r_{i}}{\sqrt{1+(r_{i}/\delta)^{2}}}.
+\]
+ Unlike the conventional squared-error loss, the magnitude of this
+derivative is bounded by
+
+\[
+|\rho'_{\mathrm{PH}}(r_{i})|\leq2\delta.
+\]
+This bounded derivative, combined with the smoothness of the loss
+function, makes the Pseudo-Huber formulation particularly suitable
+for robust gradient-based neural network training.
+
+\subsection*{Log-Cosh loss function}
+
+The Log-Cosh loss function is a smooth and robust alternative to conventional
+squared-error minimization, designed to reduce the influence of large
+prediction residuals during the training process \citep{Saleh2022}.
+In the present study, the following scaled formulation is employed:
+
+\begin{equation}
+E_{\mathrm{LC}}(\mathbf{w})=\frac{2\delta^{2}}{N}\sum^{N}_{i=1}\log\left(\cosh\left(\frac{r_{i}}{\delta}\right)\right),\label{eq:cosh}
+\end{equation}
+ where $\delta>0$ is a scale parameter controlling the transition
+between quadratic and approximately linear penalization. For small
+residuals $(\ensuremath{|r_{i}|\ll\delta})$, the Log-Cosh loss approximates
+the conventional squared-error loss, whereas for large residuals $(\ensuremath{|r_{i}|\gg\delta})$,
+it exhibits approximately linear growth. This behaviour reduces the
+sensitivity of the training process to large prediction errors. The
+first derivative of the individual loss term with respect to the residual
+is given by
+
+\[
+\rho'_{\mathrm{LC}}(r_{i})=2\delta\tanh\left(\frac{r_{i}}{\delta}\right).
+\]
+Similarly to the Pseudo-Huber loss, the magnitude of this derivative
+is bounded by
+
+\[
+|\rho'_{\mathrm{LC}}(r_{i})|\leq2\delta.
+\]
+The smoothness and bounded residual derivative of the Log-Cosh loss
+make it particularly suitable for robust gradient-based neural network
+training.
+
+The experimental evaluation on the regression datasets was conducted
+using three different loss functions: the Mean Squared Error (MSE),
+the Pseudo-Huber loss, and the Log-Cosh loss. For each loss function,
+the six investigated training strategies were evaluated under two
+preprocessing conditions, namely, with and without input normalization.
+Regardless of the loss function employed during training, predictive
+performance was assessed using the MSE calculated on the corresponding
+test sets, thereby providing a common basis for comparison. Tables
+\ref{tab:mse}-\ref{tab:LogCoshNorm} report the mean test MSE after
+applying an interquartile range (IQR)-based outlier filtering procedure
+as a supplementary sensitivity analysis. Lower values indicate better
+predictive performance.
+
+\begin{table}[H]
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+DATASET & STANDARD & L2 & \begin{cellvarwidth}[t]
+\centering
+L2
+
+HIDDEN
+\end{cellvarwidth} & DSP & SELECTIVE & DSP+L2\tabularnewline
+\hline 
+\hline 
+BK & 0.119 & 0.018 & 0.027 & 0.155 & 0.048 & 0.018\tabularnewline
+\hline 
+BL & 0.0003 & 0.0001 & 0.0001 & 0.0003 & 0.0004 & 0.0001\tabularnewline
+\hline 
+FA & 3.570 & 0.0103 & 0.0253 & 0.183 & 0.569 & 0.0596\tabularnewline
+\hline 
+MB & 0.917 & 0.0583 & 0.145 & 0.648 & 1.189 & 0.0596\tabularnewline
+\hline 
+NT & 0.012 & 0.0061 & 0.0068 & 0.0069 & 0.0073 & 0.0063\tabularnewline
+\hline 
+PY & 0.067 & 0.015 & 0.064 & 0.058 & 0.063 & 0.015\tabularnewline
+\hline 
+SN & 0.028 & 0.022 & 0.024 & 0.023 & 0.025 & 0.022\tabularnewline
+\hline 
+ABALONE & 5.087 & 4.411 & 4.815 & 4.760 & 4.654 & 4.245\tabularnewline
+\hline 
+AUTO & 51.081 & 9.735 & 17.152 & 11.465 & 8.568 & 8.243\tabularnewline
+\hline 
+BASEBALL & 74.103 & 63.786 & 275.22 & 115.16 & 84.754 & 61.297\tabularnewline
+\hline 
+CONCRETE & 0.0029 & 0.0029 & 0.0031 & 0.0028 & 0.0029 & 0.0029\tabularnewline
+\hline 
+DEE & 0.568 & 0.250 & 0.395 & 0.231 & 0.213 & 0.159\tabularnewline
+\hline 
+FRIEDMAN & 1.231 & 1.231 & 1.152 & 1.185 & 1.191 & 1.218\tabularnewline
+\hline 
+FY & 2.383 & 0.0377 & 0.0548 & 0.287 & 0.167 & 0.0377\tabularnewline
+\hline 
+HO & 0.016 & 0.0081 & 0.0072 & 0.0116 & 0.0109 & 0.0067\tabularnewline
+\hline 
+HOUSING & 53.49 & 12.603 & 16.704 & 14.173 & 14.608 & 11.535\tabularnewline
+\hline 
+LASER & 0.0032 & 0.0022 & 0.0025 & 0.0024 & 0.0029 & 0.0023\tabularnewline
+\hline 
+LW & 0.411 & 0.013 & 0.014 & 0.158 & 0.056 & 0.013\tabularnewline
+\hline 
+MORTGAGE & 7.448 & 0.0051 & 0.0046 & 0.0052 & 0.0057 & 0.0046\tabularnewline
+\hline 
+MUNDIAL & 0.059 & 0.038 & 1.062 & 0.692 & 0.136 & 0.013\tabularnewline
+\hline 
+PL & 0.021 & 0.021 & 0.022 & 0.022 & 0.022 & 0.022\tabularnewline
+\hline 
+PLASTIC & 2.149 & 2.152 & 2.159 & 2.175 & 2.175 & 2.151\tabularnewline
+\hline 
+PW & 0.018 & 0.0055 & 0.0055 & 0.017 & 0.018 & 0.0055\tabularnewline
+\hline 
+QUAKE & 0.0383 & 0.0358 & 0.0362 & 0.0362 & 0.0365 & 0.0360\tabularnewline
+\hline 
+REALESTATE & 91.511 & 72.517 & 91.574 & 90.701 & 75.665 & 64.104\tabularnewline
+\hline 
+STOCK & 2.669 & 0.765 & 0.683 & 0.689 & 0.792 & 0.725\tabularnewline
+\hline 
+TREASURY & 9.900 & 0.0437 & 0.040 & 0.040 & 0.043 & 0.033\tabularnewline
+\hline 
+VE & 61.999 & 0.017 & 0.083 & 0.627 & 0.415 & 0.017\tabularnewline
+\hline 
+\textbf{AVERAGE} & 13.175 & 5.993 & 14.696 & 8.697 & 6.980 & 5.502\tabularnewline
+\hline 
+\end{tabular}
+
+\caption{IQR-filtered mean test MSE obtained by the six investigated training
+strategies using the MSE loss function without input normalization.\label{tab:mse}}
+\end{table}
+\begin{table}[H]
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+DATASET & STANDARD & L2 & \begin{cellvarwidth}[t]
+\centering
+L2
+
+HIDDEN
+\end{cellvarwidth} & DSP & SELECTIVE & DSP+L2\tabularnewline
+\hline 
+\hline 
+BK & 0.075 & 0.017 & 0.017 & 0.083 & 0.085 & 0.017\tabularnewline
+\hline 
+BL & 0.0207 & 0.0021 & 0.0006 & 0.015 & 0.017 & 0.002\tabularnewline
+\hline 
+FA & 0.041 & 0.008 & 0.010 & 0.046 & 0.044 & 0.008\tabularnewline
+\hline 
+MB & 46.20 & 0.054 & 0.054 & 0.325 & 5.633 & 0.056\tabularnewline
+\hline 
+NT & 0.0233 & 0.0062 & 0.0062 & 0.0072 & 0.0072 & 0.0061\tabularnewline
+\hline 
+PY & 0.0457 & 0.018 & 0.043 & 0.043 & 0.037 & 0.024\tabularnewline
+\hline 
+SN & 0.031 & 0.023 & 0.024 & 0.024 & 0.026 & 0.023\tabularnewline
+\hline 
+ABALONE & 4.679 & 4.282 & 4.629 & 4.546 & 4.618 & 4.285\tabularnewline
+\hline 
+AUTO & 10.618 & 7.862 & 9.393 & 9.993 & 9.805 & 7.655\tabularnewline
+\hline 
+BASEBALL & 70.127 & 43.369 & 67.594 & 72.575 & 71.504 & 43.691\tabularnewline
+\hline 
+CONCRETE & 0.0028 & 0.0026 & 0.0027 & 0.0027 & 0.0027 & 0.0026\tabularnewline
+\hline 
+DEE & 0.241 & 0.158 & 0.173 & 0.220 & 0.222 & 0.157\tabularnewline
+\hline 
+FRIEDMAN & 1.204 & 1.217 & 1.149 & 1.193 & 1.217 & 1.212\tabularnewline
+\hline 
+FY & 0.137 & 0.0385 & 0.0465 & 0.174 & 0.149 & 0.0385\tabularnewline
+\hline 
+HO & 0.009 & 0.006 & 0.006 & 0.007 & 0.008 & 0.006\tabularnewline
+\hline 
+HOUSING & 14.872 & 7.629 & 11.400 & 10.645 & 12.447 & 8.115\tabularnewline
+\hline 
+LASER & 0.0033 & 0.0026 & 0.0027 & 0.0030 & 0.0033 & 0.0026\tabularnewline
+\hline 
+LW & 0.044 & 0.011 & 0.015 & 0.050 & 0.049 & 0.011\tabularnewline
+\hline 
+MORTGAGE & 0.0052 & 0.0044 & 0.0048 & 0.0048 & 0.0051 & 0.0043\tabularnewline
+\hline 
+MUNDIAL & 2.016 & 0.039 & 0.047 & 2.964 & 1.112 & 0.0302\tabularnewline
+\hline 
+PL & 0.021 & 0.022 & 0.022 & 0.022 & 0.022 & 0.022\tabularnewline
+\hline 
+PLASTIC & 2.118 & 2.156 & 2.166 & 2.191 & 2.160 & 2.152\tabularnewline
+\hline 
+PW & 0.017 & 0.005 & 0.006 & 0.016 & 0.016 & 0.005\tabularnewline
+\hline 
+QUAKE & 0.0371 & 0.0361 & 0.0360 & 0.0363 & 0.0365 & 0.0360\tabularnewline
+\hline 
+REALESTATE & 81.066 & 64.951 & 76.449 & 79.685 & 87.229 & 56.440\tabularnewline
+\hline 
+STOCK & 0.737 & 0.688 & 0.664 & 0.698 & 0.718 & 0.669\tabularnewline
+\hline 
+TREASURY & 0.0537 & 0.0384 & 0.0396 & 0.0433 & 0.0473 & 0.0377\tabularnewline
+\hline 
+VE & 0.0909 & 0.0151 & 0.0205 & 0.109 & 0.110 & 0.0151\tabularnewline
+\hline 
+\textbf{AVERAGE} & \textbf{8.376} & \textbf{4.738} & \textbf{6.215} & \textbf{6.633} & \textbf{7.048} & \textbf{4.454}\tabularnewline
+\hline 
+\end{tabular}
+
+\caption{IQR-filtered mean test MSE obtained by the six investigated training
+strategies using the MSE loss function with input normalization.\label{tab:mseNorm}}
+\end{table}
+
+\begin{table}[H]
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+DATASET & STANDARD & L2 & \begin{cellvarwidth}[t]
+\centering
+L2
+
+HIDDEN
+\end{cellvarwidth} & DSP & SELECTIVE & DSP+L2\tabularnewline
+\hline 
+\hline 
+BK & 3.43 & 0.0185 & 0.022 & 0.224 & 0.154 & 0.0185\tabularnewline
+\hline 
+BL & 0.0002 & 0.0001 & 0.0001 & 0.0002 & 0.0002 & 0.0001\tabularnewline
+\hline 
+FA & 3.368 & 0.009 & 0.046 & 0.110 & 0.470 & 0.010\tabularnewline
+\hline 
+MB & 0.091 & 0.061 & 0.088 & 0.296 & 0.227 & 0.055\tabularnewline
+\hline 
+NT & 0.008 & 0.006 & 0.007 & 0.007 & 0.007 & 0.006\tabularnewline
+\hline 
+PY & 0.069 & 0.019 & 0.071 & 0.053 & 0.057 & 0.021\tabularnewline
+\hline 
+SN & 0.029 & 0.023 & 0.025 & 0.025 & 0.025 & 0.022\tabularnewline
+\hline 
+ABALONE & 13.042 & 4.392 & 4.804 & 4.764 & 4.887 & 4.415\tabularnewline
+\hline 
+AUTO & 51.393 & 9.482 & 12.454 & 10.139 & 8.773 & 8.159\tabularnewline
+\hline 
+BASEBALL & 70.724 & 61.09 & 244.63 & 104.30 & 69.475 & 59.794\tabularnewline
+\hline 
+CONCRETE & 0.0028 & 0.0029 & 0.0032 & 0.0028 & 0.0029 & 0.0030\tabularnewline
+\hline 
+DEE & 0.557 & 0.280 & 0.365 & 0.217 & 0.324 & 0.156\tabularnewline
+\hline 
+FRIEDMAN & 1.218 & 1.225 & 1.567 & 1.206 & 1.210 & 1.213\tabularnewline
+\hline 
+FY & 0.772 & 0.0383 & 0.050 & 0.213 & 0.113 & 0.040\tabularnewline
+\hline 
+HO & 0.0125 & 0.0069 & 0.007 & 0.011 & 0.008 & 0.006\tabularnewline
+\hline 
+HOUSING & 54.272 & 11.858 & 13.12 & 13.565 & 11.596 & 10.587\tabularnewline
+\hline 
+LASER & 0.003 & 0.013 & 0.020 & 0.245 & 0.065 & 0.013\tabularnewline
+\hline 
+LW & 24.302 & 0.0132 & 0.0201 & 0.245 & 0.065 & 0.013\tabularnewline
+\hline 
+MORTGAGE & 7.957 & 0.0047 & 0.0047 & 0.0050 & 0.0056 & 0.0050\tabularnewline
+\hline 
+MUNDIAL & 0.0499 & 0.0238 & 0.480 & 4.063 & 0.265 & 0.0217\tabularnewline
+\hline 
+PL & 0.0214 & 0.0215 & 0.0217 & 0.0218 & 0.0216 & 0.0216\tabularnewline
+\hline 
+PLASTIC & 2.156 & 2.154 & 2.165 & 2.182 & 2.162 & 2.156\tabularnewline
+\hline 
+PW & 0.0173 & 0.006 & 0.006 & 0.018 & 0.017 & 0.006\tabularnewline
+\hline 
+QUAKE & 0.101 & 0.0368 & 0.0372 & 0.0368 & 0.0374 & 0.0369\tabularnewline
+\hline 
+REALESTATE & 86.506 & 70.677 & 70.746 & 74.782 & 74.396 & 63.935\tabularnewline
+\hline 
+STOCK & 2.906 & 0.813 & 0.673 & 0.703 & 0.775 & 0.716\tabularnewline
+\hline 
+TREASURY & 10.184 & 0.043 & 0.037 & 0.040 & 0.045 & 0.035\tabularnewline
+\hline 
+VE & 98.849 & 0.0229 & 0.0546 & 0.880 & 0.438 & 0.0241\tabularnewline
+\hline 
+\textbf{AVERAGE} & \textbf{15.430} & \textbf{5.798} & \textbf{12.554} & \textbf{7.798} & \textbf{6.272} & \textbf{5.410}\tabularnewline
+\hline 
+\end{tabular}
+
+\caption{IQR-filtered mean test MSE obtained by the six investigated training
+strategies using the Pseudo-Huber loss function without input normalization.\label{tab:mseHuber}}
+
+\end{table}
+\begin{table}[H]
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+DATASET & STANDARD & L2 & \begin{cellvarwidth}[t]
+\centering
+L2
+
+HIDDEN
+\end{cellvarwidth} & DSP & SELECTIVE & DSP+L2\tabularnewline
+\hline 
+\hline 
+BK & 0.092 & 0.015 & 0.016 & 0.094 & 0.094 & 0.015\tabularnewline
+\hline 
+BL & 0.0158 & 0.022 & 0.0005 & 0.0119 & 0.0133 & 0.0022\tabularnewline
+\hline 
+FA & 0.0411 & 0.0084 & 0.0117 & 0.0436 & 0.049 & 0.0084\tabularnewline
+\hline 
+MB & 356.15 & 0.0424 & 0.0408 & 0.345 & 4.431 & 0.054\tabularnewline
+\hline 
+NT & 0.009 & 0.006 & 0.006 & 0.007 & 0.007 & 0.006\tabularnewline
+\hline 
+PY & 0.046 & 0.021 & 0.041 & 0.040 & 0.039 & 0.017\tabularnewline
+\hline 
+SN & 0.032 & 0.022 & 0.024 & 0.024 & 0.027 & 0.022\tabularnewline
+\hline 
+ABALONE & 4.586 & 4.316 & 4.523 & 4.516 & 4.551 & 4.310\tabularnewline
+\hline 
+AUTO & 10.133 & 7.702 & 8.686 & 9.534 & 9.884 & 7.743\tabularnewline
+\hline 
+BASEBALL & 57.36 & 44.003 & 57.871 & 61.05 & 61.079 & 43.996\tabularnewline
+\hline 
+CONCRETE & 0.0027 & 0.0027 & 0.0027 & 0.0027 & 0.0028 & 0.0026\tabularnewline
+\hline 
+DEE & 0.248 & 0.156 & 0.170 & 0.205 & 0.215 & 0.156\tabularnewline
+\hline 
+FRIEDMAN & 1.205 & 1.242 & 1.149 & 1.193 & 1.214 & 1.199\tabularnewline
+\hline 
+FY & 0.167 & 0.0389 & 0.0427 & 0.174 & 0.155 & 0.0389\tabularnewline
+\hline 
+HO & 0.009 & 0.006 & 0.006 & 0.008 & 0.008 & 0.006\tabularnewline
+\hline 
+HOUSING & 13.507 & 9.206 & 10.242 & 9.614 & 11.635 & 8.372\tabularnewline
+\hline 
+LASER & 0.0029 & 0.003 & 0.0026 & 0.0027 & 0.0027 & 0.0024\tabularnewline
+\hline 
+LW & 0.0416 & 0.0116 & 0.015 & 0.0475 & 0.044 & 0.0116\tabularnewline
+\hline 
+MORTGAGE & 0.005 & 0.004 & 0.005 & 0.005 & 0.005 & 0.004\tabularnewline
+\hline 
+MUNDIAL & 2.516 & 0.0177 & 0.055 & 0.338 & 1.616 & 0.019\tabularnewline
+\hline 
+PL & 0.0216 & 0.0216 & 0.0216 & 0.0219 & 0.0218 & 0.0216\tabularnewline
+\hline 
+PLASTIC & 2.191 & 2.160 & 2.160 & 2.204 & 2.186 & 2.156\tabularnewline
+\hline 
+PW & 0.0168 & 0.005 & 0.006 & 0.017 & 0.016 & 0.005\tabularnewline
+\hline 
+QUAKE & 0.0379 & 0.0368 & 0.0369 & 0.037 & 0.0372 & 0.0368\tabularnewline
+\hline 
+REALESTATE & 92.556 & 47.659 & 69.489 & 75.508 & 77.912 & 47.296\tabularnewline
+\hline 
+STOCK & 0.709 & 0.687 & 0.679 & 0.674 & 0.672 & 0.674\tabularnewline
+\hline 
+TREASURY & 0.0568 & 0.037 & 0.038 & 0.041 & 0.044 & 0.038\tabularnewline
+\hline 
+VE & 0.087 & 0.0238 & 0.0207 & 0.117 & 0.0906 & 0.024\tabularnewline
+\hline 
+\textbf{AVERAGE} & \textbf{19.352} & \textbf{4.196} & \textbf{5.549} & \textbf{5.924} & \textbf{6.288} & \textbf{4.179}\tabularnewline
+\hline 
+\end{tabular}
+
+\caption{IQR-filtered mean test MSE obtained by the six investigated training
+strategies using the Pseudo-Huber loss function with input normalization.\label{tab:mseHuberNormalize}}
+\end{table}
+
+\begin{table}[H]
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+DATASET & STANDARD & L2 & \begin{cellvarwidth}[t]
+\centering
+L2
+
+HIDDEN
+\end{cellvarwidth} & DSP & SELECTIVE & DSP+L2\tabularnewline
+\hline 
+\hline 
+BK & 0.733 & 0.0183 & 0.0235 & 0.143 & 0.123 & 0.0183\tabularnewline
+\hline 
+BL & 0.0002 & 0.0001 & 0.00008 & 0.0002 & 0.0003 & 0.00009\tabularnewline
+\hline 
+FA & 4.932 & 0.0094 & 0.0253 & 0.155 & 0.207 & 0.0094\tabularnewline
+\hline 
+MB & 0.109 & 0.0576 & 0.0977 & 0.496 & 0.621 & 0.0558\tabularnewline
+\hline 
+NT & 0.009 & 0.006 & 0.007 & 0.008 & 0.008 & 0.006\tabularnewline
+\hline 
+PY & 0.0546 & 0.0199 & 0.0566 & 0.0537 & 0.0484 & 0.0203\tabularnewline
+\hline 
+SN & 0.0294 & 0.0228 & 0.0244 & 0.0245 & 0.0258 & 0.0225\tabularnewline
+\hline 
+ABALONE & 5.742 & 4.384 & 4.859 & 4.703 & 4.719 & 4.407\tabularnewline
+\hline 
+AUTO & 51.296 & 10.163 & 16.757 & 9.878 & 8.364 & 8.336\tabularnewline
+\hline 
+BASEBALL & 67.814 & 61.447 & 502.17 & 114.73 & 73.573 & 59.779\tabularnewline
+\hline 
+CONCRETE & 0.0029 & 0.0029 & 0.0031 & 0.0029 & 0.0027 & 0.0030\tabularnewline
+\hline 
+DEE & 0.548 & 0.243 & 0.405 & 0.215 & 0.189 & 0.155\tabularnewline
+\hline 
+FRIEDMAN & 1.232 & 1.222 & 1.154 & 1.220 & 1.222 & 1.219\tabularnewline
+\hline 
+FY & 42.582 & 0.0383 & 0.0506 & 0.235 & 0.223 & 0.0396\tabularnewline
+\hline 
+HO & 0.0096 & 0.0073 & 0.0075 & 0.0127 & 0.0110 & 0.0068\tabularnewline
+\hline 
+HOUSING & 55.549 & 12.154 & 16.53 & 14.639 & 13.309 & 11.351\tabularnewline
+\hline 
+LASER & 0.0028 & 0.0023 & 0.0026 & 0.0030 & 0.0028 & 0.0023\tabularnewline
+\hline 
+LW & 0.0469 & 0.0132 & 0.0172 & 0.150 & 0.144 & 0.0128\tabularnewline
+\hline 
+MORTGAGE & 7.491 & 0.0048 & 0.0047 & 0.0055 & 0.0049 & 0.0045\tabularnewline
+\hline 
+MUNDIAL & 0.0567 & 0.0432 & 0.584 & 2.403 & 0.0626 & 0.0161\tabularnewline
+\hline 
+PL & 0.0214 & 0.0215 & 0.0216 & 0.0218 & 0.0215 & 0.0216\tabularnewline
+\hline 
+PLASTIC & 2.171 & 2.153 & 2.175 & 2.177 & 2.178 & 2.153\tabularnewline
+\hline 
+PW & 0.0184 & 0.0057 & 0.0055 & 0.0177 & 0.0172 & 0.006\tabularnewline
+\hline 
+QUAKE & 0.0408 & 0.0367 & 0.0373 & 0.0375 & 0.0376 & 0.0369\tabularnewline
+\hline 
+REALESTATE & 82.158 & 71.042 & 80.038 & 86.336 & 72.174 & 59.897\tabularnewline
+\hline 
+STOCK & 3.056 & 0.751 & 0.681 & 0.697 & 0.763 & 0.691\tabularnewline
+\hline 
+TREASURY & 9.852 & 0.0404 & 0.0381 & 0.0403 & 0.0429 & 0.0354\tabularnewline
+\hline 
+VE & 21.635 & 0.0229 & 0.058 & 1.787 & 9.123 & 0.0229\tabularnewline
+\hline 
+\textbf{AVERAGE} & \textbf{12.757} & \textbf{5.855} & \textbf{22.353} & \textbf{8.586} & \textbf{6.694} & \textbf{5.299}\tabularnewline
+\hline 
+\end{tabular}
+
+\caption{IQR-filtered mean test MSE obtained by the six investigated training
+strategies using the Log-Cosh loss function without input normalization.\label{tab:LogCosh}}
+\end{table}
+\begin{table}[H]
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+DATASET & STANDARD & L2 & \begin{cellvarwidth}[t]
+\centering
+L2
+
+HIDDEN
+\end{cellvarwidth} & DSP & SELECTIVE & DSP+L2\tabularnewline
+\hline 
+\hline 
+BK & 0.082 & 0.015 & 0.016 & 0.075 & 0.101 & 0.015\tabularnewline
+\hline 
+BL & 0.0186 & 0.002 & 0.0005 & 0.0156 & 0.0126 & 0.002\tabularnewline
+\hline 
+FA & 0.042 & 0.008 & 0.0116 & 0.0467 & 0.0462 & 0.008\tabularnewline
+\hline 
+MB & 21.579 & 0.0473 & 0.0413 & 0.256 & 6.787 & 0.0544\tabularnewline
+\hline 
+NT & 0.0186 & 0.0063 & 0.0064 & 0.0073 & 0.0074 & 0.0062\tabularnewline
+\hline 
+PY & 0.043 & 0.016 & 0.055 & 0.037 & 0.038 & 0.0128\tabularnewline
+\hline 
+SN & 0.0313 & 0.0238 & 0.0253 & 0.0246 & 0.0257 & 0.0230\tabularnewline
+\hline 
+ABALONE & 4.648 & 4.313 & 4.503 & 4.546 & 4.567 & 4.326\tabularnewline
+\hline 
+AUTO & 10.669 & 7.756 & 9.152 & 9.400 & 9.347 & 7.691\tabularnewline
+\hline 
+BASEBALL & 58.939 & 43.943 & 55.751 & 58.607 & 58.584 & 44.052\tabularnewline
+\hline 
+CONCRETE & 0.0028 & 0.0026 & 0.0028 & 0.0027 & 0.0026 & 0.0027\tabularnewline
+\hline 
+DEE & 0.243 & 0.155 & 0.167 & 0.204 & 0.211 & 0.155\tabularnewline
+\hline 
+FRIEDMAN & 1.215 & 1.225 & 1.147 & 1.201 & 1.205 & 1.207\tabularnewline
+\hline 
+FY & 0.121 & 0.0389 & 0.0442 & 0.144 & 0.176 & 0.0389\tabularnewline
+\hline 
+HO & 0.0086 & 0.0066 & 0.0058 & 0.0083 & 0.0083 & 0.0064\tabularnewline
+\hline 
+HOUSING & 14.732 & 7.999 & 10.715 & 10.192 & 11.647 & 7.703\tabularnewline
+\hline 
+LASER & 0.0028 & 0.0028 & 0.0029 & 0.0029 & 0.0028 & 0.0024\tabularnewline
+\hline 
+LW & 0.0457 & 0.0118 & 0.0156 & 0.0542 & 0.0492 & 0.0118\tabularnewline
+\hline 
+MORTGAGE & 0.0051 & 0.0041 & 0.0049 & 0.0051 & 0.0048 & 0.0043\tabularnewline
+\hline 
+MUNDIAL & 3.938 & 0.0411 & 0.0366 & 1.100 & 0.616 & 2.155\tabularnewline
+\hline 
+PL & 0.0212 & 0.0216 & 0.0216 & 0.0219 & 0.0218 & 0.0216\tabularnewline
+\hline 
+PLASTIC & 2.169 & 2.156 & 2.158 & 2.201 & 2.188 & 2.155\tabularnewline
+\hline 
+PW & 0.0167 & 0.0054 & 0.0058 & 0.017 & 0.018 & 0.0054\tabularnewline
+\hline 
+QUAKE & 0.0376 & 0.0368 & 0.0368 & 0.0370 & 0.0372 & 0.0368\tabularnewline
+\hline 
+REALESTATE & 174.59 & 47.837 & 70.46 & 81.982 & 86.592 & 48.378\tabularnewline
+\hline 
+STOCK & 0.693 & 0.661 & 0.670 & 0.672 & 0.685 & 0.656\tabularnewline
+\hline 
+TREASURY & 0.0524 & 0.0396 & 0.0389 & 0.0429 & 0.0482 & 0.0386\tabularnewline
+\hline 
+VE & 0.0759 & 0.0245 & 0.0203 & 0.0784 & 0.0805 & 0.0245\tabularnewline
+\hline 
+\textbf{AVERAGE} & \textbf{10.501} & \textbf{4.157} & \textbf{5.540} & \textbf{6.106} & \textbf{6.540} & \textbf{4.243}\tabularnewline
+\hline 
+\end{tabular}
+
+\caption{IQR-filtered mean test MSE obtained by the six investigated training
+strategies using the Log-Cosh loss function with input normalization.\label{tab:LogCoshNorm}}
+\end{table}
+
+Since the investigated regression datasets exhibit substantially different
+numerical scales, a complementary rank-based evaluation was performed.
+For each experimental configuration, the six training strategies were
+ranked independently on each dataset according to their IQR-filtered
+mean test MSE, and the resulting ranks were averaged across the 28
+regression benchmarks.
+
+As illustrated in Figure \ref{fig:Mean-ranks-of}, the hybrid DSP--L2
+approach achieves the lowest mean rank under all six experimental
+configurations, with values ranging from 1.64 to 1.93. Conventional
+L2 regularization consistently constitutes the second-best strategy.
+These findings indicate that the favourable predictive performance
+of the hybrid approach is not restricted to a particular loss function
+or input preprocessing condition.
+
+To further quantify the improvement achieved by the hybrid regularization
+strategy, the relative reduction in the average IQR-filtered test
+MSE was calculated with respect to the standard training approach.
+
+As illustrated in Figure \ref{fig:Relative-reduction-in}, the hybrid
+DSP--L2 strategy consistently reduces the aggregate prediction error
+under all investigated experimental configurations. Moreover, depending
+on the loss function and preprocessing condition, the hybrid approach
+achieves a lower IQR-filtered mean test MSE than conventional training
+in 24 to 27 out of the 28 regression datasets.
+
+These findings suggest that the simultaneous regularization of weight
+magnitudes and hidden-neuron pre-activation values provides a promising
+mechanism for improving the generalization performance of feedforward
+neural networks in regression problems. Nevertheless, the magnitude
+of the aggregate relative improvement should be interpreted with caution,
+owing to the heterogeneous numerical scales of the investigated regression
+benchmarks.
+
+\begin{figure}[H]
+\includegraphics[scale=0.5]{regression_mean_ranks}
+
+\caption{Mean ranks of the six investigated training strategies across the
+28 regression datasets for different loss functions, with and without
+input normalization. Lower ranks indicate better predictive performance
+based on the IQR-filtered mean test MSE.\label{fig:Mean-ranks-of}}
+\end{figure}
+\begin{figure}[H]
+\includegraphics[scale=0.5]{regression_mse_reduction}
+
+\caption{Relative reduction in the average IQR-filtered test MSE achieved by
+the hybrid DSP--L2 approach compared with conventional neural network
+training under different loss functions and input preprocessing conditions.\label{fig:Relative-reduction-in}}
+\end{figure}
+
+The experimental results presented in Tables \ref{tab:mse}--\ref{tab:LogCoshNorm}
+demonstrate the effectiveness of the hybrid DSP--L2 regularization
+strategy across different regression problems, loss functions, and
+preprocessing conditions.
+
+When input normalization is not applied, the proposed hybrid approach
+achieves the lowest average IQR-filtered test MSE for all three investigated
+loss functions. More specifically, the average test MSE decreases
+from 13.175 to 5.502 when the conventional MSE loss is employed, from
+15.430 to 5.410 when the Pseudo-Huber loss is used, and from 12.757
+to 5.299 when the Log-Cosh loss is considered.
+
+When input normalization is applied, the hybrid DSP--L2 approach
+remains highly competitive, achieving the lowest average error for
+both the MSE and Pseudo-Huber loss functions. In the case of the Log-Cosh
+loss, conventional L2 regularization provides a slightly lower average
+error than the hybrid approach.
+
+Since the regression benchmarks exhibit substantially different numerical
+scales, a complementary rank-based comparison was performed to reduce
+the influence of individual datasets with relatively large MSE values.
+The resulting rankings indicate that the hybrid DSP--L2 approach
+achieves the lowest mean rank under all six experimental configurations.
+
+Furthermore, the experimental findings indicate that replacing the
+conventional MSE loss with a robust loss function does not necessarily
+guarantee improved predictive performance. The benefits associated
+with the hybrid regularization strategy appear to be relatively consistent
+across the three investigated loss functions.
+
+These observations suggest that the simultaneous control of weight
+magnitudes and hidden-neuron pre-activation values constitutes a promising
+regularization mechanism for neural network regression. The effectiveness
+of the hybrid approach does not appear to be restricted to a particular
+loss function or input preprocessing condition.
+
+\subsubsection{Analysis of Neuron Saturation}
+
+The six training strategies were also evaluated in terms of hidden-neuron
+saturation. The saturation percentage was measured on the training
+set after optimization, using two fixed thresholds ($T=5$ and $T=10$),
+independently of the threshold selected during training.
+
+The percentage of saturated hidden-neuron activations is defined as
+
+\begin{equation}
+S_{F}(\mathbf{w})=\frac{100}{NH}\sum^{N}_{i=1}\sum^{H}_{j=1}\mathbb{I}\left(|z_{ij}|>T\right)\label{eq:sf}
+\end{equation}
+where $N$ is the number of training patterns, $H$ is the number
+of hidden neurons, $z$ denotes the pre-activation value, and the
+indicator function equals one when its argument is true and zero otherwise.
+
+The thresholds $T=5$ and $T=10$ were selected based on the behaviour
+of the sigmoid activation function. At these points, the derivative
+of the sigmoid function is approximately 0.00665 and 0.000045, respectively,
+indicating a substantial reduction in gradient magnitude.
+
+Tables \ref{tab:Mean-saturation-percentagesClass} and \ref{tab:Mean-saturation-percentagesRegression}
+present the mean saturation percentages for the classification and
+regression datasets, respectively. The corresponding results for $T=5$
+are illustrated in Figures \ref{fig:Saturation-for-classification}
+and \ref{fig:Mean-hidden-neuron-saturation}.
+
+For the classification problems, the hybrid DSP--L2 method reduces
+the mean saturation percentage from approximately 78--91\% to 11--22\%.
+An even greater reduction is observed for the regression problems,
+particularly when input normalization is applied, where the saturation
+percentage remains below 8\% for all three loss functions.
+
+The hybrid method achieves the lowest mean saturation percentage in
+all experimental configurations for both saturation thresholds. These
+results, combined with the predictive performance reported in the
+previous sections, indicate that neuron saturation can be substantially
+reduced without compromising generalization performance on average
+relative to standard training.
+
+Only datasets with completed experiments were included in the saturation
+analysis: 55 for random sampling, 56 for stratified sampling, 56 for
+scalar output, and 28 for each regression loss function. Each dataset
+contributed equally to the reported averages, and no outlier filtering
+was applied.
+
+\begin{table}[H]
+\begin{centering}
+{\footnotesize{}%
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+{\footnotesize CONFIGURATION} & {\footnotesize STANDARD} & {\footnotesize L2} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize L2 }{\footnotesize\par}
+
+{\footnotesize HIDDEN}
+\end{cellvarwidth} & {\footnotesize DSP} & {\footnotesize SELECTIVE} & {\footnotesize DSP-L2}\tabularnewline
+\hline 
+\hline 
+{\footnotesize Random/Raw} & {\footnotesize 90.95/86.40} & {\footnotesize 44.51/28.49} & {\footnotesize 32.97/21.74} & {\footnotesize 42.49/27.69} & {\footnotesize 59.16/48.98} & {\footnotesize 22.36/9.28}\tabularnewline
+\hline 
+{\footnotesize Random/Norm} & {\footnotesize 84.45/76.23} & {\footnotesize 19.67/7.42} & {\footnotesize 16.59/7.67} & {\footnotesize 38.33/21.87} & {\footnotesize 52.59/39.67} & {\footnotesize 14.04/4.61}\tabularnewline
+\hline 
+{\footnotesize Stratified/Raw} & {\footnotesize 91.10/86.63} & {\footnotesize 44.60/28.96} & {\footnotesize 34.14/21.93} & {\footnotesize 42.35/27.93} & {\footnotesize 60.34/49.91} & {\footnotesize 21.93/9.42}\tabularnewline
+\hline 
+{\footnotesize Stratified/Norm} & {\footnotesize 84.71/76.62} & {\footnotesize 18.74/6.97} & {\footnotesize 16.23/7.20} & {\footnotesize 38.19/21.57} & {\footnotesize 51.31/38.91} & {\footnotesize 14.48/4.79}\tabularnewline
+\hline 
+{\footnotesize Scalar/Raw} & {\footnotesize 87.61/83.06} & {\footnotesize 39.61/26.49} & {\footnotesize 38.47/27.42} & {\footnotesize 48.91/32.32} & {\footnotesize 64.92/54.54} & {\footnotesize 20.83/9.32}\tabularnewline
+\hline 
+{\footnotesize Scalar/Norm} & {\footnotesize 78.15/69.96} & {\footnotesize 12.57/4.91} & {\footnotesize 15.14/6.76} & {\footnotesize 39.28/21.93} & {\footnotesize 51.11/38.37} & {\footnotesize 10.61/3.48}\tabularnewline
+\hline 
+\end{tabular}}{\footnotesize\par}
+\par\end{centering}
+\caption{Mean saturation percentages (S5/S10) obtained by the six training
+strategies on the classification datasets under different experimental
+configurations.\label{tab:Mean-saturation-percentagesClass}}
+\end{table}
+\begin{table}[H]
+\begin{centering}
+{\footnotesize{}%
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+{\footnotesize CONFIGURATION} & {\footnotesize STANDARD} & {\footnotesize L2} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize L2}{\footnotesize\par}
+
+{\footnotesize HIDDEN}
+\end{cellvarwidth} & {\footnotesize DSP} & {\footnotesize SELECTIVE} & {\footnotesize DSP-L2}\tabularnewline
+\hline 
+\hline 
+{\footnotesize Mse/Raw} & {\footnotesize 80.17/74.59} & {\footnotesize 31.68/22.66} & {\footnotesize 31.18/21.89} & {\footnotesize 34.10/20.58} & {\footnotesize 56.96/47.40} & {\footnotesize 16.93/7.50}\tabularnewline
+\hline 
+{\footnotesize Mse/Norm} & {\footnotesize 61.88/52.57} & {\footnotesize 9.31/2.63} & {\footnotesize 20.22/13.03} & {\footnotesize 31.66/17.95} & {\footnotesize 40.98/30.20} & {\footnotesize 7.96/1.71}\tabularnewline
+\hline 
+{\footnotesize PH/Raw} & {\footnotesize 80.04/74.13} & {\footnotesize 32.29/23.21} & {\footnotesize 30.27/21.19} & {\footnotesize 32.44/18.86} & {\footnotesize 55.25/46.08} & {\footnotesize 15.99/6.68}\tabularnewline
+\hline 
+{\footnotesize PH/Norm} & {\footnotesize 60.65/51.33} & {\footnotesize 9.52/3.18} & {\footnotesize 21.64/13.98} & {\footnotesize 29.06/16.05} & {\footnotesize 40.77/29.66} & {\footnotesize 7.26/1.61}\tabularnewline
+\hline 
+{\footnotesize LC/Raw} & {\footnotesize 80.07/74.35} & {\footnotesize 31.21/22.32} & {\footnotesize 31.06/22.21} & {\footnotesize 34.25/20.78} & {\footnotesize 56.11/47.22} & {\footnotesize 16.84/7.72}\tabularnewline
+\hline 
+{\footnotesize LC/Norm} & {\footnotesize 60.54/51.01} & {\footnotesize 9.34/2.86} & {\footnotesize 21.55/13.89} & {\footnotesize 28.91/16.02} & {\footnotesize 38.30/27.59} & {\footnotesize 7.76/1.77}\tabularnewline
+\hline 
+\end{tabular}}{\footnotesize\par}
+\par\end{centering}
+\caption{Mean saturation percentages (S5/S10) obtained by the six training
+strategies on the 28 regression datasets for different loss functions
+and input preprocessing conditions.\label{tab:Mean-saturation-percentagesRegression}}
+
+\end{table}
+
+Figures \ref{fig:Saturation-for-classification} and \ref{fig:Mean-hidden-neuron-saturation}
+illustrate the mean saturation percentages for the classification
+and regression datasets, respectively, using a fixed threshold of
+$T=5$. In both cases, the DSP--L2 method consistently yields the
+lowest saturation percentage. Furthermore, although input normalization
+reduces neuron saturation, the hybrid approach remains effective even
+when non-normalized inputs are used. The results for $T=10$, reported
+in Tables \ref{tab:Mean-saturation-percentagesClass} and \ref{tab:Mean-saturation-percentagesRegression},
+confirm the same pattern.
+
+\begin{figure}[H]
+\includegraphics[scale=0.5]{saturation_classification_F5}
+
+\caption{Mean hidden-neuron saturation percentage on the classification datasets
+for $T=5$.\label{fig:Saturation-for-classification}}
+\end{figure}
+\begin{figure}[H]
+\includegraphics[scale=0.5]{saturation_regression_F5}
+
+\caption{Mean hidden-neuron saturation percentage on the regression datasets
+for $T=5$.\label{fig:Mean-hidden-neuron-saturation}}
+\end{figure}
+
+The hybrid approach also reduces saturation compared with conventional
+L2 regularization. For example, in the classification experiments
+with random sampling and non-normalized inputs, saturation decreases
+from 44.51\% to 22.36\% for $T=5$ and from 28.49\% to 9.28\% for
+$T=10$.
+
+\subsubsection{Computational Efficiency}
+
+The computational efficiency of the six training strategies was assessed
+using the number of objective function evaluations required during
+optimization. This measure was preferred over execution time because
+the experiments were conducted on different computing systems. A maximum
+of 3000 function evaluations was imposed on all training strategies.
+
+Tables \ref{tab:functionCallsClass} and \ref{tab:fcallsRegression}
+report the mean number of function evaluations for the classification
+and regression experiments, respectively. Without input normalization,
+DSP--L2 requires the fewest evaluations in all experimental configurations.
+With normalization, conventional L2 regularization requires fewer
+evaluations, followed by DSP--L2.
+
+As shown in Figure \ref{fig:Relative-reduction-in-1}, DSP--L2 reduces
+the number of function evaluations compared with standard training
+by approximately 35--69\% for classification and 52--81\% for regression.
+In contrast, DSP alone requires considerably more evaluations, indicating
+that the inclusion of L2 regularization is beneficial in terms of
+optimization effort.
+
+\begin{table}[H]
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+CONFIGURATION & STANDARD & L2 & \begin{cellvarwidth}[t]
+\centering
+L2
+
+HIDDEN
+\end{cellvarwidth} & DSP & SELECTIVE & DSP-L2\tabularnewline
+\hline 
+\hline 
+Random, raw & 1820.0 & 1068.3 & 2887.2 & 2660.7 & 2557.2 & 1036.2\tabularnewline
+\hline 
+Random, norm & 2168.4 & 632.7 & 2907.5 & 2434.0 & 2495.1 & 690.7\tabularnewline
+\hline 
+Stratified, raw & 1832.6 & 1073.1 & 2882.4 & 2683.6 & 2588.4 & 1066.8\tabularnewline
+\hline 
+Stratified, norm & 2183.2 & 636.3 & 2916.9 & 2436.0 & 2480.9 & 682.9\tabularnewline
+\hline 
+Scalar, raw & 1642.0 & 1091.1 & 2858.7 & 2537.1 & 2404.6 & 1073.5\tabularnewline
+\hline 
+Scalar, norm & 1936.7 & 675.3 & 2938.5 & 2336.6 & 2383.7 & 731.0\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\caption{Mean number of objective function evaluations required by the six
+training strategies on the classification datasets.\label{tab:functionCallsClass}}
+
+\end{table}
+
+\begin{table}[H]
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+CONFIGURATION & STANDARD & L2 & \begin{cellvarwidth}[t]
+\centering
+L2
+
+HIDDEN
+\end{cellvarwidth} & DSP & SELECTIVE & DSP-L2\tabularnewline
+\hline 
+\hline 
+MSE, raw & 1798.6 & 962.6 & 2889.2 & 2518.8 & 2340.1 & 867.2\tabularnewline
+\hline 
+MSE, norm & 2428.4 & 436.9 & 2758.6 & 2169.8 & 2516.4 & 469.1\tabularnewline
+\hline 
+PH, raw & 1799.7 & 980.8 & 2881.8 & 2550.3 & 2403.1 & 858.0\tabularnewline
+\hline 
+PH, norm & 2401.9 & 443.1 & 2754.6 & 2147.0 & 2486.5 & 477.7\tabularnewline
+\hline 
+LC, raw & 1802.5 & 965.0 & 2875.2 & 2547.4 & 2358.3 & 864.9\tabularnewline
+\hline 
+LC, norm & 2383.3 & 434.8 & 2764.7 & 2197.6 & 2493.5 & 469.8\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\caption{Mean number of objective function evaluations required by the six
+training strategies on the regression datasets.\label{tab:fcallsRegression}}
+
+\end{table}
+
+\begin{figure}[H]
+\includegraphics[scale=0.5]{figure5_computational_efficiency}
+
+\caption{Relative reduction in the number of objective function evaluations
+achieved by DSP--L2 compared with standard neural network training.\label{fig:Relative-reduction-in-1}}
+
+\end{figure}
+
+The L2 Hidden strategy frequently approaches the maximum evaluation
+budget. In contrast, conventional L2 and DSP--L2 require substantially
+fewer function evaluations. However, the computational cost of an
+individual function evaluation may differ among the investigated methods.
+
+The number of function evaluations provides an indication of computational
+effort rather than a direct measure of execution time. Moreover, the
+computational cost per evaluation may differ among the investigated
+strategies due to the additional regularization terms. The reported
+values do not include the computational cost of hyperparameter selection.
+
+\subsubsection{Robustness against Extreme Prediction Errors}
+
+To examine the occurrence of unusually large prediction errors, the
+unfiltered test MSE values were analyzed separately for each dataset,
+loss function, preprocessing condition and training strategy. A run
+was flagged when its test MSE exceeded $Q_{3}+3\left(Q_{3}-Q_{1}\right)$
+, where $Q_{1}$ and $Q_{3}$ denote the first and third quartiles
+of the corresponding distribution. All runs were retained in this
+analysis. The results for this analysis are outlined in Table \ref{tab:Percentage-of-runs}.
+
+\begin{table}[H]
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|c|c|}
+\hline 
+CONFIGURATION & STANDARD & L2 & \begin{cellvarwidth}[t]
+\centering
+L2 
+
+HIDDEN
+\end{cellvarwidth} & DSP & SELECTIVE & DSP-L2\tabularnewline
+\hline 
+\hline 
+MSE/raw & 10.50 & 1.07 & 5.21 & 5.36 & 8.86 & 1.79\tabularnewline
+\hline 
+MSE/norm & 7.18 & 0.96 & 2.29 & 3.43 & 5.25 & 0.93\tabularnewline
+\hline 
+Pseudo-Huber/raw & 9.79 & 1.00 & 5.04 & 4.61 & 8.43 & 0.79\tabularnewline
+\hline 
+Pseudo-Huber/norm & 6.89 & 2.00 & 2.32 & 3.89 & 4.46 & 1.96\tabularnewline
+\hline 
+Log-Cosh/raw & 10.39 & 0.71 & 4.64 & 5.50 & 9.57 & 1.39\tabularnewline
+\hline 
+Log-Cosh/norm & 7.29 & 1.75 & 3.11 & 3.54 & 4.43 & 1.89\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\caption{Percentage of runs exceeding the upper IQR fence (lower is better).\label{tab:Percentage-of-runs}}
+
+\end{table}
+
+The frequency of upper-tail observations provides complementary information
+to the filtered MSE results. The fence is specific to each method
+and dataset; consequently, these percentages describe the frequency
+of unusually large errors relative to each method’s own distribution,
+rather than a common absolute error threshold. The flagged observations
+are not necessarily invalid measurements.
+
+As shown in Table \ref{tab:Percentage-of-runs}, the percentage of
+flagged runs ranges from 6.89\% to 10.50\% for standard training,
+compared with 0.79--1.96\% for DSP--L2. Conventional L2 regularization
+also exhibits low percentages across all experimental configurations.
+These findings indicate that weight regularization is particularly
+effective in reducing the occurrence of unusually large prediction
+errors relative to the corresponding error distributions.
+
+Both conventional L2 regularization and DSP--L2 exhibit low percentages
+of flagged runs, indicating that weight regularization plays an important
+role in controlling extreme prediction errors. However, since the
+IQR threshold is determined separately for each experimental group,
+these percentages characterize relative upper-tail behavior rather
+than exceedance of a common absolute error threshold.
+
+\subsubsection{Statistical Analysis}
+
+The dataset was treated as the statistical unit. Only complete experimental
+configurations were included. Methods were ranked using the mean classification
+error for classification and the median unfiltered test MSE for regression.
+The latter was selected to reduce sensitivity to extreme observations
+without removing any runs. Tied observations received average ranks.
+The Friedman test was applied separately to each experimental configuration
+as outlined in Table \ref{tab:Mean-ranks-and}, followed by paired
+Wilcoxon signed-rank comparisons of DSP--L2 against the five alternatives
+as presented in Table \ref{tab:Holm-adjusted-p-values-for}. Holm
+correction was applied within each family of five comparisons, with
+a significance level of 0.05.
+
+\begin{table}[H]
+{\footnotesize{}%
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+\hline 
+{\footnotesize CONFIGURATION} & {\footnotesize N} & {\footnotesize STANDARD} & {\footnotesize L2} & \begin{cellvarwidth}[t]
+\centering
+{\footnotesize L2}{\footnotesize\par}
+
+{\footnotesize HIDDEN}
+\end{cellvarwidth} & {\footnotesize DSP} & {\footnotesize SELECTIVE} & {\footnotesize DSP-L2} & {\footnotesize p}\tabularnewline
+\hline 
+\hline 
+{\footnotesize MSE / raw} & {\footnotesize 28} & {\footnotesize 4.93} & {\footnotesize 2.25} & {\footnotesize 3.36} & {\footnotesize 4.14} & {\footnotesize 4.43} & {\footnotesize 1.89} & {\footnotesize$1.23\times10^{-11}$}\tabularnewline
+\hline 
+{\footnotesize MSE / norm.} & {\footnotesize 28} & {\footnotesize 5.21} & {\footnotesize 1.95} & {\footnotesize 2.71} & {\footnotesize 4.32} & {\footnotesize 5.04} & {\footnotesize 1.77} & {\footnotesize$2.6\times10^{-19}$}\tabularnewline
+\hline 
+{\footnotesize Pseudo-Huber / raw} & {\footnotesize 28} & {\footnotesize 5.04} & {\footnotesize 2.27} & {\footnotesize 3.18} & {\footnotesize 4.25} & {\footnotesize 4.18} & {\footnotesize 2.09} & {\footnotesize$8.12\times10^{-11}$}\tabularnewline
+\hline 
+{\footnotesize Pseudo-Huber / norm.} & {\footnotesize 28} & {\footnotesize 5.21} & {\footnotesize 2.07} & {\footnotesize 2.93} & {\footnotesize 4.25} & {\footnotesize 4.64} & {\footnotesize 1.89} & {\footnotesize$1.83\times10^{-15}$}\tabularnewline
+\hline 
+{\footnotesize Log-Cosh / raw} & {\footnotesize 28} & {\footnotesize 4.96} & {\footnotesize 2.14} & {\footnotesize 3.18} & {\footnotesize 4.61} & {\footnotesize 4.11} & {\footnotesize 2.00} & {\footnotesize$2.33\times10^{-12}$}\tabularnewline
+\hline 
+{\footnotesize Log-Cosh / norm.} & {\footnotesize 28} & {\footnotesize 5.32} & {\footnotesize 2.14} & {\footnotesize 3.04} & {\footnotesize 4.04} & {\footnotesize 4.46} & {\footnotesize 2.00} & {\footnotesize$5.45\times10^{-14}$}\tabularnewline
+\hline 
+{\footnotesize Random / raw} & {\footnotesize 55} & {\footnotesize 4.68} & {\footnotesize 2.65} & {\footnotesize 3.36} & {\footnotesize 3.95} & {\footnotesize 4.10} & {\footnotesize 2.25} & {\footnotesize$4.18\times10^{-13}$}\tabularnewline
+\hline 
+{\footnotesize Random / norm.} & {\footnotesize 55} & {\footnotesize 4.76} & {\footnotesize 2.25} & {\footnotesize 2.85} & {\footnotesize 3.95} & {\footnotesize 4.70} & {\footnotesize 2.49} & {\footnotesize$1.25\times10^{-19}$}\tabularnewline
+\hline 
+{\footnotesize Stratified / raw} & {\footnotesize 56} & {\footnotesize 4.68} & {\footnotesize 2.62} & {\footnotesize 3.30} & {\footnotesize 3.93} & {\footnotesize 4.12} & {\footnotesize 2.34} & {\footnotesize$7.5\times10^{-13}$}\tabularnewline
+\hline 
+{\footnotesize Stratified / norm.} & {\footnotesize 56} & {\footnotesize 4.85} & {\footnotesize 2.11} & {\footnotesize 2.82} & {\footnotesize 3.82} & {\footnotesize 4.78} & {\footnotesize 2.62} & {\footnotesize$1.19\times10^{-21}$}\tabularnewline
+\hline 
+{\footnotesize Scalar / raw} & {\footnotesize 56} & {\footnotesize 4.09} & {\footnotesize 2.62} & {\footnotesize 3.95} & {\footnotesize 3.91} & {\footnotesize 3.79} & {\footnotesize 2.64} & {\footnotesize$6.59\times10^{-7}$}\tabularnewline
+\hline 
+{\footnotesize Scalar / norm.} & {\footnotesize 56} & {\footnotesize 4.18} & {\footnotesize 2.23} & {\footnotesize 3.32} & {\footnotesize 4.30} & {\footnotesize 4.29} & {\footnotesize 2.68} & {\footnotesize$1.36\times10^{-12}$}\tabularnewline
+\hline 
+\end{tabular}}{\footnotesize\par}
+
+\caption{Mean ranks and Friedman test p-values (lower ranks indicate better
+performance).\label{tab:Mean-ranks-and}}
+
+\end{table}
+
+\begin{table}[H]
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline 
+Configuration & Standard & L2 & L2 Hidden & DSP & Selective\tabularnewline
+\hline 
+\hline 
+MSE / raw & $3.37\times10^{-8}$ & 0.0133 & 0.000684 & 0.000127 & 0.000359\tabularnewline
+\hline 
+MSE / norm. & $5.04\times10^{-6}$ & 0.259 & 0.00373 & $5.04\times10^{-6}$ & $3.28\times10^{-6}$\tabularnewline
+\hline 
+Pseudo-Huber / raw & $1.86\times10^{-7}$ & 0.0795 & 0.00311 & $8.26\times10^{-5}$ & $4.08\times10^{-6}$\tabularnewline
+\hline 
+Pseudo-Huber / norm. & $7.45\times10^{-8}$ & 0.71 & 0.00488 & $8.94\times10^{-8}$ & $1.23\times10^{-6}$\tabularnewline
+\hline 
+Log-Cosh / raw & $7.08\times10^{-7}$ & 0.339 & 0.000387 & $2.62\times10^{-6}$ & $6.86\times10^{-6}$\tabularnewline
+\hline 
+Log-Cosh / norm. & $2.05\times10^{-6}$ & 0.709 & 0.00881 & $1.2\times10^{-5}$ & $5.04\times10^{-6}$\tabularnewline
+\hline 
+Random / raw & $3.57\times10^{-7}$ & 0.0362 & 0.00176 & $3.84\times10^{-6}$ & $4.14\times10^{-7}$\tabularnewline
+\hline 
+Random / norm. & $1.28\times10^{-8}$ & 0.012 & 0.0022 & $8.05\times10^{-7}$ & $4.63\times10^{-8}$\tabularnewline
+\hline 
+Stratified / raw & $1.43\times10^{-6}$ & 0.0838 & 0.0013 & $1.95\times10^{-6}$ & $4.57\times10^{-7}$\tabularnewline
+\hline 
+Stratified / norm. & $4.23\times10^{-8}$ & 0.00571 & 0.00571 & $1.08\times10^{-5}$ & $1.01\times10^{-7}$\tabularnewline
+\hline 
+Scalar / raw & 0.000824 & 0.129 & 0.000243 & 0.00173 & 0.00266\tabularnewline
+\hline 
+Scalar / norm. & $1.48\times10^{-5}$ & 0.0379 & 0.000643 & $3.01\times10^{-5}$ & $3.3\times10^{-5}$\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\caption{Holm-adjusted p-values for paired comparisons against DSP--L2.\label{tab:Holm-adjusted-p-values-for}}
+
+\end{table}
+
+The omnibus tests assess differences among the six strategies, whereas
+the paired comparisons determine whether the observed differences
+involving DSP--L2 remain statistically significant after adjustment.
+A non-significant result should not be interpreted as evidence of
+equivalence.
+
+The Friedman test indicates statistically significant differences
+among the investigated strategies in all twelve experimental configurations.
+The Holm-adjusted Wilcoxon tests reveal significant differences between
+DSP--L2 and standard training, L2 Hidden, DSP, and selective penalization
+across all configurations. Comparisons with conventional L2 regularization
+yield less consistent results. Although DSP--L2 achieves the lowest
+mean rank in all regression configurations, its advantage over L2
+is statistically significant only when the MSE loss is employed without
+input normalization.
+
+As shown in Table \ref{tab:Number-of-wins-}, DSP--L2 achieves more
+wins than losses in all six configurations without input normalization.
+In contrast, conventional L2 regularization performs better in all
+three normalized classification configurations. For regression, DSP--L2
+achieves more wins than losses in five of the six configurations.
+These findings suggest that the benefits of combining saturation penalization
+with weight regularization are more pronounced when the original input
+values are retained.
+
+\begin{table}[H]
+\begin{centering}
+\begin{tabular}{|c|c|c|c|c|}
+\hline 
+CONFIGURATION & N & Wins & Ties & Losses\tabularnewline
+\hline 
+\hline 
+MSE / raw & 28 & 16 & 2 & 10\tabularnewline
+\hline 
+MSE / norm. & 28 & 12 & 7 & 9\tabularnewline
+\hline 
+Pseudo-Huber / raw & 28 & 15 & 1 & 12\tabularnewline
+\hline 
+Pseudo-Huber / norm. & 28 & 11 & 4 & 13\tabularnewline
+\hline 
+Log-Cosh / raw & 28 & 15 & 0 & 13\tabularnewline
+\hline 
+Log-Cosh / norm. & 28 & 12 & 8 & 8\tabularnewline
+\hline 
+Random / raw & 55 & 35 & 0 & 20\tabularnewline
+\hline 
+Random / norm. & 55 & 21 & 0 & 34\tabularnewline
+\hline 
+Stratified / raw & 56 & 30 & 0 & 26\tabularnewline
+\hline 
+Stratified / norm. & 56 & 20 & 2 & 34\tabularnewline
+\hline 
+Scalar / raw & 56 & 30 & 0 & 26\tabularnewline
+\hline 
+Scalar / norm. & 56 & 20 & 0 & 36\tabularnewline
+\hline 
+\end{tabular}
+\par\end{centering}
+\caption{Number of wins, ties and losses of DSP--L2 against conventional L2
+regularization across the investigated experimental configurations.
+Comparisons are based on mean classification error and median unfiltered
+test MSE for classification and regression, respectively.\label{tab:Number-of-wins-}}
+
+\end{table}
+
+
+\section{Conclusions\label{sec:Conclusions}}
+
+In the current work, a differentiable saturation penalty (DSP) was
+introduced to reduce the saturation of the hidden processing units
+of artificial neural networks during the training procedure. The proposed
+penalty was investigated both independently and in combination with
+conventional L2 regularization. Additionally, a selective version
+of the proposed technique was investigated, in which only a predefined
+proportion of the hidden processing units participates in the calculation
+of the penalty.
+
+The proposed techniques were evaluated on an extensive collection
+of 85 benchmark datasets, comprising 57 classification and 28 regression
+problems. From the experimental results, the following conclusions
+can be drawn:
+\begin{enumerate}
+\item The combination of the proposed saturation penalty with conventional
+L2 regularization substantially reduces the degree of saturation of
+the hidden processing units. The hybrid DSP--L2 technique achieved
+the lowest average saturation percentage in all investigated experimental
+configurations for both reference thresholds.
+\item For classification problems, the hybrid technique appears to be particularly
+effective when the original input patterns are used without normalization.
+When input normalization is applied, conventional L2 regularization
+achieves slightly better average classification performance.
+\item For regression problems, the hybrid technique achieved the lowest
+mean rank for all three investigated loss functions, both with and
+without input normalization. However, its advantage over conventional
+L2 regularization was statistically significant only when the MSE
+loss function was employed without input normalization.
+\item The incorporation of both regularization terms considerably reduces
+the number of objective function evaluations compared with standard
+training. The observed reduction ranges from approximately 35\% to
+69\% for classification problems and from 52\% to 81\% for regression
+problems.
+\item Both conventional L2 regularization and the hybrid DSP--L2 technique
+exhibit low percentages of unusually large regression errors according
+to the employed IQR criterion, indicating the importance of weight
+regularization in the robustness of the training procedure.
+\end{enumerate}
+The experimental results suggest that the simultaneous consideration
+of weight magnitudes and hidden-neuron pre-activations constitutes
+an effective regularization strategy for the training of artificial
+neural networks. Nevertheless, the reduction of neuron saturation
+alone does not necessarily lead to improved generalization performance,
+and the benefits of the proposed technique depend on the characteristics
+of the objective problem and the preprocessing of the input patterns.
+
+The current investigation was restricted to feedforward neural networks
+with a single hidden layer and sigmoid activation functions. Future
+research could include the extension of the proposed methodology to
+neural networks with multiple hidden layers, other activation functions
+and alternative optimization techniques. Furthermore, the development
+of adaptive mechanisms for the adjustment of the saturation threshold
+and the associated regularization coefficients during the training
+procedure could constitute another interesting direction for future
+research.
+
+\vspace{6pt}
+
+
+\authorcontributions{I.G.T. conducted the experiments, employing several datasets and
+provided the comparative experiments. V.C. performed the statistical
+analysis and prepared the manuscript. All authors have read and agreed
+to the published version of the manuscript.}
+
+\funding{This research has been financed by the European Union : Next Generation
+EU through the Program Greece 2.0 National Recovery and Resilience
+Plan , under the call RESEARCH -- CREATE -- INNOVATE, project name
+“iCREW: Intelligent small craft simulator for advanced crew training
+using Virtual Reality techniques\textquotedbl{} (project code:TAEDK-06195).}
+
+\institutionalreview{Not applicable.}
+
+\informedconsent{Not applicable.}
+
+\dataavailability{The original contributions presented in this study are included in
+the article. Further inquiries can be directed to the corresponding
+author. }
+
+\conflictsofinterest{The authors declare no conflicts of interest.}
+
+\begin{adjustwidth}{-\extralength}{0cm}{}
+
+
+\reftitle{References}
+\begin{thebibliography}{99}
+\bibitem{nn1}Haykin, S. Neural Networks and Learning Machines, 3rd
+ed.; Pearson: Upper Saddle River, NJ, USA, 2009.
+
+\bibitem{nn2}Bishop, C.M. Neural Networks for Pattern Recognition;
+Oxford University Press: Oxford, UK, 1995.
+
+\bibitem{nnImage}Krizhevsky, A.; Sutskever, I.; Hinton, G.E. ImageNet
+classification with deep convolutional neural networks. Advances in
+Neural Information Processing Systems 2012, 25, 1097--1105.
+
+\bibitem{nnTime}Tealab, A. Time series forecasting using artificial
+neural networks methodologies: A systematic review. Future Computing
+and Informatics Journal 2018, 3, 334--340.
+
+\bibitem{nnCredit}Huang, Z.; Chen, H.; Hsu, C.J.; Chen, W.H.; Wu,
+S. Credit rating analysis with support vector machines and neural
+networks: A market comparative study. Decision Support Systems 2004,
+37, 543--558.
+
+\bibitem{nnPhysics}Baldi, P.; Cranmer, K.; Faucett, T.; Sadowski,
+P.; Whiteson, D. Parameterized neural networks for high-energy physics.
+European Physical Journal C 2016, 76, 235.
+
+\bibitem{nnDrug}Baskin, I.I.; Winkler, D.; Tetko, I.V. A renaissance
+of neural networks in drug discovery. Expert Opinion on Drug Discovery
+2016, 11, 785--795.
+
+\bibitem{nnSec}Chen, M.; Challita, U.; Saad, W.; Yin, C.; Debbah,
+M. Artificial neural networks-based machine learning for wireless
+networks: A tutorial. IEEE Communications Surveys \& Tutorials 2019,
+21, 3039--3071.
+
+\bibitem{nnBP}Rumelhart, D.E.; Hinton, G.E.; Williams, R.J. Learning
+representations by back-propagating errors. Nature 1986, 323, 533--536.
+\url{https://doi.org/10.1038/323533a0}
+
+\bibitem{nnRPROP}Riedmiller, M.; Braun, H. A direct adaptive method
+for faster backpropagation learning: The RPROP algorithm. In Proceedings
+of the IEEE International Conference on Neural Networks, 1993; pp.
+586--591. \url{https://doi.org/10.1109/ICNN.1993.298623}
+
+\bibitem{nnADAM}Kingma, D.P.; Ba, J. Adam: A method for stochastic
+optimization. In Proceedings of the International Conference on Learning
+Representations (ICLR), 2015. \url{https://arxiv.org/abs/1412.6980}
+
+\bibitem{nnBFGS}Nocedal, J.; Wright, S.J. Numerical Optimization,
+2nd ed.; Springer: New York, NY, USA, 2006. \url{https://doi.org/10.1007/978-0-387-40065-5}
+
+\bibitem{nnEV1}Yao, X. Evolving artificial neural networks. Proceedings
+of the IEEE 1999, 87, 1423--1447. \url{https://doi.org/10.1109/5.784219}
+
+\bibitem{nnEV2}Slowik, A.; Kwasnicka, H. Evolutionary algorithms
+and their applications to engineering problems. Neural Computing and
+Applications 2020, 32, 12363--12379. \url{https://doi.org/10.1007/s00521-020-04832-8}
+
+\bibitem{nnActiv}Rasamoelina, A.D.; Adjailia, F.; Sinčák, P. A review
+of activation function for artificial neural network. In Proceedings
+of the 2020 IEEE 18th World Symposium on Applied Machine Intelligence
+and Informatics (SAMI), 2020; pp. 281--286.
+
+\bibitem{nnGlorot}Glorot, X.; Bengio, Y. Understanding the difficulty
+of training deep feedforward neural networks. Proceedings of Machine
+Learning Research 2010, 9, 249--256. \url{https://proceedings.mlr.press/v9/glorot10a.html}
+
+\bibitem{nnRec1}Bengio, Y.; Simard, P.; Frasconi, P. Learning long-term
+dependencies with gradient descent is difficult. IEEE Transactions
+on Neural Networks 1994, 5, 157--166. \url{https://doi.org/10.1109/72.279181}
+
+\bibitem{nnRec2}Pascanu, R.; Mikolov, T.; Bengio, Y. On the difficulty
+of training recurrent neural networks. Proceedings of Machine Learning
+Research 2013, 28, 1310--1318. \url{https://proceedings.mlr.press/v28/pascanu13.html}
+
+\bibitem{nnEarly}Prechelt, L. Early stopping---but when? In Neural
+Networks: Tricks of the Trade; Springer: Berlin/Heidelberg, Germany,
+1998; pp. 55--69.
+
+\bibitem{nnPruning}LeCun, Y.; Denker, J.S.; Solla, S.A. Optimal brain
+damage. Advances in Neural Information Processing Systems 1990, 2,
+598--605.
+
+\bibitem{nnDecay}Krogh, A.; Hertz, J.A. A simple weight decay can
+improve generalization. Advances in Neural Information Processing
+Systems 1992, 4, 950--957.
+
+\bibitem{nnDropout}Srivastava, N.; Hinton, G.; Krizhevsky, A.; Sutskever,
+I.; Salakhutdinov, R. Dropout: A simple way to prevent neural networks
+from overfitting. Journal of Machine Learning Research 2014, 15, 1929--1958.\url{ https://jmlr.org/papers/v15/srivastava14a.html}
+
+\bibitem{nnHE}He, K.; Zhang, X.; Ren, S.; Sun, J. Delving deep into
+rectifiers: Surpassing human-level performance on ImageNet classification.
+In Proceedings of the IEEE International Conference on Computer Vision
+(ICCV), 2015; pp. 1026--1034. \url{https://doi.org/10.1109/ICCV.2015.123}
+
+\bibitem{nnNORM}LeCun, Y.; Bottou, L.; Orr, G.B.; Müller, K.R. Efficient
+backprop. In Neural Networks: Tricks of the Trade; Springer: Berlin/Heidelberg,
+Germany, 1998; pp. 9--50.
+
+\bibitem{nnReg}Kadra, A.; Lindauer, M.; Hutter, F.; Grabocka, J.
+Well-tuned simple nets excel on tabular datasets. Advances in Neural
+Information Processing Systems 2021, 34, 23928--23941. \url{https://arxiv.org/abs/2106.11189}
+
+\bibitem{nnTab1}Shwartz-Ziv, R.; Armon, A. Tabular data: Deep learning
+is not all you need. Information Fusion 2022, 81, 84--90. \url{https://doi.org/10.1016/j.inffus.2021.11.011}
+
+\bibitem{nnTab2}27. Grinsztajn, L.; Oyallon, E.; Varoquaux, G. Why
+do tree-based models still outperform deep learning on typical tabular
+data? Advances in Neural Information Processing Systems 2022, 35,
+507--520. \url{https://arxiv.org/abs/2207.08815}
+
+\bibitem{nnLecunReg}Goroshin, R.; LeCun, Y. Saturating auto-encoders.
+In Proceedings of the International Conference on Learning Representations
+(ICLR), 2013. \url{https://arxiv.org/abs/1301.3577}
+
+\bibitem{nnAdapt}Geadah, V.; Horoi, S.; Kerg, G.; Wolf, G.; Lajoie,
+G. Neural networks with optimized single-neuron adaptation uncover
+biologically plausible regularization. PLoS Computational Biology
+2024, 20, e1012567.\url{https://doi.org/10.1371/journal.pcbi.1012567}
+
+\bibitem{Huber1964}Huber, P.J. Robust Estimation of a Location Parameter.
+The Annals of Mathematical Statistics 1964, 35, 73--101. \url{https://doi.org/10.1214/aoms/1177703732}
+
+\bibitem{Barron2019}Barron, J.T. A General and Adaptive Robust Loss
+Function. In Proceedings of the IEEE/CVF Conference on Computer Vision
+and Pattern Recognition (CVPR), 2019; pp. 4331--4339. \url{https://doi.org/10.1109/CVPR.2019.00446}
+
+\bibitem{Saleh2022}Saleh, R.A.; Saleh, A.K.M.E. Statistical Properties
+of the Log-Cosh Loss Function Used in Machine Learning. arXiv 2022,
+arXiv:2208.04564.\url{ https://doi.org/10.48550/arXiv.2208.04564}
+
+\bibitem{Powell}M.J.D Powell, A Tolerant Algorithm for Linearly Constrained
+Optimization Calculations, Mathematical Programming \textbf{45}, pp.
+547-566, 1989. 
+
+\bibitem[Author1(year)]{uci} M. Kelly, R. Longjohn, K. Nottingham,
+The UCI Machine Learning Repository, \url{https://archive.ics.uci.edu.}
+
+\bibitem{Keel}J. Alcalá-Fdez, A. Fernandez, J. Luengo, J. Derrac,
+S. García, L. Sánchez, F. Herrera. KEEL Data-Mining Software Tool:
+Data Set Repository, Integration of Algorithms and Experimental Analysis
+Framework. Journal of Multiple-Valued Logic and Soft Computing 17,
+pp. 255-287, 2011.
+
+\bibitem{appendicitis}Weiss, Sholom M. and Kulikowski, Casimir A.,
+Computer Systems That Learn: Classification and Prediction Methods
+from Statistics, Neural Nets, Machine Learning, and Expert Systems,
+Morgan Kaufmann Publishers Inc, 1991.
+
+\bibitem[Tzimourta(2018)]{alcohol}Tzimourta, K.D.; Tsoulos, I.; Bilero,
+I.T.; Tzallas, A.T.; Tsipouras, M.G.; Giannakeas, N. Direct Assessment
+of Alcohol Consumption in Mental State Using Brain Computer Interfaces
+and Grammatical Evolution. Inventions 2018, 3, 51.
+
+\bibitem[Quinlan(2018)]{australian}J.R. Quinlan, Simplifying Decision
+Trees. International Journal of Man-Machine Studies \textbf{27}, pp.
+221-234, 1987. 
+
+\bibitem{balance}T. Shultz, D. Mareschal, W. Schmidt, Modeling Cognitive
+Development on Balance Scale Phenomena, Machine Learning \textbf{16},
+pp. 59-88, 1994.
+
+\bibitem{beed}Banu PK, N. (2024). Feature Engineering for Epileptic
+Seizure Classification Using SeqBoostNet. International Journal of
+Computing and Digital Systems, 16(1), 1-14.
+
+\bibitem[(2004)]{cleveland1}Z.H. Zhou,Y. Jiang, NeC4.5: neural ensemble
+based C4.5,\textquotedbl{} in IEEE Transactions on Knowledge and Data
+Engineering \textbf{16}, pp. 770-773, 2004.
+
+\bibitem{cleveland2}R. Setiono , W.K. Leow, FERNN: An Algorithm for
+Fast Extraction of Rules from Neural Networks, Applied Intelligence
+\textbf{12}, pp. 15-25, 2000.
+
+\bibitem[(1998)]{dermatology}G. Demiroz, H.A. Govenir, N. Ilter,
+Learning Differential Diagnosis of Eryhemato-Squamous Diseases using
+Voting Feature Intervals, Artificial Intelligence in Medicine. \textbf{13},
+pp. 147--165, 1998.
+
+\bibitem[(1996)]{ecoli}P. Horton, K.Nakai, A Probabilistic Classification
+System for Predicting the Cellular Localization Sites of Proteins,
+In: Proceedings of International Conference on Intelligent Systems
+for Molecular Biology \textbf{4}, pp. 109-15, 1996.
+
+\bibitem{gene}L. Prechelt, “PROBEN1---A Set of Neural Network Benchmark
+Problems and Benchmarking Rules,” Technical Report 21/94, Fakultät
+für Informatik, Universität Karlsruhe, Germany, 1994.
+
+\bibitem[(1977)]{hayes-roth}B. Hayes-Roth, B., F. Hayes-Roth. Concept
+learning and the recognition and classification of exemplars. Journal
+of Verbal Learning and Verbal Behavior \textbf{16}, pp. 321-338, 1977.
+
+\bibitem[(1997)]{heart}I. Kononenko, E. Šimec, M. Robnik-Šikonja,
+Overcoming the Myopia of Inductive Learning Algorithms with RELIEFF,
+Applied Intelligence \textbf{7}, pp. 39--55, 1997
+
+\bibitem{hepatitis}Hepatitis {[}Data set{]}. (1983). UCI Machine
+Learning Repository. \url{https://doi.org/10.24432/C5Q59J}
+
+\bibitem[(2002)]{housevotes}R.M. French, N. Chater, Using noise to
+compute error surfaces in connectionist networks: a novel means of
+reducing catastrophic forgetting, Neural Comput. \textbf{14}, pp.
+1755-1769, 2002.
+
+\bibitem[(2004)]{ion1}J.G. Dy , C.E. Brodley, Feature Selection for
+Unsupervised Learning, The Journal of Machine Learning Research \textbf{5},
+pp 845--889, 2004.
+
+\bibitem{ion2}S. J. Perantonis, V. Virvilis, Input Feature Extraction
+for Multilayered Perceptrons Using Supervised Principal Component
+Analysis, Neural Processing Letters \textbf{10}, pp 243--252, 1999.
+
+\bibitem[(2002)]{liver} J. Garcke, M. Griebel, Classification with
+sparse grids using simplicial basis functions, Intell. Data Anal.
+\textbf{6}, pp. 483-502, 2002.
+
+\bibitem{liver1}J. Mcdermott, R.S. Forsyth, Diagnosing a disorder
+in a classification benchmark, Pattern Recognition Letters \textbf{73},
+pp. 41-43, 2016.
+
+\bibitem[(2002)]{lymography}G. Cestnik, I. Konenenko, I. Bratko,
+Assistant-86: A Knowledge-Elicitation Tool for Sophisticated Users.
+In: Bratko, I. and Lavrac, N., Eds., Progress in Machine Learning,
+Sigma Press, Wilmslow, pp. 31-45, 1987. 
+
+\bibitem[(2007)]{mammographic}M. Elter, R. Schulz-Wendtland, T. Wittenberg,
+The prediction of breast cancer biopsy outcomes using two CAD approaches
+that both emphasize an intelligible decision process, Med Phys. \textbf{34},
+pp. 4164-72, 2007.
+
+\bibitem{nursery}Olave, M., Rajkovic, V., \& Bohanec, M. (1989).
+An application for admission in public school systems. Expert Systems
+in Public Administration, 1, 145-160.
+
+\bibitem{optdigits}Kaynak, C. (1995). Methods of combining multiple
+classifiers and their applications to handwritten digit recognition.
+Unpublished master’s thesis, Bogazici University.
+
+\bibitem[(2007)]{parkinsons1}M.A. Little, P.E. McSharry, S.J Roberts
+et al, Exploiting Nonlinear Recurrence and Fractal Scaling Properties
+for Voice Disorder Detection. BioMed Eng OnLine \textbf{6}, 23, 2007.
+
+\bibitem{parkinsons2}M.A. Little, P.E. McSharry, E.J. Hunter, J.
+Spielman, L.O. Ramig, Suitability of dysphonia measurements for telemonitoring
+of Parkinson's disease. IEEE Trans Biomed Eng. \textbf{56}, pp. 1015-1022,
+2009.
+
+\bibitem{penbased}E. Alpaydin and F. Alimoglu, “Pen-Based Recognition
+of Handwritten Digits,” UCI Machine Learning Repository, 1998, doi:
+10.24432/C5MG6K.
+
+\bibitem[(2007)]{pima}J.W. Smith, J.E. Everhart, W.C. Dickson, W.C.
+Knowler, R.S. Johannes, Using the ADAP learning algorithm to forecast
+the onset of diabetes mellitus, In: Proceedings of the Symposium on
+Computer Applications and Medical Care IEEE Computer Society Press,
+pp.261-265, 1988.
+
+\bibitem[(2023)]{pirvision}Emad-Ud-Din, M., \& Wang, Y. (2023). Promoting
+occupancy detection accuracy using on-device lifelong learning. IEEE
+Sensors Journal, 23(9), 9595-9606.
+
+\bibitem[(2007)]{popfailures}D.D. Lucas, R. Klein, J. Tannahill,
+D. Ivanova, S. Brandon, D. Domyancic, Y. Zhang, Failure analysis of
+parameter-induced simulation crashes in climate models, Geoscientific
+Model Development \textbf{6}, pp. 1157-1171, 2013.
+
+\bibitem[(2007)]{regions2}N. Giannakeas, M.G. Tsipouras, A.T. Tzallas,
+K. Kyriakidi, Z.E. Tsianou, P. Manousou, A. Hall, E.C. Karvounis,
+V. Tsianos, E. Tsianos, A clustering based method for collagen proportional
+area extraction in liver biopsy images (2015) Proceedings of the Annual
+International Conference of the IEEE Engineering in Medicine and Biology
+Society, EMBS, 2015-November, art. no. 7319047, pp. 3097-3100. 
+
+\bibitem[(2007)]{saheart}T. Hastie, R. Tibshirani, Non-parametric
+logistic and proportional odds regression, JRSS-C (Applied Statistics)
+\textbf{36}, pp. 260--276, 1987.
+
+\bibitem{satimage}A. Srinivasan, “Statlog (Landsat Satellite),” UCI
+Machine Learning Repository, 1993, doi: 10.24432/C55887.
+
+\bibitem{segment}M. Dash, H. Liu, P. Scheuermann, K. L. Tan, Fast
+hierarchical clustering and its validation, Data \& Knowledge Engineering
+\textbf{44}, pp 109--138, 2003.
+
+\bibitem{splice}Molecular Biology (Splice-junction Gene Sequences)
+{[}Data set{]}. (1991). UCI Machine Learning Repository. \url{https://doi.org/10.24432/C5M888}
+
+\bibitem{spambase}M. Hopkins, E. Reeber, G. Forman, and J. Suermondt,
+“Spambase,” UCI Machine Learning Repository, 1999, doi: 10.24432/C53G6X.
+
+\bibitem[(2007)]{student}P. Cortez, A. M. Gonçalves Silva, Using
+data mining to predict secondary school student performance, In Proceedings
+of 5th FUture BUsiness TEChnology Conference (FUBUTEC 2008) (pp. 5--12).
+EUROSIS-ETI, 2008.
+
+\bibitem{texture}KEEL Project. (n.d.). Texture {[}Data set{]}. University
+of Granada. \url{https://sci2s.ugr.es/keel/dataset.php?cod=72}
+
+\bibitem{thyroid}R. Quinlan, “Thyroid Disease,” UCI Machine Learning
+Repository, 1986, doi: 10.24432/C5D010.
+
+\bibitem[(2007)]{transfusion}I-Cheng Yeh, King-Jang Yang, Tao-Ming
+Ting, Knowledge discovery on RFM model using Bernoulli sequence, Expert
+Systems with Applications \textbf{36}, pp. 5866-5871, 2009.
+
+\bibitem{twonorm}L. Breiman, “Bias, Variance, and Arcing Classifiers,”
+Technical Report 460, Statistics Department, University of California,
+Berkeley, 1996.
+
+\bibitem{vehicle}J. P. Siebert, “Vehicle Recognition Using Rule Based
+Methods,” Turing Institute Research Memorandum TIRM-87-018, Turing
+Institute, Glasgow, UK, March 1987.
+
+\bibitem[(2007)]{wdbc1}Jeyasingh, S., \& Veluchamy, M. (2017). Modified
+bat algorithm for feature selection with the Wisconsin diagnosis breast
+cancer (WDBC) dataset. Asian Pacific journal of cancer prevention:
+APJCP, 18(5), 1257.
+
+\bibitem[(2007)]{wdbc2}Alshayeji, M. H., Ellethy, H., \& Gupta, R.
+(2022). Computer-aided detection of breast cancer on the Wisconsin
+dataset: An artificial neural networks approach. Biomedical signal
+processing and control, 71, 103141.
+
+\bibitem[(2007)]{wine1}M. Raymer, T.E. Doom, L.A. Kuhn, W.F. Punch,
+Knowledge discovery in medical and biological datasets using a hybrid
+Bayes classifier/evolutionary algorithm. IEEE transactions on systems,
+man, and cybernetics. Part B, Cybernetics : a publication of the IEEE
+Systems, Man, and Cybernetics Society, \textbf{33} , pp. 802-813,
+2003.
+
+\bibitem{wine2}P. Zhong, M. Fukushima, Regularized nonsmooth Newton
+method for multi-class support vector machines, Optimization Methods
+and Software \textbf{22}, pp. 225-236, 2007.
+
+\bibitem{yeast}P. Horton and K. Nakai, “A Probabilistic Classification
+System for Predicting the Cellular Localization Sites of Proteins,”
+Proceedings of the Fourth International Conference on Intelligent
+Systems for Molecular Biology (ISMB), pp. 109--115, 1996.
+
+\bibitem[(2007)]{eeg1}R. G. Andrzejak, K. Lehnertz, F.Mormann, C.
+Rieke, P. David, and C. E. Elger, “Indications of nonlinear deterministic
+and finite-dimensional structures in time series of brain electrical
+activity: dependence on recording region and brain state,” Physical
+Review E, vol. 64, no. 6, Article ID 061907, 8 pages, 2001. 
+
+\bibitem{eeg2}A. T. Tzallas, M. G. Tsipouras, and D. I. Fotiadis,
+“Automatic Seizure Detection Based on Time-Frequency Analysis and
+Artificial Neural Networks,” Computational Intelligence and Neuroscience,
+vol. 2007, Article ID 80510, 13 pages, 2007. doi:10.1155/2007/80510
+
+\bibitem[(2007)]{zoo}M. Koivisto, K. Sood, Exact Bayesian Structure
+Discovery in Bayesian Networks, The Journal of Machine Learning Research\textbf{
+5}, pp. 549--573, 2004.
+
+\bibitem{abalone}Nash, W.J.; Sellers, T.L.; Talbot, S.R.; Cawthor,
+A.J.; Ford, W.B. The Population Biology of Abalone (\_Haliotis\_ species)
+in Tasmania. I. Blacklip Abalone (\_H. rubra\_) from the North Coast
+and Islands of Bass Strait, Sea Fisheries Division; Technical Report
+No. 48; Department of Primary Industry and Fisheries, Tasmania: Hobart,
+Australia, 1994; ISSN 1034-3288
+
+\bibitem[(2007)]{concrete}I.Cheng Yeh, Modeling of strength of high
+performance concrete using artificial neural networks, Cement and
+Concrete Research. \textbf{28}, pp. 1797-1808, 1998. 
+
+\bibitem{friedman}Friedman, J. (1991): Multivariate Adaptative Regression
+Splines. Annals of Statistics, 19:1, 1-{}-141. 
+
+\bibitem[(2007)]{housing}D. Harrison and D.L. Rubinfeld, Hedonic
+prices and the demand for clean ai, J. Environ. Economics \& Management
+\textbf{5}, pp. 81-102, 1978.
+
+\bibitem{MB}J.S. Simonoff, Smooting Methods in Statistics, Springer
+- Verlag, 1996.
+
+\bibitem{ntdataset}Mackowiak, P.A., Wasserman, S.S., Levine, M.M.,
+1992. A critical appraisal of 98.6 degrees f, the upper limit of the
+normal body temperature, and other legacies of Carl Reinhold August
+Wunderlich. J. Amer. Med. Assoc. 268, 1578--1580
+
+\bibitem{pydataset}R.D. King, S. Muggleton, R. Lewis, M.J.E. Sternberg,
+Proc. Nat. Acad. Sci. USA \textbf{89}, pp. 11322--11326, 1992. achine
+Learning. arXiv 2022, arXiv:2208.04564. https://doi.org/10.48550/arXiv.2208.04564
+
+\end{thebibliography}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% for journal Sci
+%\reviewreports{\\
+%Reviewer 1 comments and authors' response\\
+%Reviewer 2 comments and authors' response\\
+%Reviewer 3 comments and authors' response
+%}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\PublishersNote{}
+
+\end{adjustwidth}{}
+\end{document}
